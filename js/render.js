@@ -72,9 +72,12 @@
       return;
     }
 
-    blocks.forEach(function (block) {
+    let cardOrder = 0;
+
+    blocks.forEach(function (block, blockIdx) {
       const wrapper = document.createElement('section');
       wrapper.className = 'block-section';
+      wrapper.style.setProperty('--block-i', blockIdx);
 
       if (block.type === 'callout') {
         wrapper.innerHTML = renderCalloutHtml(block);
@@ -143,6 +146,8 @@
           const card = document.createElement(isInteractive ? 'button' : 'article');
           if (isInteractive) card.type = 'button';
           card.className = 'lore-card' + (isInteractive ? ' is-clickable' : '');
+          card.style.setProperty('--card-i', cardOrder);
+          cardOrder += 1;
 
           let cardHtml =
             '<div class="lc-top">' +
@@ -372,7 +377,54 @@
     }
   }
 
-  // Gắn sự kiện Modal
+  const DECODE_GLYPHS = 'aceimnorstuvxz01·-';
+  const decodeFrames = new WeakMap();
+
+  function scrambleDecode(node, finalText, duration) {
+    if (!node) return;
+    const prev = decodeFrames.get(node);
+    if (prev) cancelAnimationFrame(prev);
+
+    const text = String(finalText || '');
+    const chars = Array.from(text);
+    if (!chars.length) return;
+
+    // Giữ cố định chiều cao lúc đang nhảy chữ để không bị nhảy dòng giật layout
+    node.textContent = text;
+    const lockedHeight = node.getBoundingClientRect().height;
+    if (lockedHeight > 0) {
+      node.style.minHeight = lockedHeight + 'px';
+    }
+
+    const start = performance.now();
+    const dur = duration || 440;
+
+    function tick(now) {
+      const progress = Math.min((now - start) / dur, 1);
+      const revealed = Math.floor(progress * chars.length);
+      let out = '';
+
+      for (let i = 0; i < chars.length; i += 1) {
+        if (i < revealed || chars[i] === ' ' || chars[i] === '—' || chars[i] === ':') {
+          out += chars[i];
+        } else {
+          out += DECODE_GLYPHS[(i + Math.floor(now / 50)) % DECODE_GLYPHS.length];
+        }
+      }
+
+      node.textContent = out;
+      if (progress < 1) {
+        decodeFrames.set(node, requestAnimationFrame(tick));
+      } else {
+        node.textContent = text;
+        node.style.minHeight = '';
+        decodeFrames.delete(node);
+      }
+    }
+
+    decodeFrames.set(node, requestAnimationFrame(tick));
+  }
+
   modalEl.btnClose.addEventListener('click', closeModal);
   modalEl.btnDone.addEventListener('click', closeModal);
   modalEl.backdrop.addEventListener('click', closeModal);
@@ -398,6 +450,7 @@
     renderSection: renderSection,
     openCardModal: openCardModal,
     openCardById: openCardById,
-    closeModal: closeModal
+    closeModal: closeModal,
+    scrambleDecode: scrambleDecode
   };
 })();

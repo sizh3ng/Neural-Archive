@@ -25,6 +25,7 @@
   const el = {
     body: document.body,
     btnMobileMenu: document.getElementById('btnMobileMenu'),
+    btnMobileFab: document.getElementById('btnMobileFab'),
     sidebar: document.getElementById('sidebar'),
     sidebarBackdrop: document.getElementById('sidebarBackdrop'),
     sidebarTitle: document.getElementById('sidebarWorldTitle'),
@@ -88,12 +89,13 @@
     const worldData = getWorldData(currentWorld);
     el.sidebarNav.innerHTML = '';
 
-    meta.tabs.forEach(function (tabKey) {
+    meta.tabs.forEach(function (tabKey, idx) {
       const section = worldData[tabKey];
       const def = TAB_DEFAULTS[tabKey];
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'nav-tab-btn' + (tabKey === currentTab ? ' is-active' : '');
+      btn.style.setProperty('--nav-i', idx);
       btn.setAttribute('data-tab', tabKey);
 
       let badgeHtml = '';
@@ -120,16 +122,29 @@
     });
   }
 
-  function applyThemeAndHeader(tabKey) {
+  function applyThemeAndHeader(tabKey, isBoot) {
     const worldData = getWorldData(currentWorld);
     const section = worldData[tabKey];
     const def = TAB_DEFAULTS[tabKey];
     const theme = (section && section.theme) || def.theme;
     const label = (section && section.navTitle) || def.navTitle;
+    const crumbText = WORLD_META[currentWorld].title.toUpperCase() + ' // ' + label.toUpperCase();
 
     el.body.setAttribute('data-theme', theme);
-    el.frameBreadcrumb.textContent = WORLD_META[currentWorld].title.toUpperCase() + ' // ' + label.toUpperCase();
-    el.frameThemeTag.textContent = def.tag;
+    if (window.ArchiveRender && window.ArchiveRender.scrambleDecode) {
+      window.ArchiveRender.scrambleDecode(el.frameBreadcrumb, crumbText, isBoot ? 1500 : 750);
+      window.ArchiveRender.scrambleDecode(el.frameThemeTag, def.tag, isBoot ? 1250 : 620);
+    } else {
+      el.frameBreadcrumb.textContent = crumbText;
+      el.frameThemeTag.textContent = def.tag;
+    }
+  }
+
+  function decodeActiveTitle(duration) {
+    const titleTextEl = el.viewport.querySelector('.section-title span:last-child');
+    if (titleTextEl && window.ArchiveRender && window.ArchiveRender.scrambleDecode) {
+      window.ArchiveRender.scrambleDecode(titleTextEl, titleTextEl.textContent, duration || 880);
+    }
   }
 
   function renderCurrentTab(subTabId, openCardId) {
@@ -145,6 +160,8 @@
       });
       return;
     }
+
+    if (!window.ArchiveRender) return;
 
     const activeSub = subTabId || currentSubTabMap[currentTab];
     window.ArchiveRender.renderSection(el.viewport, section, {
@@ -173,7 +190,7 @@
 
   function transitionViewport(renderCallback) {
     if (transitionTimer) clearTimeout(transitionTimer);
-    el.viewport.classList.remove('is-entering');
+    el.viewport.classList.remove('is-entering', 'is-initial-enter');
     el.viewport.classList.add('is-leaving');
 
     transitionTimer = setTimeout(function () {
@@ -181,6 +198,7 @@
       el.viewport.classList.remove('is-leaving');
       void el.viewport.offsetWidth;
       el.viewport.classList.add('is-entering');
+      decodeActiveTitle(880);
     }, 190);
   }
 
@@ -227,7 +245,6 @@
     });
   }
 
-  // Tìm kiếm thông minh (giữ bí mật phần đang khóa)
   function collectSearchEntries() {
     const meta = WORLD_META[currentWorld];
     const worldData = getWorldData(currentWorld);
@@ -387,9 +404,9 @@
     draw();
   }
 
-  // Gắn sự kiện
-  el.btnMobileMenu.addEventListener('click', openMobileSidebar);
-  el.sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+  if (el.btnMobileMenu) el.btnMobileMenu.addEventListener('click', openMobileSidebar);
+  if (el.btnMobileFab) el.btnMobileFab.addEventListener('click', openMobileSidebar);
+  if (el.sidebarBackdrop) el.sidebarBackdrop.addEventListener('click', closeMobileSidebar);
   el.switchOuro.addEventListener('click', function () { switchWorld('ouroboros'); });
   el.switchChro.addEventListener('click', function () { switchWorld('chronos'); });
 
@@ -417,13 +434,24 @@
   });
 
   window.addEventListener('DOMContentLoaded', function () {
-    initParticles();
-    currentWorld = getInitialWorld();
-    currentTab = 'core';
-    updateWorldUI();
-    renderSidebar();
-    applyThemeAndHeader(currentTab);
-    renderCurrentTab();
-    el.viewport.classList.add('is-entering');
+    try {
+      initParticles();
+      currentWorld = getInitialWorld();
+      currentTab = 'core';
+      updateWorldUI();
+      renderSidebar();
+      applyThemeAndHeader(currentTab, true);
+      renderCurrentTab();
+      el.viewport.classList.add('is-initial-enter');
+    } finally {
+      requestAnimationFrame(function () {
+        el.body.classList.remove('is-preboot');
+        el.body.classList.add('is-boot-anim');
+        decodeActiveTitle(1850);
+        setTimeout(function () {
+          el.body.classList.remove('is-boot-anim');
+        }, 2100);
+      });
+    }
   });
 })();

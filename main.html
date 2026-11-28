@@ -17,13 +17,19 @@
   <link rel="stylesheet" href="css/themes.css" />
   <link rel="stylesheet" href="css/main.css" />
 </head>
-<body data-world="ouroboros" data-theme="core">
+<body class="is-preboot" data-world="ouroboros" data-theme="core">
   <!-- Nền VR đồng bộ Trang Bìa -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="ambient-grid"></div>
     <div class="ambient-glow ambient-glow--one"></div>
     <div class="ambient-glow ambient-glow--two"></div>
     <canvas class="particle-canvas" id="particleCanvas"></canvas>
+  </div>
+
+  <!-- Hiệu ứng Mở Cổng Mống Mắt VR khi bước vào Trang Chính -->
+  <div class="iris-portal" id="irisPortal" aria-hidden="true">
+    <span class="iris-ring"></span>
+    <span class="iris-ring iris-ring--two"></span>
   </div>
 
   <!-- Thanh Topbar cố định -->
@@ -142,6 +148,9 @@
     </article>
   </div>
 
+  <!-- Nút mở mục lục nhanh trên điện thoại -->
+  <button type="button" class="mobile-fab-menu" id="btnMobileFab" aria-label="Mở mục lục">☰</button>
+  
   <!-- Nút lên đầu trang -->
   <button type="button" class="scroll-top-btn" id="btnScrollTop" hidden aria-label="Lên đầu trang">↑</button>
 

@@ -74,6 +74,7 @@
     return new Promise((resolve) => {
       const chars = Array.from(text);
       let index = 0;
+      let wordWrap = null;
 
       function step() {
         if (token !== runId) {
@@ -85,23 +86,35 @@
           return;
         }
 
-        const span = document.createElement('span');
-        span.className = 'char-in';
-
+        const ch = chars[index];
         if (floating) {
-          const floatSpan = document.createElement('span');
-          floatSpan.className = 'char-float';
-          floatSpan.style.setProperty('--i', index);
-          floatSpan.textContent = chars[index];
-          span.appendChild(floatSpan);
+          if (ch === ' ') {
+            wordWrap = null;
+            targetEl.appendChild(document.createTextNode(' '));
+          } else {
+            if (!wordWrap) {
+              wordWrap = document.createElement('span');
+              wordWrap.className = 'word-nowrap';
+              targetEl.appendChild(wordWrap);
+            }
+            const outer = document.createElement('span');
+            outer.className = 'char-in';
+            const floatSpan = document.createElement('span');
+            floatSpan.className = 'char-float';
+            floatSpan.style.setProperty('--i', index);
+            floatSpan.textContent = ch;
+            outer.appendChild(floatSpan);
+            wordWrap.appendChild(outer);
+          }
         } else {
-          span.textContent = chars[index];
+          const span = document.createElement('span');
+          span.className = 'char-in';
+          span.textContent = ch;
+          targetEl.appendChild(span);
         }
 
-        targetEl.appendChild(span);
         index += 1;
-
-        const delay = chars[index - 1] === ' ' ? speed * 0.65 : speed;
+        const delay = ch === ' ' ? speed * 0.65 : speed;
         setTimeout(step, delay);
       }
 
@@ -112,12 +125,24 @@
   function fillFloatingText(targetEl, text) {
     targetEl.textContent = '';
     const chars = Array.from(text);
+    let wordWrap = null;
     for (let i = 0; i < chars.length; i += 1) {
-      const floatSpan = document.createElement('span');
-      floatSpan.className = 'char-float';
-      floatSpan.style.setProperty('--i', i);
-      floatSpan.textContent = chars[i];
-      targetEl.appendChild(floatSpan);
+      const ch = chars[i];
+      if (ch === ' ') {
+        wordWrap = null;
+        targetEl.appendChild(document.createTextNode(' '));
+      } else {
+        if (!wordWrap) {
+          wordWrap = document.createElement('span');
+          wordWrap.className = 'word-nowrap';
+          targetEl.appendChild(wordWrap);
+        }
+        const floatSpan = document.createElement('span');
+        floatSpan.className = 'char-float';
+        floatSpan.style.setProperty('--i', i);
+        floatSpan.textContent = ch;
+        wordWrap.appendChild(floatSpan);
+      }
     }
   }
 
