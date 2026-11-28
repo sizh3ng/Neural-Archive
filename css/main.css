@@ -11,20 +11,44 @@ body {
   min-height: 100vh;
 }
 
-/* Thanh cuộn mảnh aesthetic */
+/* Thanh cuộn siêu mảnh 3px theo màu Kỷ nguyên (luôn ổn định) */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 3px;
+  height: 3px;
 }
+
 ::-webkit-scrollbar-track {
   background: transparent;
+  margin: 10px 0;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: rgba(164, 186, 224, 0.22);
+  background: var(--theme-border);
   border-radius: 999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--theme-border);
+  background: var(--theme-accent);
+}
+
+/* Hỗ trợ Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--theme-border) transparent;
+  }
+}
+
+/* Ẩn hoàn toàn trên điện thoại / màn hình cảm ứng */
+@media (max-width: 960px), (pointer: coarse) {
+  * {
+    scrollbar-width: none;
+  }
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
 }
 
 /* --- Nền ambient VR --- */
@@ -280,7 +304,6 @@ body {
 /* --- Bố cục 2 cột --- */
 .workspace {
   position: relative;
-  z-index: 1;
   max-width: 1340px;
   margin: 0 auto;
   padding: clamp(1rem, 2.5vw, 1.75rem);
@@ -429,6 +452,7 @@ body {
 /* --- Khung Đọc Chính VR --- */
 .vr-frame {
   position: relative;
+  z-index: 1;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-panel);
@@ -935,7 +959,7 @@ body {
   background: rgba(4, 6, 13, 0.78);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  animation: fadeOnly 0.28s ease both;
+  animation: fadeOnly 0.36s var(--ease-lyric) both;
 }
 
 .modal-panel {
@@ -951,7 +975,61 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: modalPopIn 0.36s var(--ease-lyric) both;
+  animation: modalPopIn 0.46s var(--ease-lyric) both;
+}
+
+.modal-overlay.is-closing {
+  pointer-events: none;
+}
+
+.modal-overlay.is-closing .modal-backdrop {
+  animation: fadeOutOnly 0.24s ease both;
+}
+
+.modal-overlay.is-closing .modal-panel {
+  animation: modalPopOut 0.24s var(--ease-lyric) both;
+}
+
+.modal-header-text,
+.modal-body {
+  transition: opacity 0.16s ease, transform 0.16s ease, filter 0.16s ease;
+}
+
+.modal-panel.is-opening .modal-header-text {
+  animation: cascadeUp 0.44s var(--ease-lyric) 0.08s both;
+}
+
+.modal-panel.is-opening .modal-section {
+  animation: cascadeUp 0.46s var(--ease-lyric) calc(0.12s + var(--msec-i, 0) * 60ms) both;
+}
+
+.modal-panel.is-flip-out-next .modal-header-text,
+.modal-panel.is-flip-out-next .modal-body {
+  opacity: 0;
+  transform: translateX(-14px);
+  filter: blur(4px);
+}
+
+.modal-panel.is-flip-out-prev .modal-header-text,
+.modal-panel.is-flip-out-prev .modal-body {
+  opacity: 0;
+  transform: translateX(14px);
+  filter: blur(4px);
+}
+
+.modal-panel.is-flip-in-next .modal-header-text,
+.modal-panel.is-flip-in-next .modal-body {
+  animation: modalSlideInNext 0.38s var(--ease-lyric) both;
+}
+
+.modal-panel.is-flip-in-prev .modal-header-text,
+.modal-panel.is-flip-in-prev .modal-body {
+  animation: modalSlideInPrev 0.38s var(--ease-lyric) both;
+}
+
+.modal-panel.is-flip-in-next .modal-section,
+.modal-panel.is-flip-in-prev .modal-section {
+  animation: cascadeUp 0.38s var(--ease-lyric) calc(0.05s + var(--msec-i, 0) * 50ms) both;
 }
 
 .modal-header {
@@ -1003,7 +1081,8 @@ body {
 }
 
 .modal-body {
-  padding: 1.2rem 1.5rem;
+  padding: 1.2rem 1.35rem 1.2rem 1.5rem;
+  margin-right: 6px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -1155,7 +1234,8 @@ body {
 
 body.is-preboot .topbar,
 body.is-preboot .sidebar,
-body.is-preboot .vr-frame {
+body.is-preboot .vr-frame,
+body.is-preboot .mobile-fab-menu {
   opacity: 0;
   transform: translateY(14px);
   filter: blur(7px);
@@ -1190,8 +1270,8 @@ body.is-boot-anim .nav-tab-btn {
   animation: navStaggerIn 0.7s var(--ease-lyric) calc(0.55s + var(--nav-i, 0) * 115ms) both;
 }
 
-body.is-boot-anim .vr-frame {
-  animation: cascadeUp 1s var(--ease-lyric) 0.52s both;
+body.is-boot-anim .mobile-fab-menu {
+  animation: cascadeUp 0.75s var(--ease-lyric) 0.55s both;
 }
 
 /* Nhịp thác đổ khi mới từ Trang Bìa bước vào (~2.8 - 3s) */
@@ -1287,6 +1367,26 @@ body.is-boot-anim .vr-frame {
   to { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
 }
 
+@keyframes modalPopOut {
+  from { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+  to { opacity: 0; transform: scale(0.95) translateY(12px); filter: blur(6px); }
+}
+
+@keyframes fadeOutOnly {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes modalSlideInNext {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes modalSlideInPrev {
+  from { opacity: 0; transform: translateX(-16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
 @keyframes fadeOnly {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -1352,6 +1452,7 @@ body.is-boot-anim .vr-frame {
     overflow-y: auto;
     width: min(295px, 84vw);
     z-index: 50;
+    background: rgba(10, 15, 28, 0.97);
     border-radius: 0 20px 20px 0;
     transform: translateX(-105%);
     transition: transform 0.35s var(--ease-lyric);
@@ -1367,6 +1468,12 @@ body.is-boot-anim .vr-frame {
     z-index: 45;
     background: rgba(4, 6, 13, 0.68);
     backdrop-filter: blur(4px);
+  }
+
+  /* Chống iPhone Safari tự zoom trang khi bấm vào ô nhập liệu */
+  .search-input,
+  .lock-input {
+    font-size: 16px;
   }
 }
 
@@ -1453,6 +1560,14 @@ body.is-boot-anim .vr-frame {
     padding: 0.95rem;
   }
 
+  .table-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .vr-table {
+    min-width: 540px;
+  }
+
   .vr-table th,
   .vr-table td {
     padding: 0.6rem 0.7rem;
@@ -1480,6 +1595,8 @@ body.is-boot-anim .vr-frame {
 
   .modal-body {
     padding: 1rem;
+    margin-right: 0;
+    -webkit-overflow-scrolling: touch;
   }
 
   .modal-footer {

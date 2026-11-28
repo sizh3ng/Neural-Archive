@@ -140,11 +140,8 @@
     }
   }
 
-  function decodeActiveTitle(duration) {
-    const titleTextEl = el.viewport.querySelector('.section-title span:last-child');
-    if (titleTextEl && window.ArchiveRender && window.ArchiveRender.scrambleDecode) {
-      window.ArchiveRender.scrambleDecode(titleTextEl, titleTextEl.textContent, duration || 880);
-    }
+  function decodeActiveTitle() {
+    // Giữ nguyên tiêu đề tiếng Việt mượt mà, chỉ giải mã dòng hệ thống trên thanh bar
   }
 
   function renderCurrentTab(subTabId, openCardId) {

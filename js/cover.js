@@ -87,30 +87,27 @@
         }
 
         const ch = chars[index];
-        if (floating) {
-          if (ch === ' ') {
-            wordWrap = null;
-            targetEl.appendChild(document.createTextNode(' '));
-          } else {
-            if (!wordWrap) {
-              wordWrap = document.createElement('span');
-              wordWrap.className = 'word-nowrap';
-              targetEl.appendChild(wordWrap);
-            }
-            const outer = document.createElement('span');
-            outer.className = 'char-in';
+        if (ch === ' ') {
+          wordWrap = null;
+          targetEl.appendChild(document.createTextNode(' '));
+        } else {
+          if (!wordWrap) {
+            wordWrap = document.createElement('span');
+            wordWrap.className = 'word-nowrap';
+            targetEl.appendChild(wordWrap);
+          }
+          const outer = document.createElement('span');
+          outer.className = 'char-in';
+          if (floating) {
             const floatSpan = document.createElement('span');
             floatSpan.className = 'char-float';
             floatSpan.style.setProperty('--i', index);
             floatSpan.textContent = ch;
             outer.appendChild(floatSpan);
-            wordWrap.appendChild(outer);
+          } else {
+            outer.textContent = ch;
           }
-        } else {
-          const span = document.createElement('span');
-          span.className = 'char-in';
-          span.textContent = ch;
-          targetEl.appendChild(span);
+          wordWrap.appendChild(outer);
         }
 
         index += 1;
@@ -120,30 +117,6 @@
 
       step();
     });
-  }
-
-  function fillFloatingText(targetEl, text) {
-    targetEl.textContent = '';
-    const chars = Array.from(text);
-    let wordWrap = null;
-    for (let i = 0; i < chars.length; i += 1) {
-      const ch = chars[i];
-      if (ch === ' ') {
-        wordWrap = null;
-        targetEl.appendChild(document.createTextNode(' '));
-      } else {
-        if (!wordWrap) {
-          wordWrap = document.createElement('span');
-          wordWrap.className = 'word-nowrap';
-          targetEl.appendChild(wordWrap);
-        }
-        const floatSpan = document.createElement('span');
-        floatSpan.className = 'char-float';
-        floatSpan.style.setProperty('--i', i);
-        floatSpan.textContent = ch;
-        wordWrap.appendChild(floatSpan);
-      }
-    }
   }
 
   function resetAllContent() {
@@ -371,29 +344,18 @@
   }
 
   async function completeSync(mode, token) {
-    await wait(420);
+    await wait(240);
     if (token !== runId) return;
 
     el.panelMood.textContent = '(✧ω✧) synced';
-    const targetUrl = 'main.html?world=' + encodeURIComponent(mode);
+    el.coverHero.classList.add('is-exiting');
+    const footerEl = document.getElementById('coverFooter');
+    if (footerEl) footerEl.classList.add('is-exiting');
+    el.vrPanel.classList.add('is-exiting');
 
-    try {
-      const res = await fetch('main.html', { method: 'HEAD' });
-      if (res.ok) {
-        el.vrPanel.classList.add('is-exiting');
-        await wait(450);
-        window.location.href = targetUrl;
-        return;
-      }
-    } catch (err) {
-      // Bỏ qua khi chưa có main.html
-    }
-
-    el.fallbackNote.textContent =
-      'Đã đồng bộ 100% chế độ ' +
-      LOADING_MESSAGES[mode].title +
-      ' (｡･ω･)ﾉﾞ Trang Chính (main.html) sẽ được nối ở bước tiếp theo nhé!';
-    el.loadingFallback.hidden = false;
+    await wait(340);
+    if (token !== runId) return;
+    window.location.href = 'main.html?world=' + encodeURIComponent(mode);
   }
 
   function backToChoose() {

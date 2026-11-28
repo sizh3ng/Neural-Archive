@@ -1,10 +1,14 @@
 (function () {
   let modalItems = [];
   let modalIndex = 0;
+  let modalFlipTimer = null;
+  let modalOpenTimer = null;
+  let modalCloseTimer = null;
 
   const modalEl = {
     overlay: document.getElementById('loreModal'),
     backdrop: document.getElementById('modalBackdrop'),
+    panel: document.getElementById('modalPanel'),
     btnClose: document.getElementById('btnCloseModal'),
     btnDone: document.getElementById('btnModalDone'),
     btnPrev: document.getElementById('btnModalPrev'),
@@ -191,6 +195,17 @@
     });
   }
 
+  function clearModalFlipClasses() {
+    if (!modalEl.panel) return;
+    modalEl.panel.classList.remove(
+      'is-opening',
+      'is-flip-out-next',
+      'is-flip-out-prev',
+      'is-flip-in-next',
+      'is-flip-in-prev'
+    );
+  }
+
   function renderModalContent() {
     const item = modalItems[modalIndex];
     if (!item || !item.popup) return;
@@ -202,8 +217,8 @@
 
     let bodyHtml = '';
     const sections = item.popup.sections || [];
-    sections.forEach(function (sec) {
-      bodyHtml += '<div class="modal-section">';
+    sections.forEach(function (sec, idx) {
+      bodyHtml += '<div class="modal-section" style="--msec-i:' + idx + '">';
       if (sec.title) {
         bodyHtml += '<h4 class="modal-section-title">' + formatRichText(sec.title) + '</h4>';
       }
@@ -242,16 +257,66 @@
   }
 
   function openCardModal(items, index) {
+    clearTimeout(modalFlipTimer);
+    clearTimeout(modalOpenTimer);
+    clearTimeout(modalCloseTimer);
+
     modalItems = items;
     modalIndex = index || 0;
+    modalEl.overlay.classList.remove('is-closing');
+    clearModalFlipClasses();
+
     renderModalContent();
     modalEl.overlay.hidden = false;
     document.body.style.overflow = 'hidden';
+
+    void modalEl.panel.offsetWidth;
+    modalEl.panel.classList.add('is-opening');
+    modalOpenTimer = setTimeout(function () {
+      modalEl.panel.classList.remove('is-opening');
+    }, 650);
+  }
+
+  function flipModal(delta) {
+    const nextIndex = modalIndex + delta;
+    if (nextIndex < 0 || nextIndex >= modalItems.length) return;
+
+    const dir = delta > 0 ? 'next' : 'prev';
+    modalIndex = nextIndex;
+
+    clearTimeout(modalFlipTimer);
+    clearTimeout(modalOpenTimer);
+    clearModalFlipClasses();
+
+    void modalEl.panel.offsetWidth;
+    modalEl.panel.classList.add('is-flip-out-' + dir);
+
+    modalFlipTimer = setTimeout(function () {
+      renderModalContent();
+      modalEl.panel.classList.remove('is-flip-out-' + dir);
+      void modalEl.panel.offsetWidth;
+      modalEl.panel.classList.add('is-flip-in-' + dir);
+
+      modalFlipTimer = setTimeout(function () {
+        modalEl.panel.classList.remove('is-flip-in-' + dir);
+      }, 450);
+    }, 160);
   }
 
   function closeModal() {
-    modalEl.overlay.hidden = true;
-    document.body.style.overflow = '';
+    if (modalEl.overlay.hidden || modalEl.overlay.classList.contains('is-closing')) return;
+
+    clearTimeout(modalFlipTimer);
+    clearTimeout(modalOpenTimer);
+    clearTimeout(modalCloseTimer);
+    clearModalFlipClasses();
+
+    modalEl.overlay.classList.add('is-closing');
+    modalCloseTimer = setTimeout(function () {
+      modalEl.overlay.hidden = true;
+      modalEl.overlay.classList.remove('is-closing');
+      document.body.style.overflow = '';
+    }, 240);
   }
 
   function renderSection(container, sectionData, options) {
@@ -389,7 +454,6 @@
     const chars = Array.from(text);
     if (!chars.length) return;
 
-    // Giữ cố định chiều cao lúc đang nhảy chữ để không bị nhảy dòng giật layout
     node.textContent = text;
     const lockedHeight = node.getBoundingClientRect().height;
     if (lockedHeight > 0) {
@@ -428,22 +492,14 @@
   modalEl.btnClose.addEventListener('click', closeModal);
   modalEl.btnDone.addEventListener('click', closeModal);
   modalEl.backdrop.addEventListener('click', closeModal);
-  modalEl.btnPrev.addEventListener('click', function () {
-    if (modalIndex > 0) {
-      modalIndex -= 1;
-      renderModalContent();
-    }
-  });
-  modalEl.btnNext.addEventListener('click', function () {
-    if (modalIndex < modalItems.length - 1) {
-      modalIndex += 1;
-      renderModalContent();
-    }
-  });
+  modalEl.btnPrev.addEventListener('click', function () { flipModal(-1); });
+  modalEl.btnNext.addEventListener('click', function () { flipModal(1); });
+
   document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && !modalEl.overlay.hidden) {
-      closeModal();
-    }
+    if (modalEl.overlay.hidden) return;
+    if (event.key === 'Escape') closeModal();
+    if (event.key === 'ArrowLeft') flipModal(-1);
+    if (event.key === 'ArrowRight') flipModal(1);
   });
 
   window.ArchiveRender = {
