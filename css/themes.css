@@ -1,0 +1,78 @@
+/* Tone màu tự động chuyển theo Kỷ Nguyên đang đọc */
+body {
+  --theme-accent: #8ce4ff;
+  --theme-accent-2: #b9d7ff;
+  --theme-soft: rgba(140, 228, 255, 0.1);
+  --theme-border: rgba(140, 228, 255, 0.3);
+  --theme-glow: rgba(140, 228, 255, 0.2);
+  --ambient-one: rgba(125, 229, 255, 0.19);
+  --ambient-two: rgba(191, 164, 247, 0.16);
+}
+
+/* Quy tắc cốt lõi */
+body[data-theme="core"] {
+  --theme-accent: #8ce4ff;
+  --theme-accent-2: #a8ffd9;
+  --theme-soft: rgba(140, 228, 255, 0.11);
+  --theme-border: rgba(140, 228, 255, 0.32);
+  --theme-glow: rgba(140, 228, 255, 0.22);
+  --ambient-one: rgba(125, 229, 255, 0.2);
+  --ambient-two: rgba(164, 186, 224, 0.15);
+}
+
+/* Tuyến 1: Biopunk (Tím thạch anh + Xanh ngọc sinh học) */
+body[data-theme="biopunk"] {
+  --theme-accent: #cba8ff;
+  --theme-accent-2: #6ef3c5;
+  --theme-soft: rgba(203, 168, 255, 0.11);
+  --theme-border: rgba(203, 168, 255, 0.34);
+  --theme-glow: rgba(203, 168, 255, 0.24);
+  --ambient-one: rgba(195, 148, 255, 0.22);
+  --ambient-two: rgba(110, 243, 197, 0.15);
+}
+
+/* Tuyến 2: Apocalypse (Đỏ san hô + Hổ phách tro tàn) */
+body[data-theme="apocalypse"] {
+  --theme-accent: #ff8e99;
+  --theme-accent-2: #f4be7e;
+  --theme-soft: rgba(255, 142, 153, 0.11);
+  --theme-border: rgba(255, 142, 153, 0.34);
+  --theme-glow: rgba(255, 142, 153, 0.24);
+  --ambient-one: rgba(255, 118, 134, 0.2);
+  --ambient-two: rgba(244, 190, 126, 0.15);
+}
+
+/* Tuyến 3: Solarpunk (Xanh ngọc bích + Vàng nắng ấm) */
+body[data-theme="solarpunk"] {
+  --theme-accent: #7df5ce;
+  --theme-accent-2: #ffe59e;
+  --theme-soft: rgba(125, 245, 206, 0.11);
+  --theme-border: rgba(125, 245, 206, 0.34);
+  --theme-glow: rgba(125, 245, 206, 0.22);
+  --ambient-one: rgba(125, 245, 206, 0.2);
+  --ambient-two: rgba(255, 229, 158, 0.15);
+}
+
+/* Cổng Lưu Trữ Tối Cao (Vàng kim + Hồng tím lượng tử) */
+body[data-theme="classified"] {
+  --theme-accent: #ffe094;
+  --theme-accent-2: #f6a9cf;
+  --theme-soft: rgba(255, 224, 148, 0.12);
+  --theme-border: rgba(255, 224, 148, 0.36);
+  --theme-glow: rgba(255, 224, 148, 0.24);
+  --ambient-one: rgba(255, 214, 130, 0.2);
+  --ambient-two: rgba(246, 169, 207, 0.18);
+}
+
+/* Khớp nền ambient chuyển mượt */
+.ambient-glow {
+  transition: background 0.8s var(--ease-lyric);
+}
+
+.ambient-glow--one {
+  background: radial-gradient(circle, var(--ambient-one), transparent 70%);
+}
+
+.ambient-glow--two {
+  background: radial-gradient(circle, var(--ambient-two), transparent 70%);
+}

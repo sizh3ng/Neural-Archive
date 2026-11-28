@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neural Archive — Hồ Sơ Kỷ Nguyên</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=JetBrains+Mono:wght@300;400&family=Lexend:wght@200;300;400;500&family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body data-world="ouroboros" data-theme="core">
+  <!-- Nền VR đồng bộ Trang Bìa -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow ambient-glow--one"></div>
+    <div class="ambient-glow ambient-glow--two"></div>
+    <canvas class="particle-canvas" id="particleCanvas"></canvas>
+  </div>
+
+  <!-- Thanh Topbar cố định -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn mobile-menu-btn" id="btnMobileMenu" aria-label="Mở mục lục">
+        ☰
+      </button>
+      <a href="index.html" class="nav-pill nav-pill--back">
+        <span aria-hidden="true">◂</span>
+        <span>Trang bìa</span>
+      </a>
+      <a href="https://vennelwyn-del.github.io/Baoungdoinhau/" class="nav-pill nav-pill--home">
+        <span aria-hidden="true">⌂</span>
+        <span>Về web chính</span>
+      </a>
+    </div>
+
+    <!-- Chuyển nhanh Ouroboros / Chronos -->
+    <div class="topbar-center">
+      <div class="world-switcher" role="tablist" aria-label="Chọn hệ thống hồ sơ">
+        <button type="button" class="world-switch-btn" id="switchOuroboros" data-world-target="ouroboros">
+          <span class="ws-icon">◈</span>
+          <span>Ouroboros</span>
+        </button>
+        <button type="button" class="world-switch-btn" id="switchChronos" data-world-target="chronos">
+          <span class="ws-icon">❖</span>
+          <span>Chronos</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tìm kiếm nhanh -->
+    <div class="topbar-right">
+      <div class="search-box" id="searchBox">
+        <span class="search-icon" aria-hidden="true">⌕</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Tìm địa danh, khái niệm..."
+          autocomplete="off"
+        />
+        <button type="button" class="search-clear" id="btnClearSearch" hidden aria-label="Xóa tìm kiếm">✕</button>
+        <div class="search-results" id="searchResults" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Lớp nền tối khi mở menu trên điện thoại -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <!-- Bố cục chính: Sidebar + Khung Đọc VR -->
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="Mục lục hồ sơ">
+      <div class="sidebar-world-card">
+        <p class="swc-eyebrow" id="sidebarWorldEyebrow">GIAO THỨC ĐANG MỞ</p>
+        <h2 class="swc-title" id="sidebarWorldTitle">Ouroboros</h2>
+        <p class="swc-desc" id="sidebarWorldDesc">Giải mã cốt truyện ẩn · 30 ngày sinh tử</p>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-footer">
+        <span class="sf-mood" id="sidebarMood">(ㅅ´˘`) synced</span>
+        <span class="sf-basin">ᥫ᭡.ִֶָ𓂃ysz</span>
+      </div>
+    </aside>
+
+    <main class="reader-shell">
+      <section class="vr-frame" id="vrFrame">
+        <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+        <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+        <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+        <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+        <div class="frame-bar">
+          <span class="frame-breadcrumb" id="frameBreadcrumb">OUROBOROS // QUY TẮC CỐT LÕI</span>
+          <span class="frame-theme-tag" id="frameThemeTag">✧ SYSTEM CORE</span>
+        </div>
+
+        <!-- Vùng nội dung chính chuyển tab có animation -->
+        <div class="content-viewport" id="contentViewport"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Popup VR Modal cho nội dung dài -->
+  <div class="modal-overlay" id="loreModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <article class="modal-panel" id="modalPanel">
+      <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+      <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+      <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+      <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+      <header class="modal-header">
+        <div class="modal-header-text">
+          <span class="modal-badge" id="modalBadge">HỒ SƠ CHI TIẾT</span>
+          <h3 class="modal-title" id="modalTitle">Tiêu đề</h3>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+        </div>
+        <button type="button" class="modal-close" id="btnCloseModal" aria-label="Đóng cửa sổ">✕</button>
+      </header>
+
+      <div class="modal-body" id="modalBody"></div>
+
+      <footer class="modal-footer" id="modalFooter">
+        <div class="modal-nav-group" id="modalNavGroup">
+          <button type="button" class="modal-nav-btn" id="btnModalPrev">◂ Trước</button>
+          <span class="modal-counter" id="modalCounter">1 / 4</span>
+          <button type="button" class="modal-nav-btn" id="btnModalNext">Sau ▸</button>
+        </div>
+        <button type="button" class="modal-done-btn" id="btnModalDone">Đóng hồ sơ</button>
+      </footer>
+    </article>
+  </div>
+
+  <!-- Nút lên đầu trang -->
+  <button type="button" class="scroll-top-btn" id="btnScrollTop" hidden aria-label="Lên đầu trang">↑</button>
+
+  <!-- Nạp dữ liệu Phương án A -->
+  <script src="data/ouroboros/core.js"></script>
+  <script src="data/ouroboros/timeline-1.js"></script>
+  <script src="data/ouroboros/timeline-2.js"></script>
+  <script src="data/ouroboros/timeline-3.js"></script>
+  <script src="data/ouroboros/classified.js"></script>
+
+  <script src="data/chronos/core.js"></script>
+  <script src="data/chronos/timeline-1.js"></script>
+  <script src="data/chronos/timeline-2.js"></script>
+  <script src="data/chronos/timeline-3.js"></script>
+
+  <!-- Logic ứng dụng -->
+  <script src="js/lock-system.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
