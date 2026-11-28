@@ -1,24 +1,46 @@
-/* Tone màu tự động chuyển theo Kỷ Nguyên đang đọc */
-body {
-  --theme-accent: #8ce4ff;
-  --theme-accent-2: #b9d7ff;
-  --theme-soft: rgba(140, 228, 255, 0.1);
-  --theme-border: rgba(140, 228, 255, 0.3);
-  --theme-glow: rgba(140, 228, 255, 0.2);
-  --ambient-one: rgba(125, 229, 255, 0.19);
-  --ambient-two: rgba(191, 164, 247, 0.16);
+/* Màu nhận diện tổng thể của 2 giao thức (khớp với Trang Bìa) */
+body[data-world="ouroboros"] {
+  --world-accent: #f6a9cf;
+  --world-accent-2: #c79eff;
+  --world-accent-3: #ffe29a;
+  --world-soft: rgba(246, 169, 207, 0.1);
+  --world-border: rgba(246, 169, 207, 0.35);
+  --world-glow: rgba(246, 169, 207, 0.22);
+  --world-gradient: linear-gradient(120deg, #ffe29a 0%, #f6a9cf 38%, #c79eff 72%, #ffe29a 100%);
 }
 
-/* Quy tắc cốt lõi */
-body[data-theme="core"] {
-  --theme-accent: #8ce4ff;
-  --theme-accent-2: #a8ffd9;
-  --theme-soft: rgba(140, 228, 255, 0.11);
-  --theme-border: rgba(140, 228, 255, 0.32);
-  --theme-glow: rgba(140, 228, 255, 0.22);
-  --ambient-one: rgba(125, 229, 255, 0.2);
-  --ambient-two: rgba(164, 186, 224, 0.15);
+body[data-world="chronos"] {
+  --world-accent: #7affd4;
+  --world-accent-2: #74e8ff;
+  --world-accent-3: #9ab8ff;
+  --world-soft: rgba(122, 255, 212, 0.095);
+  --world-border: rgba(122, 255, 212, 0.35);
+  --world-glow: rgba(122, 255, 212, 0.22);
+  --world-gradient: linear-gradient(120deg, #74e8ff 0%, #7affd4 40%, #9ab8ff 74%, #74e8ff 100%);
 }
+
+/* Mặc định & Tab I (Quy tắc cốt lõi) ăn theo màu giao thức đang chọn */
+body[data-world="ouroboros"][data-theme="core"] {
+  --theme-accent: #f6a9cf;
+  --theme-accent-2: #ffe29a;
+  --theme-soft: rgba(246, 169, 207, 0.11);
+  --theme-border: rgba(246, 169, 207, 0.36);
+  --theme-glow: rgba(246, 169, 207, 0.24);
+  --ambient-one: rgba(246, 169, 207, 0.21);
+  --ambient-two: rgba(199, 158, 255, 0.18);
+}
+
+body[data-world="chronos"][data-theme="core"] {
+  --theme-accent: #7affd4;
+  --theme-accent-2: #74e8ff;
+  --theme-soft: rgba(122, 255, 212, 0.1);
+  --theme-border: rgba(122, 255, 212, 0.36);
+  --theme-glow: rgba(122, 255, 212, 0.22);
+  --ambient-one: rgba(116, 232, 255, 0.2);
+  --ambient-two: rgba(122, 255, 212, 0.17);
+}
+
+/* --- Màu riêng từng Kỷ Nguyên (giữ nguyên) --- */
 
 /* Tuyến 1: Biopunk (Tím thạch anh + Xanh ngọc sinh học) */
 body[data-theme="biopunk"] {
@@ -64,7 +86,6 @@ body[data-theme="classified"] {
   --ambient-two: rgba(246, 169, 207, 0.18);
 }
 
-/* Khớp nền ambient chuyển mượt */
 .ambient-glow {
   transition: background 0.8s var(--ease-lyric);
 }

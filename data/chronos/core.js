@@ -23,37 +23,72 @@ window.WORLDS.chronos.core = {
         {
           type: 'cards',
           title: 'Ba Quy Tắc Vận Hành Cốt Lõi',
-          hint: 'Full-Dive VR thuần túy & Không khóa tuyến',
+          hint: 'Nhấn vào từng thẻ để mở quy tắc chi tiết ↗',
           items: [
             {
               id: 'chro-rule-1',
               badge: '01 · FULL-DIVE VR',
               title: '1 Mạng Duy Nhất & Ngắt Đồng Bộ',
-              summary: 'Đồng bộ 100% sóng não và cảm giác với siêu máy chủ lượng tử sinh học CHRONOS.',
-              bullets: [
-                '**Không kho đồ ảo & Không giảm đau:** Mọi vật phẩm đều có trọng lượng thực; mất máu, đói khát, nhiễm trùng, kiệt sức hay sang chấn bào mòn trực tiếp khả năng sinh tồn.',
-                '**Cơ chế Ngắt Đồng Bộ khi tử vong:** Mỗi nhân vật chỉ có 1 mạng duy nhất. Khi tử vong, hệ thống ngắt đồng bộ sóng não đưa bạn về **Sảnh Khoang Kết Nối Thực Tế Ảo** để tự do tạo nhân vật mới ở bất kỳ tuyến nào **(không bao giờ bị khóa tuyến)**.'
-              ]
+              summary:
+                'Kết nối toàn phần với máy chủ CHRONOS: không kho đồ ảo, không giảm đau; tử vong sẽ ngắt đồng bộ chứ không khóa tuyến.',
+              kaomoji: '(｡･ω･)ﾉﾞ',
+              popup: {
+                subtitle: 'Thực Tế Ảo Toàn Phần (Full-Dive Neural VR)',
+                sections: [
+                  {
+                    bullets: [
+                      'Trong thế giới thực, người chơi nằm trong **Khoang Kết Nối Thần Kinh Toàn Phần (Full-Dive Neural Pod)** đồng bộ hóa 100% sóng não và hệ thần kinh cảm giác với siêu máy chủ lượng tử sinh học **CHRONOS**. Toàn bộ thế giới vận hành với độ khắc nghiệt vật lý và sinh học 100% như đời thực.',
+                      '**Không có kho đồ không gian ảo:** Mọi vũ khí, đạn dược, lương thực, nước uống hay vật phẩm đều có trọng lượng thực và phải được mang vác bằng ba lô, túi đeo hoặc giắt trên người.',
+                      '**Không có cơ chế giảm đau hay kỹ năng gian lận:** Mất máu, đói khát, nhiễm trùng, kiệt sức hay chấn thương tinh thần sẽ bào mòn trực tiếp khả năng sinh tồn của nhân vật.',
+                      '**Cơ chế Ngắt Đồng Bộ khi tử vong:** Mỗi nhân vật khởi tạo chỉ có 1 mạng duy nhất. Khi nhân vật tử vong, hệ thống ngắt đồng bộ sóng não đưa người chơi trở về **Sảnh Khoang Kết Nối Thực Tế Ảo** để tự do khởi tạo nhân vật mới ở bất kỳ tuyến thời gian nào **(các tuyến thời gian không bao giờ bị khóa)**.'
+                    ]
+                  }
+                ]
+              }
             },
             {
               id: 'chro-rule-2',
               badge: '02 · TUYẾN TÍNH',
               title: 'Trục 1.200 Năm & Tùy Chọn Mốc Ngày',
-              summary: 'Ba kỷ nguyên nối tiếp nhau theo dòng chảy nhân quả tuyến tính.',
-              bullets: [
-                '**Tuyến 1 & Tuyến 2:** Tự do chọn **số ngày đếm ngược** trước biến cố lớn nhất. Khi chạm mốc `00:00:00`, thế giới không kết thúc mà **chuyển tiếp trực tiếp sang giai đoạn lịch sử tiếp theo** tùy theo kết quả hành động của bạn.',
-                '**Tuyến 3:** Không áp dụng đồng hồ đếm ngược sinh tử; thời gian mở rộng vô hạn để tự do trải nghiệm.'
-              ]
+              summary:
+                'Tuyến 1 & 2 cho tự chọn ngày đếm ngược và chuyển tiếp trực tiếp sang kỷ nguyên sau khi chạm 00:00:00; Tuyến 3 mở rộng vô hạn.',
+              kaomoji: '❖',
+              popup: {
+                subtitle: 'Dòng chảy nhân quả tuyến tính qua ba kỷ nguyên',
+                sections: [
+                  {
+                    bullets: [
+                      'Ba tuyến thời gian trong **CHRONOS** là ba kỷ nguyên lịch sử nối tiếp nhau theo dòng chảy nhân quả tuyến tính (thời gian trong thế giới trôi qua theo từng phút thực tế với mỗi lượt hành động).',
+                      'Tại **Tuyến 1** và **Tuyến 2**, người chơi được tự do lựa chọn **số ngày đếm ngược** trước biến cố lớn nhất của thời đại đó. Khi đồng hồ đếm ngược chạm mốc `00:00:00`, thế giới không kết thúc mà sẽ **chuyển tiếp trực tiếp sang giai đoạn lịch sử tiếp theo** dựa trên kết quả hành động của người chơi.',
+                      'Tại **Tuyến 3**, hệ thống không áp dụng đồng hồ đếm ngược sinh tử; thời gian mở rộng vô hạn để người chơi tự do trải nghiệm nền văn minh hậu tận thế.'
+                    ]
+                  }
+                ]
+              }
             },
             {
               id: 'chro-rule-3',
               badge: '03 · KHÔNG GIAN',
               title: 'Lưu Vực Địa Lý Đồng Tâm (25km)',
-              summary: 'Kết xuất ở mật độ phân tử tối đa, biến đổi diện mạo qua 1.200 năm.',
-              bullets: [
-                'Cả ba tuyến thời gian diễn ra trên cùng một lưu vực địa lý bán kính **25km**.',
-                'Xoay quanh **4 tọa độ trọng yếu:** Trục Trung Tâm `(0,0)`, Tầng Thượng (`800m`), Tầng Đáy & Phía Nam (`0–8km`), và Vành Đai Ngoại Ô Phía Đông (`15–20km`).'
-              ]
+              summary:
+                'Kết xuất ở mật độ phân tử tối đa trên cùng một lưu vực 25km, biến đổi diện mạo qua 1.200 năm lịch sử.',
+              kaomoji: '✧',
+              popup: {
+                subtitle: 'Bốn tọa độ trọng yếu xuyên suốt 1.200 năm',
+                sections: [
+                  {
+                    paragraphs: [
+                      'Cả ba tuyến thời gian đều diễn ra trên cùng một lưu vực địa lý bán kính **25km** được máy chủ kết xuất ở mật độ phân tử tối đa, biến đổi diện mạo qua **1.200 năm lịch sử** xoay quanh **4 tọa độ trọng yếu**:'
+                    ],
+                    bullets: [
+                      '**Trục Trung Tâm `(0,0)`**',
+                      '**Tầng Thượng (Độ cao 800 mét)**',
+                      '**Tầng Đáy & Phía Nam (Bán kính 0–8km)**',
+                      '**Vành Đai Ngoại Ô Phía Đông (Cách trung tâm 15–20km)**'
+                    ]
+                  }
+                ]
+              }
             }
           ]
         },
