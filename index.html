@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neural Archive — Ouroboros &amp; Chronos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Fredoka:wght@500;600&family=JetBrains+Mono:wght@300;400&family=Lexend:wght@200;300;400;500&family=M+PLUS+Rounded+1c:wght@500;700&family=Space+Grotesk:wght@300;400;500;600&family=Syne:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/cover.css" />
+</head>
+<body>
+  <!-- Nền môi trường VR -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow ambient-glow--one"></div>
+    <div class="ambient-glow ambient-glow--two"></div>
+    <canvas class="particle-canvas" id="particleCanvas"></canvas>
+  </div>
+
+  <main class="cover-shell">
+    <!-- Khối tiêu đề phía trên khung VR -->
+    <header class="cover-hero" id="coverHero">
+      <p class="hero-kicker">◈ HỆ THỐNG THẦN KINH THỰC TẾ ẢO ◈</p>
+      <h1 class="hero-title">NEURAL ARCHIVE</h1>
+      <div class="hero-divider" aria-hidden="true">
+        <span class="divider-line"></span>
+        <span class="divider-star">✦</span>
+        <span class="divider-line"></span>
+      </div>
+      <p class="hero-subtitle">Cẩm nang Thế giới × Hồ sơ Kỷ nguyên</p>
+    </header>
+
+    <!-- Khung VR nâng cấp -->
+    <section class="vr-panel" id="vrPanel" aria-label="Giao diện kết nối thực tế ảo">
+      <!-- 4 góc HUD mảnh mai -->
+      <span class="hud-corner hud-corner--tl" aria-hidden="true"></span>
+      <span class="hud-corner hud-corner--tr" aria-hidden="true"></span>
+      <span class="hud-corner hud-corner--bl" aria-hidden="true"></span>
+      <span class="hud-corner hud-corner--br" aria-hidden="true"></span>
+
+      <!-- Vòng quỹ đạo chìm trang trí -->
+      <div class="panel-watermark" aria-hidden="true">
+        <span class="wm-ring wm-ring--outer"></span>
+        <span class="wm-ring wm-ring--inner"></span>
+      </div>
+
+      <!-- Thanh đầu khung VR: căn giữa FULL-DIVE INTERFACE -->
+      <header class="vr-header">
+        <div class="vr-header-spacer" aria-hidden="true"></div>
+        <span class="vr-header-mid">✧ FULL-DIVE INTERFACE ✧</span>
+        <div class="vr-header-actions">
+          <button type="button" class="skip-btn" id="btnSkip">Bỏ qua »</button>
+        </div>
+      </header>
+
+      <!-- Sân khấu Lyric-Typography -->
+      <div class="vr-stage" id="vrStage">
+        <div class="intro-block" id="introBlock">
+          <p class="lyric-line line-status" id="lineStatus">
+            <span class="typed-target"></span><span class="cursor" aria-hidden="true"></span>
+          </p>
+          <p class="lyric-line line-welcome" id="lineWelcome">
+            <span class="typed-target"></span><span class="cursor" aria-hidden="true"></span>
+          </p>
+          <p class="lyric-line line-lead" id="lineLead">
+            <span class="typed-target"></span><span class="cursor" aria-hidden="true"></span>
+          </p>
+        </div>
+
+        <!-- 2 dòng giao thức: giữ nguyên chữ Ouroboros & Chronos để trượt ra giữa -->
+        <div class="protocol-stage" id="protocolStage">
+          <div class="protocol-item" id="itemOuroboros" data-mode="ouroboros">
+            <button type="button" class="protocol-trigger" id="btnOuroboros" tabindex="-1">
+              <span class="proto-prefix" id="prefixOuroboros" aria-hidden="true">»&nbsp;</span>
+              <span class="proto-name-wrap">
+                <span class="proto-name" id="nameOuroboros"></span>
+                <span class="proto-kaomoji" aria-hidden="true">Ი︵𐑼</span>
+              </span>
+              <span class="proto-desc" id="descOuroboros"></span>
+              <span class="cursor" aria-hidden="true"></span>
+            </button>
+            <div class="proto-card-meta">
+              <span class="proto-divider" aria-hidden="true"></span>
+              <p class="proto-subtag">Giải mã cốt truyện ẩn · 30 ngày sinh tử</p>
+              <span class="proto-enter-hint" aria-hidden="true">Truy cập hồ sơ ▸</span>
+            </div>
+          </div>
+
+          <div class="protocol-item" id="itemChronos" data-mode="chronos">
+            <button type="button" class="protocol-trigger" id="btnChronos" tabindex="-1">
+              <span class="proto-prefix" id="prefixChronos" aria-hidden="true">»&nbsp;</span>
+              <span class="proto-name-wrap">
+                <span class="proto-name" id="nameChronos"></span>
+                <span class="proto-kaomoji" aria-hidden="true">Ი︵𐑼</span>
+              </span>
+              <span class="proto-desc" id="descChronos"></span>
+              <span class="cursor" aria-hidden="true"></span>
+            </button>
+            <div class="proto-card-meta">
+              <span class="proto-divider" aria-hidden="true"></span>
+              <p class="proto-subtag">Thế giới mở sandbox · Trục 1.200 năm</p>
+              <span class="proto-enter-hint" aria-hidden="true">Truy cập hồ sơ ▸</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Giao diện Loading đồng bộ VR -->
+        <div class="loading-stage" id="loadingStage" aria-hidden="true">
+          <div class="loading-orbit">
+            <span class="orbit-ring"></span>
+            <span class="orbit-ring orbit-ring--inner"></span>
+            <span class="orbit-symbol" id="loadingSymbol">◈</span>
+          </div>
+          <p class="loading-title" id="loadingTitle">Ouroboros</p>
+          <p class="loading-status" id="loadingStatus">Đang đồng bộ khoang thần kinh... (｡･ω･)ﾉﾞ</p>
+          <div class="loading-bar-track">
+            <div class="loading-bar-fill" id="loadingBarFill"></div>
+          </div>
+          <div class="loading-meta">
+            <span id="loadingCode">NEURAL-SYNC // FULL-DIVE</span>
+            <span id="loadingPercent">0%</span>
+          </div>
+          <div class="loading-fallback" id="loadingFallback" hidden>
+            <p class="fallback-note" id="fallbackNote"></p>
+            <button type="button" class="ghost-btn" id="btnBackFromLoading">↺ Quay lại chọn chế độ</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Thanh chân khung VR mini -->
+      <footer class="vr-panel-footer">
+        <span class="panel-meta-right" id="panelMood">(ㅅ´˘`) connecting</span>
+      </footer>
+    </section>
+
+    <!-- Nút điều khiển dưới khung -->
+    <div class="cover-footer" id="coverFooter">
+      <button type="button" class="choose-btn" id="btnChooseMode">
+        <span class="choose-btn-glow" aria-hidden="true"></span>
+        <span class="choose-btn-inner">
+          <span class="choose-btn-deco" aria-hidden="true">✦</span>
+          <span class="choose-btn-label">Chọn chế độ chơi</span>
+          <span class="choose-btn-arrow" aria-hidden="true">▸</span>
+        </span>
+      </button>
+      <button type="button" class="replay-btn" id="btnReplay" hidden>↺ Xem lại giới thiệu</button>
+    </div>
+  </main>
+
+  <script src="js/cover.js"></script>
+</body>
+</html>

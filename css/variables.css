@@ -1,0 +1,36 @@
+:root {
+  /* Fonts: Lexend mảnh đẹp cho nội dung, Space Grotesk cho dòng kết nối & tên hệ thống */
+  --font-sans: 'Lexend', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', 'Lexend', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Lexend', monospace;
+
+  /* Nền & Bề mặt kính VR */
+  --bg-void: #060912;
+  --bg-surface: rgba(11, 16, 29, 0.74);
+  --bg-surface-card: rgba(255, 255, 255, 0.025);
+  --border-subtle: rgba(164, 186, 224, 0.16);
+  --border-bright: rgba(164, 186, 224, 0.36);
+
+  /* Chữ */
+  --text-primary: #eef4fc;
+  --text-secondary: #bccae0;
+  --text-muted: #7688a8;
+
+  /* Màu chủ đạo & Màu hai giao thức */
+  --accent-vr: #8ce4ff;
+  --accent-vr-soft: rgba(140, 228, 255, 0.14);
+
+  --accent-ouro: #ebd082;
+  --accent-ouro-alt: #c5abfa;
+  --accent-ouro-glow: rgba(235, 208, 130, 0.28);
+
+  --accent-chro: #7de5ff;
+  --accent-chro-alt: #82f0c8;
+  --accent-chro-glow: rgba(125, 229, 255, 0.28);
+
+  /* Bo góc & Đường cong animation kiểu Lyric Video */
+  --radius-panel: 22px;
+  --radius-pill: 999px;
+  --ease-lyric: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
