@@ -34,6 +34,7 @@
 
   const el = {
     coverHero: document.getElementById('coverHero'),
+    coverFooter: document.getElementById('coverFooter'),
     vrPanel: document.getElementById('vrPanel'),
     vrStage: document.getElementById('vrStage'),
     panelMood: document.getElementById('panelMood'),
@@ -119,8 +120,34 @@
     });
   }
 
+  function fillFloatingText(targetEl, text) {
+    targetEl.textContent = '';
+    const chars = Array.from(text);
+    let wordWrap = null;
+    for (let i = 0; i < chars.length; i += 1) {
+      const ch = chars[i];
+      if (ch === ' ') {
+        wordWrap = null;
+        targetEl.appendChild(document.createTextNode(' '));
+      } else {
+        if (!wordWrap) {
+          wordWrap = document.createElement('span');
+          wordWrap.className = 'word-nowrap';
+          targetEl.appendChild(wordWrap);
+        }
+        const floatSpan = document.createElement('span');
+        floatSpan.className = 'char-float';
+        floatSpan.style.setProperty('--i', i);
+        floatSpan.textContent = ch;
+        wordWrap.appendChild(floatSpan);
+      }
+    }
+  }
+
   function resetAllContent() {
     el.vrStage.style.minHeight = '';
+    el.coverHero.classList.remove('is-exiting');
+    if (el.coverFooter) el.coverFooter.classList.remove('is-exiting');
     el.vrPanel.classList.remove(
       'is-dissolving',
       'is-choosing',
@@ -166,21 +193,23 @@
     await wait(550);
     if (token !== runId) return;
 
-    // Dòng 1: từng chữ lơ lửng nhẹ nhàng
     el.lineStatus.classList.add('is-typing');
     if (!(await typeText(el.lineStatus.querySelector('.typed-target'), TEXT.status, 28, token, true))) return;
     el.lineStatus.classList.remove('is-typing');
     await wait(380);
+    if (token !== runId) return;
 
     el.lineWelcome.classList.add('is-typing');
     if (!(await typeText(el.lineWelcome.querySelector('.typed-target'), TEXT.welcome, 26, token, false))) return;
     el.lineWelcome.classList.remove('is-typing');
     await wait(280);
+    if (token !== runId) return;
 
     el.lineLead.classList.add('is-typing');
     if (!(await typeText(el.lineLead.querySelector('.typed-target'), TEXT.lead, 24, token, false))) return;
     el.lineLead.classList.remove('is-typing');
     await wait(260);
+    if (token !== runId) return;
 
     el.itemOuro.classList.add('is-typing');
     el.prefixOuro.classList.add('is-visible');
@@ -190,6 +219,7 @@
     if (!(await typeText(el.descOuro, TEXT.ouroDesc, 21, token, false))) return;
     el.itemOuro.classList.remove('is-typing');
     await wait(240);
+    if (token !== runId) return;
 
     el.itemChro.classList.add('is-typing');
     el.prefixChro.classList.add('is-visible');
@@ -349,8 +379,7 @@
 
     el.panelMood.textContent = '(✧ω✧) synced';
     el.coverHero.classList.add('is-exiting');
-    const footerEl = document.getElementById('coverFooter');
-    if (footerEl) footerEl.classList.add('is-exiting');
+    if (el.coverFooter) el.coverFooter.classList.add('is-exiting');
     el.vrPanel.classList.add('is-exiting');
 
     await wait(340);
@@ -363,6 +392,8 @@
     runId += 1;
     state = 'choosing';
     el.panelMood.textContent = '( •̀ ω •́ )✧ select';
+    el.coverHero.classList.remove('is-exiting');
+    if (el.coverFooter) el.coverFooter.classList.remove('is-exiting');
     el.vrPanel.classList.remove('is-loading', 'is-exiting');
     el.vrPanel.removeAttribute('data-selected');
     el.loadingStage.setAttribute('aria-hidden', 'true');

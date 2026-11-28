@@ -131,17 +131,26 @@
     const crumbText = WORLD_META[currentWorld].title.toUpperCase() + ' // ' + label.toUpperCase();
 
     el.body.setAttribute('data-theme', theme);
-    if (window.ArchiveRender && window.ArchiveRender.scrambleDecode) {
-      window.ArchiveRender.scrambleDecode(el.frameBreadcrumb, crumbText, isBoot ? 1500 : 750);
-      window.ArchiveRender.scrambleDecode(el.frameThemeTag, def.tag, isBoot ? 1250 : 620);
+  if (window.ArchiveRender && window.ArchiveRender.scrambleDecode) {
+      window.ArchiveRender.scrambleDecode(el.frameBreadcrumb, crumbText, isBoot ? 1550 : 950, isBoot ? 620 : 0);
+      window.ArchiveRender.scrambleDecode(el.frameThemeTag, def.tag, isBoot ? 1350 : 800, isBoot ? 620 : 0);
     } else {
       el.frameBreadcrumb.textContent = crumbText;
       el.frameThemeTag.textContent = def.tag;
     }
   }
 
-  function decodeActiveTitle() {
-    // Giữ nguyên tiêu đề tiếng Việt mượt mà, chỉ giải mã dòng hệ thống trên thanh bar
+  function decodeActiveTitle(duration, delay) {
+    const titleTextEl = el.viewport.querySelector('.section-title span:last-child');
+    if (titleTextEl && window.ArchiveRender && window.ArchiveRender.scrambleDecode) {
+      window.ArchiveRender.scrambleDecode(
+        titleTextEl,
+        titleTextEl.textContent,
+        duration || 780,
+        delay || 0,
+        'title'
+      );
+    }
   }
 
   function renderCurrentTab(subTabId, openCardId) {
@@ -195,7 +204,7 @@
       el.viewport.classList.remove('is-leaving');
       void el.viewport.offsetWidth;
       el.viewport.classList.add('is-entering');
-      decodeActiveTitle(880);
+      decodeActiveTitle(1050, 0);
     }, 190);
   }
 
@@ -444,10 +453,10 @@
       requestAnimationFrame(function () {
         el.body.classList.remove('is-preboot');
         el.body.classList.add('is-boot-anim');
-        decodeActiveTitle(1850);
+       decodeActiveTitle(1850, 760);
         setTimeout(function () {
           el.body.classList.remove('is-boot-anim');
-        }, 2100);
+        }, 2800);
       });
     }
   });

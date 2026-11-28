@@ -442,51 +442,69 @@
     }
   }
 
-  const DECODE_GLYPHS = 'aceimnorstuvxz01·-';
-  const decodeFrames = new WeakMap();
+  const DECODE_GLYPHS = '◈✦❖·01·01';
+  const decodeTasks = new WeakMap();
 
-  function scrambleDecode(node, finalText, duration) {
+  function scrambleDecode(node, finalText, duration, delay) {
     if (!node) return;
-    const prev = decodeFrames.get(node);
-    if (prev) cancelAnimationFrame(prev);
+    const prev = decodeTasks.get(node);
+    if (prev) {
+      if (prev.timer) clearTimeout(prev.timer);
+      if (prev.raf) cancelAnimationFrame(prev.raf);
+    }
 
     const text = String(finalText || '');
     const chars = Array.from(text);
     if (!chars.length) return;
 
-    node.textContent = text;
-    const lockedHeight = node.getBoundingClientRect().height;
-    if (lockedHeight > 0) {
-      node.style.minHeight = lockedHeight + 'px';
-    }
+    const task = { timer: null, raf: null };
+    decodeTasks.set(node, task);
 
-    const start = performance.now();
-    const dur = duration || 440;
+    const dur = duration || 650;
+    const waitMs = delay || 0;
+    const lockTarget = node.closest ? (node.closest('h1') || node) : node;
 
-    function tick(now) {
-      const progress = Math.min((now - start) / dur, 1);
-      const revealed = Math.floor(progress * chars.length);
-      let out = '';
+    function begin() {
+      node.textContent = text;
+      const lockedHeight = lockTarget.getBoundingClientRect().height;
+      if (lockedHeight > 0) {
+        lockTarget.style.minHeight = lockedHeight + 'px';
+      }
 
-      for (let i = 0; i < chars.length; i += 1) {
-        if (i < revealed || chars[i] === ' ' || chars[i] === '—' || chars[i] === ':') {
-          out += chars[i];
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - start) / dur, 1);
+        const revealed = Math.floor(progress * chars.length);
+        let out = '';
+
+        for (let i = 0; i < chars.length; i += 1) {
+          const ch = chars[i];
+          if (i < revealed || ch === ' ' || ch === '—' || ch === ':') {
+            out += ch;
+          } else {
+            out += DECODE_GLYPHS[(i + Math.floor(now / 50)) % DECODE_GLYPHS.length];
+          }
+        }
+
+        node.textContent = out;
+        if (progress < 1) {
+          task.raf = requestAnimationFrame(tick);
         } else {
-          out += DECODE_GLYPHS[(i + Math.floor(now / 50)) % DECODE_GLYPHS.length];
+          node.textContent = text;
+          lockTarget.style.minHeight = '';
+          decodeTasks.delete(node);
         }
       }
 
-      node.textContent = out;
-      if (progress < 1) {
-        decodeFrames.set(node, requestAnimationFrame(tick));
-      } else {
-        node.textContent = text;
-        node.style.minHeight = '';
-        decodeFrames.delete(node);
-      }
+      task.raf = requestAnimationFrame(tick);
     }
 
-    decodeFrames.set(node, requestAnimationFrame(tick));
+    if (waitMs > 0) {
+      task.timer = setTimeout(begin, waitMs);
+    } else {
+      begin();
+    }
   }
 
   modalEl.btnClose.addEventListener('click', closeModal);
