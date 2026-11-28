@@ -10,9 +10,9 @@ body {
   color: var(--text-primary);
   overflow-x: hidden;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: clamp(1.2rem, 3vw, 2.2rem);
+  padding: clamp(0.85rem, 2.2vh, 1.6rem) clamp(1rem, 3vw, 2rem);
   position: relative;
 }
 
@@ -75,10 +75,11 @@ body {
   z-index: 1;
   width: 100%;
   max-width: 820px;
+  margin: auto 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.35rem;
+  gap: 1.05rem;
 }
 
 /* --- Khối tiêu đề phía trên khung VR --- */
@@ -313,8 +314,8 @@ body {
 .vr-stage {
   position: relative;
   z-index: 2;
-  min-height: 245px;
-  padding: 1.45rem clamp(1.35rem, 3.8vw, 2.3rem) 1.65rem;
+  min-height: 225px;
+  padding: 1.25rem clamp(1.35rem, 3.8vw, 2.25rem) 1.4rem;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
