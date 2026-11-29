@@ -69,6 +69,49 @@
     );
   }
 
+  function renderRepliesHtml(replies, isNested) {
+    if (!Array.isArray(replies) || !replies.length) return '';
+    let html = '';
+    for (let i = 0; i < replies.length; i += 1) {
+      const r = replies[i];
+      html += '<div class="thread-reply"><div class="thread-reply-card">';
+      html += '<div class="thread-author-row">';
+      if (isNested) html += '<span class="thread-reply-arrow">↳</span>';
+      html += '<span class="thread-author">' + formatRichText(r.author) + '</span>';
+      if (r.badge) html += '<span class="thread-badge">' + formatRichText(r.badge) + '</span>';
+      html += '</div>';
+      html += '<p class="thread-body">' + formatRichText(r.body) + '</p>';
+      html += '</div>';
+      if (Array.isArray(r.children) && r.children.length) {
+        html += '<div class="thread-reply-children">' + renderRepliesHtml(r.children, true) + '</div>';
+      }
+      html += '</div>';
+    }
+    return html;
+  }
+
+  function renderThreadHtml(thread) {
+    let html = '<div class="thread-box">';
+    html += '<div class="thread-topbar">';
+    html += '<span class="thread-network">' + escapeHtml(thread.network || '') + '</span>';
+    html += '<span class="thread-channel">◈ ' + escapeHtml(thread.channelLabel || 'Kênh:') + ' ' + escapeHtml(thread.channel || '') + '</span>';
+    html += '</div>';
+    html += '<div class="thread-root">';
+    html += '<div class="thread-author-row">';
+    html += '<span class="thread-author">' + formatRichText(thread.author) + '</span>';
+    if (thread.badge) html += '<span class="thread-badge">' + formatRichText(thread.badge) + '</span>';
+    if (thread.time) html += '<span class="thread-time">• ' + formatRichText(thread.time) + '</span>';
+    html += '</div>';
+    html += '<p class="thread-body">' + formatRichText(thread.body) + '</p>';
+    if (thread.stats) html += '<p class="thread-stats">' + formatRichText(thread.stats) + '</p>';
+    html += '</div>';
+    if (Array.isArray(thread.replies) && thread.replies.length) {
+      html += '<div class="thread-replies">' + renderRepliesHtml(thread.replies, false) + '</div>';
+    }
+    html += '</div>';
+    return html;
+  }
+
   function renderBlocksInto(target, blocks) {
     target.innerHTML = '';
     if (!Array.isArray(blocks) || !blocks.length) {
@@ -239,6 +282,9 @@
       }
       if (sec.table) {
         bodyHtml += renderTableHtml(sec.table.headers || [], sec.table.rows || []);
+      }
+      if (sec.thread) {
+        bodyHtml += renderThreadHtml(sec.thread);
       }
       bodyHtml += '</div>';
     });

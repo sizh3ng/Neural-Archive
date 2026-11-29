@@ -284,6 +284,9 @@
                   bag.push(sec.title || '');
                   if (Array.isArray(sec.paragraphs)) bag.push(sec.paragraphs.join(' '));
                   if (Array.isArray(sec.bullets)) bag.push(sec.bullets.join(' '));
+                  if (sec.thread) {
+                    bag.push(sec.thread.network || '', sec.thread.channel || '', sec.thread.author || '', sec.thread.body || '');
+                  }
                 });
               }
               entries.push({

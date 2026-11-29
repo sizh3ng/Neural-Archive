@@ -373,6 +373,112 @@ window.WORLDS.chronos.timeline3 = {
           ]
         }
       ]
+    },
+    {
+      id: 'network',
+      label: 'Mạng Rễ Sao',
+      blocks: [
+        {
+          type: 'callout',
+          tone: 'lore',
+          title: 'Mạng Lưới Quang Học Sinh Thái "MẠNG RỄ SAO (Star-Root Network)"',
+          text: 'Nền văn minh *Homo Symbiosis* không sử dụng sóng vô tuyến công nghiệp mà truyền tải thông tin qua chính hệ thống rễ cây dẫn quang học tự nhiên của **Cây Thế Giới** vươn khắp lưu vực 25km:'
+        },
+        {
+          type: 'cards',
+          title: 'Hạ Tầng Quang Học & Luồng Cộng Hưởng',
+          hint: 'Nhấn vào từng thẻ để xem cơ chế thấu cảm & bong bóng quang học mẫu ↗',
+          items: [
+            {
+              id: 'net3-mechanism',
+              badge: 'CƠ CHẾ TRUY CẬP',
+              title: 'Nút Hoa Pha Lê & "Dấu Ấn Cảm Xúc Thật"',
+              summary:
+                'Phóng chiếu Bong Bóng Quang Học 3D qua Nút Hoa Pha Lê; đồng bộ Sóng Thấu Cảm Sinh Học nên không tồn tại tin sai lệch hay ác ý.',
+              popup: {
+                subtitle: 'Empathy Tag — Giao tiếp minh bạch qua nhịp đập Tinh hạch',
+                sections: [
+                  {
+                    paragraphs: [
+                      'Cư dân chạm ngón tay vào các **Nút Hoa Pha Lê** mọc trên thân cây, trong kiến trúc nhà ở hoặc qua *Vòng Nhựa Cây Phát Quang* để phóng chiếu các **Bong Bóng Quang Học 3D** lên không trung.',
+                      'Do đồng bộ trực tiếp với *Sóng Thấu Cảm Sinh Học* từ viên *Tinh hạch Cộng Sinh* nơi lồng ngực, mỗi thông điệp gửi đi đều tự động hiển thị sắc thái ánh sáng và cảm xúc thật của người viết tại thời điểm đó — khiến mạng lưới hoàn toàn không tồn tại thông tin sai lệch hay lời lẽ ác ý.'
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              id: 'net3-channels',
+              badge: 'CỘNG ĐỒNG BA NHÁNH',
+              title: 'Ba Luồng Cộng Hưởng Chính',
+              summary:
+                'Kết nối ba nhánh qua #Khúc-Ca-Vòm-Sao (Nuôi Dưỡng), #Dư-Âm-Phế-Tích (Ký Ức) và #Nhịp-Đập-Giếng-Trời (Khúc Xạ).',
+              popup: {
+                subtitle: 'Ba kênh sinh hoạt, khảo cổ & điều phối quang năng',
+                sections: [
+                  {
+                    bullets: [
+                      '**#Khúc-Ca-Vòm-Sao:** *Nhánh Nuôi Dưỡng* chia sẻ các khúc hát tần số chữa lành, thông báo mùa thu hoạch *Quả Lưu Ly / Hoa Sương Nguyệt* tại *Làng Sương Mai*, tìm người kết khế ước đồng hành cùng *Linh Thú Sinh Thái* và hỏi thăm những cư dân vừa trải qua ác mộng *Tiếng Vọng Cổ Đại*.',
+                      '**#Dư-Âm-Phế-Tích:** *Nhánh Ký Ức* đăng tải hình chiếu 3D của các di vật vừa khai quật tại *Phế Tích Vòm Trời "Eden"* để cộng đồng cùng thảo luận giải mã lịch sử cổ đại.',
+                      '**#Nhịp-Đập-Giếng-Trời:** *Nhánh Khúc Xạ* cập nhật mức tích tụ quang năng tại vòng **Giếng Trời** và dự báo những đêm xuất hiện **Cực Quang Xanh Ngọc**.'
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              id: 'net3-sample',
+              badge: '🌐 BONG BÓNG MẪU · MẠNG RỄ SAO',
+              title: 'Luồng: #Dư-Âm-Phế-Tích',
+              summary:
+                '[Học giả Linh]: "Nhóm khảo cổ vừa tìm thấy một chiếc hộp nhạc cơ khí cổ đại dưới lớp đá hóa thạch ở Phế Tích Eden..."',
+              kaomoji: 'ᥫ᭡',
+              popup: {
+                subtitle: 'Bong bóng quang học 3D ghi lại từ rễ cây Cây Thế Giới',
+                sections: [
+                  {
+                    thread: {
+                      network: '🌐 BONG BÓNG QUANG HỌC: MẠNG RỄ SAO',
+                      channelLabel: 'Luồng:',
+                      channel: '#Dư-Âm-Phế-Tích',
+                      author: '[Học giả Linh]',
+                      badge: '⟡ Nhánh Ký Ức ︱ Sắc Tinh hạch: Lam trầm — Trăn trở, Hoài niệm',
+                      body: '"Nhóm khảo cổ vừa tìm thấy một chiếc hộp nhạc cơ khí cổ đại dưới lớp đá hóa thạch ở Phế Tích Eden. Khi chạm tay vào lắng nghe dư âm, chúng tôi cảm nhận được một giai điệu rất dịu dàng nhưng lại đẫm nỗi buồn của một người từng sống cách đây hơn một thiên niên kỷ."',
+                      stats: '💬 18 Cộng hưởng ︱ ✧ Sóng Thấu Cảm: Ấm áp',
+                      replies: [
+                        {
+                          author: '[Y sư Yên]',
+                          badge: '⟡ Nhánh Nuôi Dưỡng ︱ Sắc lục bảo: Dịu dàng, An ủi',
+                          body: 'Đêm nay Giếng Trời nạp năng lượng sẽ có Cực Quang Xanh Ngọc. Các học giả nhớ ghé Khu Vườn Nhật Mộng uống một tách Trà Sương Nguyệt trước khi ngủ để không bị Tiếng Vọng Cổ Đại làm xáo trộn nhịp hạch nhé.',
+                          children: [
+                            {
+                              author: '[Học giả Linh]',
+                              badge: '⟡ Nhánh Ký Ức ︱ Sắc lam ánh bạc: Biết ơn',
+                              body: 'Cảm ơn các y sư, lát nữa thu dọn cổ vật xong bọn mình sẽ cưỡi Kình Ngư Gió hạ xuống Khu Vườn Nhật Mộng ngay.',
+                              children: [
+                                {
+                                  author: '[Kỹ sư Khải]',
+                                  badge: '⟡ Nhánh Khúc Xạ ︱ Sắc xanh ngọc: Điềm tĩnh',
+                                  body: 'Luồng Tuyến Quang Học phía Đông đang điều chỉnh từ trường, mọi người nhớ bay theo hướng Thung Lũng Pha Lê cho êm nhé.'
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          author: '[Chăm thú Vân]',
+                          badge: '⟡ Trạm Linh Thú ︱ Sắc vàng mật ong: Háo hức',
+                          body: 'Sáng nay có một chú Cáo Lưu Ly cứ đứng nhìn lên hướng Phế Tích Eden mãi, hóa ra là cảm nhận được dư âm từ cổ vật các bạn mới đào được.'
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };

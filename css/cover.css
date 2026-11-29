@@ -982,12 +982,13 @@ body {
     font-size: 0.76rem;
   }
 
-  .vr-header {
+ .vr-header {
+    position: relative;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.72rem 1rem;
-    gap: 0.5rem;
+    justify-content: center;
+    padding: 0.74rem 1rem;
+    min-height: 44px;
   }
 
   .vr-header-spacer {
@@ -995,9 +996,16 @@ body {
   }
 
   .vr-header-mid {
-    font-size: 0.68rem;
-    letter-spacing: 0.11em;
-    text-align: left;
+    font-size: 0.65rem;
+    letter-spacing: 0.09em;
+    text-align: center;
+  }
+
+  .vr-header-actions {
+    position: absolute;
+    right: 0.85rem;
+    top: 50%;
+    transform: translateY(-50%);
   }
 
   .vr-stage {
@@ -1025,5 +1033,57 @@ body {
   .vr-panel.is-choosing .protocol-item {
     max-width: 100%;
     padding: 1rem;
+  }
+}
+
+/* Tối ưu khi xoay ngang điện thoại */
+@media (max-height: 520px) and (orientation: landscape) {
+  body {
+    padding: 0.65rem 1.2rem;
+  }
+
+  .cover-shell {
+    gap: 0.65rem;
+  }
+
+  .cover-hero {
+    gap: 0.15rem;
+  }
+
+  .hero-title {
+    font-size: clamp(1.3rem, 3.2vw, 1.7rem);
+  }
+
+  .hero-divider {
+    display: none;
+  }
+
+  .vr-header,
+  .vr-panel-footer {
+    padding: 0.5rem 1.2rem;
+  }
+
+  .vr-stage {
+    min-height: 170px;
+    padding: 0.9rem 1.4rem 1rem;
+  }
+
+  .vr-panel.is-loading .vr-stage {
+    min-height: 205px;
+  }
+
+  .loading-orbit {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 0.5rem;
+  }
+
+  .vr-panel.is-choosing .protocol-stage {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  .vr-panel.is-choosing .protocol-item {
+    padding: 0.85rem 1rem;
   }
 }

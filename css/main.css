@@ -1408,6 +1408,124 @@ body.is-boot-anim .mobile-fab-menu {
   75% { transform: translateX(-4px); }
 }
 
+/* --- Khung Diễn đàn / Mạng xã hội mô phỏng trong Popup --- */
+.thread-box {
+  border-radius: 16px;
+  border: 1px solid var(--theme-border);
+  background: rgba(7, 10, 20, 0.72);
+  overflow: hidden;
+}
+
+.thread-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--theme-soft);
+  border-bottom: 1px solid rgba(164, 186, 224, 0.14);
+  font-size: 0.76rem;
+}
+
+.thread-network {
+  font-family: var(--font-mono);
+  color: var(--theme-accent);
+  letter-spacing: 0.04em;
+}
+
+.thread-channel {
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+  opacity: 0.9;
+}
+
+.thread-root {
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid rgba(164, 186, 224, 0.1);
+}
+
+.thread-author-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.thread-author {
+  font-weight: 500;
+  font-size: 0.86rem;
+  color: var(--theme-accent);
+}
+
+.thread-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 0.15rem 0.52rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(164, 186, 224, 0.18);
+  color: var(--text-secondary);
+}
+
+.thread-time {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.thread-body {
+  font-size: 0.87rem;
+  color: var(--text-primary);
+  line-height: 1.65;
+}
+
+.thread-stats {
+  margin-top: 0.65rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.thread-replies {
+  padding: 0.85rem 1.1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.thread-reply {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.thread-reply-card {
+  padding: 0.68rem 0.88rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(164, 186, 224, 0.1);
+}
+
+.thread-reply-card .thread-body {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.thread-reply-children {
+  margin-left: 0.95rem;
+  padding-left: 0.85rem;
+  border-left: 1.5px solid var(--theme-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.thread-reply-arrow {
+  color: var(--theme-accent);
+  font-size: 0.82rem;
+  margin-right: 0.15rem;
+}
+
 /* --- Responsive Tablet & Điện thoại --- */
 @media (max-width: 960px) {
   .topbar {
@@ -1618,5 +1736,49 @@ body.is-boot-anim .mobile-fab-menu {
   .scroll-top-btn {
     right: 1rem;
     bottom: 1.25rem;
+  }
+}
+
+/* Tối ưu khi xoay ngang điện thoại */
+@media (max-height: 520px) and (orientation: landscape) {
+  .topbar {
+    position: relative;
+    padding: 0.5rem 1rem;
+  }
+
+  .workspace {
+    padding: 0.65rem 1rem;
+  }
+
+  .content-viewport {
+    min-height: auto;
+    padding: 0.95rem 1.15rem;
+  }
+
+  .sidebar {
+    padding: 0.85rem;
+    gap: 0.65rem;
+  }
+
+  .modal-overlay {
+    padding: 0.45rem;
+    align-items: center;
+  }
+
+  .modal-panel {
+    max-height: 92dvh;
+    border-radius: 16px;
+  }
+
+  .modal-header {
+    padding: 0.75rem 1.15rem 0.6rem;
+  }
+
+  .modal-body {
+    padding: 0.85rem 1.15rem;
+  }
+
+  .modal-footer {
+    padding: 0.55rem 1.15rem;
   }
 }

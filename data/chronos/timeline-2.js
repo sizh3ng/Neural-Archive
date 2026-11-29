@@ -542,6 +542,151 @@ window.WORLDS.chronos.timeline2 = {
           ]
         }
       ]
+    },
+    {
+      id: 'network',
+      label: 'Đài & Sóng vô tuyến',
+      blocks: [
+        {
+          type: 'callout',
+          tone: 'warn',
+          title: 'Mạng Nội Bộ Pháo Đài & Sóng Vô Tuyến Tinh Hạch',
+          text: 'Sau khi mạng lưới viễn thông toàn cầu sụp đổ vào Ngày Số 0, thông tin liên lạc được duy trì qua các hệ thống vô tuyến cục bộ chạy bằng năng lượng Tinh hạch:'
+        },
+        {
+          type: 'cards',
+          title: 'Hệ Thống Liên Lạc Thời Tận Thế',
+          hint: 'Nhấn vào từng thẻ để xem kênh tần số & mẫu tin vô tuyến ↗',
+          items: [
+            {
+              id: 'net2-apoc',
+              badge: 'PHÁO ĐÀI TÂN EDEN',
+              title: 'Mạng Nội Bộ "ĐÀI THIÊN KHẢI (Apocalypse Net)"',
+              summary:
+                'Kết nối qua vòng Bio-Link quân sự tại Vòm Trắng, phân quyền theo chức vụ để ban hành sắc lệnh và cá cược đấu trường.',
+              popup: {
+                subtitle: 'Mạng truyền tin nội bộ của giới cầm quyền Tân Eden',
+                sections: [
+                  {
+                    title: 'Cơ chế kết nối',
+                    paragraphs: [
+                      'Kết nối qua các vòng *Bio-Link* quân sự tại *Khu Nội Thành Vòm Trắng*, phân quyền theo chức vụ trong Pháo đài.'
+                    ]
+                  },
+                  {
+                    title: 'Hai kênh chính',
+                    bullets: [
+                      '**#Sắc-Lệnh-Vòm-Trắng:** Ban hành chỉ thị của *Thượng Viện "Thiên Khải"*, hạn ngạch thu gom Tinh hạch và tiến độ lắp đặt *Tháp Thanh Tẩy*.',
+                      '**#Sàn-Cược-Huyết-Hạch:** Cập nhật trực tiếp tỷ lệ đặt cược Tinh hạch cho các trận sinh tử chiến tại *Đấu Trường "Huyết Hạch"*.'
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              id: 'net2-rust',
+              badge: 'CHỢ ĐEN HỐ SÂU & VÙNG ĐẤT CHẾT',
+              title: 'Mạng Vô Tuyến Sóng Ngắn "TẦN SỐ RỈ SÉT"',
+              summary:
+                'Kết nối bảng điện tử tại Ga Đèn Đỏ với bộ đàm sóng ngắn độ pin Phôi Hạch để cảnh báo bào tử, giao dịch và đấu giá Nhà Kính.',
+              popup: {
+                subtitle: 'Rust-Wave — Nhịp sống giao thương & cảnh báo sinh tồn',
+                sections: [
+                  {
+                    title: 'Hạ tầng sóng ngắn',
+                    paragraphs: [
+                      'Kết nối giữa hệ thống bảng điện tử tại *Ga Trung Tâm "Đèn Đỏ"* với các máy tính bảng cổ đại và bộ đàm sóng ngắn được thợ săn độ lại bằng pin *Phôi Hạch*.'
+                    ]
+                  },
+                  {
+                    title: 'Các kênh chính',
+                    bullets: [
+                      '**#Radar-Bào-Tử & SOS:** Dự báo hướng **Mưa Bào Tử Đỏ**, cảnh báo tọa độ xuất hiện của *Mẫu Thể / Đao Phủ / Nguyên Thể* và phát tín hiệu cầu cứu từ *Rừng Huyết Thực*.',
+                      '**#Sàn-Hạch-Đèn-Đỏ:** Cập nhật tỷ giá quy đổi *Tinh hạch* theo giờ, giao dịch *Thuốc Ức Chế*, nước sạch và đấu thầu vũ khí từ *Tổ Hợp Chế Tác "Dây Cót Đen"*.',
+                      '**#Mật-Tần-Nhà-Kính:** Kênh mã hóa yêu cầu vé *Tâm Hạch*, chuyên gửi danh mục mặt hàng **Thẻ Đỏ, Thẻ Tím, Thẻ Đen, Thẻ Trắng** trước giờ đấu giá tại tầng hầm 80m.'
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              id: 'net2-hive',
+              badge: 'SÓNG NÃO SINH HỌC',
+              title: 'Mạng Cộng Hưởng "MẠCH VỌNG ĐÊM TRƯỜNG"',
+              summary:
+                'Mạng lưới sóng não truyền qua bức xạ Tinh hạch trong đêm cực quang đỏ, chỉ Zombie có ý thức, Nguyên Thể và Dị năng giả Tâm linh mới bắt được.',
+              popup: {
+                subtitle: 'The Hive-Pulse — Giao tiếp vô hình giữa bầy săn đêm',
+                sections: [
+                  {
+                    paragraphs: [
+                      'Mạng lưới sóng não sinh học truyền qua bức xạ Tinh hạch trong đêm cực quang đỏ (chỉ *Zombie có ý thức / Nguyên Thể* và một số *Dị năng giả Hệ Thần Kinh* có thể tiếp nhận), dùng để lắng nghe sóng âm định vị con mồi từ *Kẻ Trinh Sát* và cảm nhận vị trí của các *Nguyên Thể Cấp 4–5*.'
+                    ]
+                  }
+                ]
+              }
+            },
+            {
+              id: 'net2-sample',
+              badge: '🌐 BÀI ĐĂNG MẪU · TẦN SỐ RỈ SÉT',
+              title: 'Kênh: #Sàn-Hạch-Đèn-Đỏ',
+              summary:
+                '[@LòRèn_DâyCótĐen]: "Vừa ra lò 2 khẩu súng trường xung kích khảm Vân Hạch Hệ Điện và 1 bộ giáp sừng Đao Phủ đã gia cố..."',
+              kaomoji: '( •̀ ω •́ )✧',
+              popup: {
+                subtitle: 'Tín hiệu vô tuyến thu được gần Ga Đèn Đỏ',
+                sections: [
+                  {
+                    thread: {
+                      network: '🌐 MẠNG VÔ TUYẾN: TẦN SỐ RỈ SÉT',
+                      channelLabel: 'Kênh:',
+                      channel: '#Sàn-Hạch-Đèn-Đỏ',
+                      author: '@LòRèn_DâyCótĐen',
+                      badge: '★ Chủ Xưởng Cơ Khí',
+                      time: 'Vừa xong',
+                      body: '"Vừa ra lò 2 khẩu súng trường xung kích khảm Vân Hạch Hệ Điện và 1 bộ giáp sừng Đao Phủ đã gia cố. Giá khởi điểm: **2 Vân Hạch** hoặc **35 Phôi Hạch** mỗi món. Giao dịch trực tiếp tại cổng lưới phía Tây, cấm rút vũ khí."',
+                      stats: '💬 9 Bình luận ︱ 📡 Tín hiệu: Mạnh',
+                      replies: [
+                        {
+                          author: '@SóiĐộcHành',
+                          badge: '★ Thợ Săn Vùng Đất Chết',
+                          body: 'Giữ cho tôi bộ giáp sừng. Đoàn chúng tôi vừa rút khỏi Rừng Huyết Thực, trên đường về có 1 con Mẫu Thể đang di chuyển về hướng Trạm Xương Sắt.',
+                          children: [
+                            {
+                              author: '@BáoĐen_TựDo',
+                              badge: '★ Người Biến Dị',
+                              body: 'Con Mẫu Thể đó đi kèm ít nhất hai chục con Thợ Gặt đấy, mùi bào tử nồng lắm, đừng ai đi đường cao tốc cũ!',
+                              children: [
+                                {
+                                  author: '@SóiĐộcHành',
+                                  badge: '★ Thợ Săn Vùng Đất Chết',
+                                  body: 'Cảm ơn đã báo, bọn tôi vòng xuống đường hầm cống khô rồi.'
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          author: '@KháchĐeoMặtNạ_77',
+                          badge: '★ Ẩn danh',
+                          body: 'Đêm nay ở tầng 80m Nhà Kính có mở phiên đấu giá hàng Thẻ Đen không?',
+                          children: [
+                            {
+                              author: '@MôiGiới_ĐènĐỏ',
+                              badge: '★ Thương Nhân',
+                              body: 'Có 1 kiện hàng Thẻ Đen mới sập bẫy lưới điện ở Rừng Huyết Thực chiều nay. Chuẩn bị sẵn Tâm Hạch đi.'
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 };
