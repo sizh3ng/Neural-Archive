@@ -203,100 +203,169 @@ window.WORLDS.chronos.timeline2 = {
           ]
         },
         {
-          type: 'cards',
+          type: 'pill-inspector',
           title: 'Năm Phân Hệ Tinh Hạch (Từ Cấp 2 Trở Lên)',
-          hint: 'Tiền thân tiến hóa của 3 Nhánh Tuyến 3 · Nhấn để xem chi tiết ↗',
+          hint: 'Chọn từng Phân Hệ để xem sắc thái & tiền thân Tuyến 3',
           items: [
             {
-              id: 'c2-sys-carnal',
-              badge: 'ĐỎ THẪM / HỔ PHÁCH MÁU',
-              title: 'Hệ Huyết Nhục & Cường Hóa',
-              summary: 'Phổ biến nhất ở Người biến dị và Đao Phủ. Đột biến cơ bắp cực hạn, tái tạo mô siêu tốc.',
-              popup: {
-                subtitle: 'Carnal / Bio-Morph',
-                sections: [
-                  {
-                    paragraphs: [
-                      'Phổ biến nhất ở *Người biến dị* và *Đao Phủ*. Tập trung vào đột biến cơ bắp cực hạn, tái tạo mô siêu tốc, mọc giáp sừng/gai xương hoặc kích hoạt biến hình thú hóa hoàn toàn.'
-                    ]
-                  }
-                ]
-              }
+              id: 'sys-carnal',
+              pillLabel: 'Huyết Nhục',
+              dotColor: '#ff6b78',
+              accentColor: '#ff6b78',
+              badge: 'SẮC ĐỎ THẪM / HỔ PHÁCH MÁU',
+              title: 'Hệ Huyết Nhục & Cường Hóa (Carnal / Bio-Morph)',
+              rows: [
+                {
+                  label: 'PHỔ BIẾN Ở',
+                  text: 'Phổ biến nhất ở *Người biến dị* và *Đao Phủ*.'
+                },
+                {
+                  label: 'NĂNG LỰC ĐẶC TRƯNG',
+                  text: 'Tập trung vào đột biến cơ bắp cực hạn, tái tạo mô siêu tốc, mọc giáp sừng/gai xương hoặc kích hoạt biến hình thú hóa hoàn toàn.'
+                }
+              ]
             },
             {
-              id: 'c2-sys-elemental',
-              badge: 'LAM ĐIỆN / CAM LỬA / BĂNG',
-              title: 'Hệ Nguyên Tố & Năng Lượng',
-              summary: 'Phổ biến ở Dị năng giả chiến đấu và Đao Phủ Dị năng. Sấm sét, lửa plasma, băng giá, từ trường.',
-              popup: {
-                subtitle: 'Kinesis / Elemental',
-                sections: [
-                  {
-                    paragraphs: [
-                      'Phổ biến ở *Dị năng giả* chiến đấu và *Đao Phủ Dị năng*. Chuyển hóa năng lượng hạch thành sấm sét, lửa plasma, băng giá, từ trường kim loại hoặc sóng chấn động.'
-                    ]
-                  }
-                ]
-              }
+              id: 'sys-elemental',
+              pillLabel: 'Nguyên Tố',
+              dotColor: '#67cbff',
+              accentColor: '#67cbff',
+              badge: 'SẮC LAM ĐIỆN / CAM LỬA / TRẮNG BĂNG',
+              title: 'Hệ Nguyên Tố & Năng Lượng (Kinesis / Elemental)',
+              rows: [
+                {
+                  label: 'PHỔ BIẾN Ở',
+                  text: 'Phổ biến ở *Dị năng giả* chiến đấu và *Đao Phủ Dị năng*.'
+                },
+                {
+                  label: 'NĂNG LỰC ĐẶC TRƯNG',
+                  text: 'Chuyển hóa năng lượng hạch thành sấm sét, lửa plasma, băng giá, từ trường kim loại hoặc sóng chấn động.'
+                }
+              ]
             },
             {
-              id: 'c2-sys-psychic',
-              badge: 'TÍM SƯƠNG MÙ / CHÀM THẪM',
-              title: 'Hệ Thần Kinh & Tâm Linh',
-              summary: 'Phổ biến ở Kẻ Trinh Sát, Thượng Viện "Thiên Khải" và Nguyên Thể. Tiền thân Nhánh Ký Ức.',
-              popup: {
-                subtitle: 'Psychic / Neural · Tiền thân Nhánh Ký Ức ở Tuyến 3',
-                sections: [
-                  {
-                    paragraphs: [
-                      'Phổ biến ở *Kẻ Trinh Sát*, giới cầm quyền *Thượng Viện "Thiên Khải"* và *Nguyên Thể*. Ngoại cảm không gian, ép trọng lực, tạo ảo giác thần kinh, ẩn thân bẻ cong nhận thức, đọc ký ức máu và phát *Sóng Não Thống Lĩnh*.'
-                    ]
-                  }
-                ]
-              }
+              id: 'sys-psychic',
+              pillLabel: 'Thần Kinh',
+              dotColor: '#c79eff',
+              accentColor: '#c79eff',
+              badge: 'SẮC TÍM SƯƠNG MÙ / CHÀM THẪM',
+              tag: 'Tiền thân Nhánh Ký Ức ở Tuyến 3',
+              title: 'Hệ Thần Kinh & Tâm Linh (Psychic / Neural)',
+              rows: [
+                {
+                  label: 'PHỔ BIẾN Ở',
+                  text: 'Phổ biến ở *Kẻ Trinh Sát*, giới cầm quyền *Thượng Viện "Thiên Khải"* và *Nguyên Thể*.'
+                },
+                {
+                  label: 'NĂNG LỰC ĐẶC TRƯNG',
+                  text: 'Ngoại cảm không gian, ép trọng lực, tạo ảo giác thần kinh, ẩn thân bẻ cong nhận thức, đọc ký ức máu và phát *Sóng Não Thống Lĩnh*.'
+                }
+              ]
             },
             {
-              id: 'c2-sys-spore',
-              badge: 'LỤC BẢO ĐỤC / LƯU HUỲNH',
-              title: 'Hệ Sinh Thái & Độc Tố',
-              summary: 'Phổ biến ở Mẫu Thể, thợ săn Rừng Huyết Thực và y sư dị năng. Tiền thân Nhánh Nuôi Dưỡng.',
-              popup: {
-                subtitle: 'Spore / Bio-Vital · Tiền thân Nhánh Nuôi Dưỡng ở Tuyến 3',
-                sections: [
-                  {
-                    paragraphs: [
-                      'Phổ biến ở *Mẫu Thể*, thợ săn *Rừng Huyết Thực* và y sư dị năng. Thao túng bào tử, sương độc, axit ăn mòn, điều khiển thực vật biến dị hoặc tổng hợp kháng thể chữa lành mô sống.'
-                    ]
-                  }
-                ]
-              }
+              id: 'sys-spore',
+              pillLabel: 'Sinh Thái & Độc',
+              dotColor: '#6ef3c5',
+              accentColor: '#6ef3c5',
+              badge: 'SẮC LỤC BẢO ĐỤC / VÀNG LƯU HUỲNH',
+              tag: 'Tiền thân Nhánh Nuôi Dưỡng ở Tuyến 3',
+              title: 'Hệ Sinh Thái & Độc Tố (Spore / Bio-Vital)',
+              rows: [
+                {
+                  label: 'PHỔ BIẾN Ở',
+                  text: 'Phổ biến ở *Mẫu Thể*, thợ săn *Rừng Huyết Thực* và y sư dị năng.'
+                },
+                {
+                  label: 'NĂNG LỰC ĐẶC TRƯNG',
+                  text: 'Thao túng bào tử, sương độc, axit ăn mòn, điều khiển thực vật biến dị hoặc tổng hợp kháng thể chữa lành mô sống.'
+                }
+              ]
             },
             {
-              id: 'c2-sys-quantum',
-              badge: 'BẠC ÁNH KIM / CYAN · CỰC HIẾM',
-              title: 'Hệ Lượng Tử & Khúc Xạ',
-              summary: 'Chỉ kết tinh quanh tâm Hố Sụt Lượng Tử / Thánh Địa Đêm Trường. Tiền thân Nhánh Khúc Xạ.',
-              popup: {
-                subtitle: 'Quantum / Spatial-Light · Tiền thân Nhánh Khúc Xạ ở Tuyến 3',
-                sections: [
-                  {
-                    paragraphs: [
-                      'Chỉ kết tinh ở những cá thể đột biến quanh tâm *Hố Sụt Lượng Tử / Thánh Địa Đêm Trường*. Bẻ cong ánh sáng, dịch chuyển tức thời cự ly ngắn (Blink), lưỡi cắt không gian hoặc thao túng quang năng.'
-                    ]
-                  }
-                ]
-              }
+              id: 'sys-quantum',
+              pillLabel: 'Lượng Tử (Hiếm)',
+              dotColor: '#7de5ff',
+              accentColor: '#7de5ff',
+              badge: 'SẮC BẠC ÁNH KIM / CYAN · CỰC HIẾM',
+              tag: 'Tiền thân Nhánh Khúc Xạ ở Tuyến 3',
+              title: 'Hệ Lượng Tử & Khúc Xạ (Quantum / Spatial-Light)',
+              rows: [
+                {
+                  label: 'PHỔ BIẾN Ở',
+                  text: 'Chỉ kết tinh ở những cá thể đột biến quanh tâm *Hố Sụt Lượng Tử / Thánh Địa Đêm Trường*.'
+                },
+                {
+                  label: 'NĂNG LỰC ĐẶC TRƯNG',
+                  text: 'Bẻ cong ánh sáng, dịch chuyển tức thời cự ly ngắn (Blink), lưỡi cắt không gian hoặc thao túng quang năng.'
+                }
+              ]
             }
           ]
         },
         {
-          type: 'callout',
-          tone: 'warn',
-          title: 'Cơ chế Đồng Hóa Mạch Máu, Biến Dị Chéo & Bẫy Bức Xạ 15–30 Mét',
-          text: [
-            '**Đồng Hóa & Phản phệ ("Ngáo Hạch"):** Phải ép trực tiếp Tinh hạch vào **ngực trái (vùng tim), sau gáy, hoặc vết thương hở trên lòng bàn tay**. Nếu **Hấp thụ Thô** (chưa qua *Máy Lọc Sóng Tinh Hạch*), nỗi đau tử vong của chủ cũ dội vào não gây **"Ngáo Hạch"** (*Dị năng giả* ảo giác phân mảnh nhân cách, *Người biến dị* rơi vào *Cuồng hóa* — cần **Thuốc Ức Chế** hoặc người thân vỗ về). *Người thường* ép vào máu sẽ hóa Zombie ngay lập tức.',
-            '**Cùng Hệ vs. Biến Dị Chéo:** Hấp thụ **Cùng Hệ** đồng hóa trơn tru, thăng cấp uy lực gốc và giảm một nửa phản phệ. Hấp thụ **Khác Hệ / Xung Khắc** gây xung đột mạch máu dữ dội và nhân đôi ảo giác, nhưng sống sót sẽ mở khóa **Dị Năng Lai Biến Dị (Hybrid Power)** độc nhất.',
-            '**Bẫy Bức Xạ 15–30m:** Nếu mang nhiều Tinh hạch thô không cất vào **túi da Đao Phủ thuộc kín** hoặc **hộp chì cách nhiệt**, nhịp đập ấm nóng sẽ thu hút *Kẻ Trinh Sát*, xác sống hoặc *Dây Leo Mạch Máu* khi tiến vào bán kính **15–30 mét**.'
+          type: 'pill-inspector',
+          title: 'Cơ Chế Đồng Hóa Mạch Máu, Biến Dị Chéo & Bẫy Bức Xạ',
+          hint: 'Chọn từng cơ chế để xem quy tắc sinh tồn',
+          items: [
+            {
+              id: 'mech-assimilate',
+              pillLabel: '1. Ép Hạch & "Ngáo Hạch"',
+              accentColor: '#ff8e99',
+              badge: 'CƠ CHẾ ĐỒNG HÓA',
+              title: 'Đồng Hóa Mạch Máu & Phản Phệ ("Ngáo Hạch")',
+              rows: [
+                {
+                  label: 'VỊ TRÍ ÉP HẠCH',
+                  text: 'Phải ép trực tiếp Tinh hạch vào **ngực trái (vùng tim), sau gáy, hoặc vết thương hở trên lòng bàn tay** để các sợi tơ DNA sống chui thẳng vào mạch máu.'
+                },
+                {
+                  label: 'HẤP THỤ THÔ VS. MÁY LỌC',
+                  text: 'Nếu **Hấp thụ Thô** (chưa qua *Máy Lọc Sóng Tinh Hạch*), toàn bộ nỗi đau tử vong và oán hận của chủ nhân cũ sẽ dội thẳng vào não gây trạng thái **"Ngáo Hạch"** — khiến *Dị năng giả* bị ảo giác phân mảnh nhân cách, còn *Người biến dị* rơi vào *Cuồng hóa* (cần dùng **Thuốc Ức Chế** đắt đỏ hoặc được người thân thiết vỗ về).'
+                },
+                {
+                  label: 'LƯU Ý CHO NGƯỜI THƯỜNG',
+                  text: 'Riêng *Người thường* nếu ép Tinh hạch vào máu sẽ hóa Zombie ngay lập tức, nên chỉ dùng Tinh hạch khảm làm lõi súng xung kích và giáp cơ học.'
+                }
+              ]
+            },
+            {
+              id: 'mech-hybrid',
+              pillLabel: '2. Cùng Hệ vs. Biến Dị Chéo',
+              accentColor: '#c79eff',
+              badge: 'TƯƠNG THÍCH PHÂN HỆ',
+              title: 'Đồng Hóa Cùng Hệ vs. Biến Dị Chéo',
+              compare: [
+                {
+                  tone: 'safe',
+                  badge: '◈ ĐỒNG HÓA CÙNG HỆ',
+                  title: 'Ổn Định & Tăng Uy Lực',
+                  text: 'Hấp thụ Tinh hạch **Cùng Hệ** giúp năng lượng đồng hóa trơn tru, thăng cấp mạnh uy lực dị năng gốc và giảm một nửa phản phệ tinh thần.'
+                },
+                {
+                  tone: 'hybrid',
+                  badge: '✦ KHÁC HỆ / XUNG KHẮC',
+                  title: 'Dị Năng Lai (Hybrid Power)',
+                  text: 'Hấp thụ Tinh hạch **Khác Hệ / Xung Khắc** sẽ gây xung đột mạch máu dữ dội và nhân đôi ảo giác, nhưng nếu sống sót vượt qua sẽ mở khóa **Dị Năng Lai Biến Dị (Hybrid Power)** độc nhất vô nhị.'
+                }
+              ]
+            },
+            {
+              id: 'mech-radar',
+              pillLabel: '3. Bẫy Bức Xạ 15–30m',
+              accentColor: '#f4be7e',
+              badge: 'CẢNH BÁO DI CHUYỂN',
+              title: 'Bán Kính Đánh Hơi Cự Ly Gần (15–30 Mét)',
+              rows: [
+                {
+                  label: 'NGUY CƠ THU HÚT (15–30M)',
+                  text: 'Vì Tinh hạch thô vừa thu hoạch vẫn đập và phát tán hơi ấm bức xạ sinh học, nếu mang nhiều Tinh hạch thô trong ba lô, nhịp đập đó sẽ thu hút *Kẻ Trinh Sát*, bầy xác sống hoặc *Dây Leo Mạch Máu* khi chúng tiến vào bán kính **15–30 mét** xung quanh.'
+                },
+                {
+                  label: 'CÁCH CẤT GIỮ AN TOÀN',
+                  text: 'Bắt buộc phải cất vào **túi da Đao Phủ thuộc kín** hoặc **hộp chì cách nhiệt** để triệt tiêu hơi ấm và nhịp bức xạ.'
+                }
+              ]
+            }
           ]
         }
       ]
@@ -658,140 +727,109 @@ window.WORLDS.chronos.timeline2 = {
           type: 'callout',
           tone: 'warn',
           title: 'Mạng Nội Bộ Pháo Đài & Sóng Vô Tuyến Tinh Hạch',
-          text: 'Sau khi mạng lưới viễn thông toàn cầu sụp đổ vào Ngày Số 0, thông tin liên lạc được duy trì qua các hệ thống vô tuyến cục bộ chạy bằng năng lượng Tinh hạch:'
+          text: 'Sau khi mạng lưới viễn thông toàn cầu sụp đổ vào Ngày Số 0, thông tin liên lạc được duy trì qua các hệ thống vô tuyến cục bộ chạy bằng năng lượng Tinh hạch.'
         },
         {
-          type: 'cards',
-          title: 'Hệ Thống Liên Lạc Thời Tận Thế',
-          hint: 'Nhấn vào từng thẻ để xem kênh tần số & mẫu tin vô tuyến ↗',
-          items: [
+          type: 'network-hub',
+          title: 'Hệ Thống Liên Lạc Kỷ Nguyên Tận Thế',
+          hint: 'Gạt chế độ để xem các mạng tần số hoặc nghe sóng vô tuyến mẫu',
+          infraItems: [
             {
               id: 'net2-apoc',
+              pillLabel: 'Đài Thiên Khải',
+              dotColor: '#ff8e99',
+              accentColor: '#ff8e99',
               badge: 'PHÁO ĐÀI TÂN EDEN',
               title: 'Mạng Nội Bộ "ĐÀI THIÊN KHẢI (Apocalypse Net)"',
-              summary:
-                'Kết nối qua vòng Bio-Link quân sự tại Vòm Trắng, phân quyền theo chức vụ để ban hành sắc lệnh và cá cược đấu trường.',
-              popup: {
-                subtitle: 'Mạng truyền tin nội bộ của giới cầm quyền Tân Eden',
-                sections: [
-                  {
-                    title: 'Cơ chế kết nối',
-                    paragraphs: [
-                      'Kết nối qua các vòng *Bio-Link* quân sự tại *Khu Nội Thành Vòm Trắng*, phân quyền theo chức vụ trong Pháo đài.'
-                    ]
-                  },
-                  {
-                    title: 'Hai kênh chính',
-                    bullets: [
-                      '**#Sắc-Lệnh-Vòm-Trắng:** Ban hành chỉ thị của *Thượng Viện "Thiên Khải"*, hạn ngạch thu gom Tinh hạch và tiến độ lắp đặt *Tháp Thanh Tẩy*.',
-                      '**#Sàn-Cược-Huyết-Hạch:** Cập nhật trực tiếp tỷ lệ đặt cược Tinh hạch cho các trận sinh tử chiến tại *Đấu Trường "Huyết Hạch"*.'
-                    ]
-                  }
-                ]
-              }
+              rows: [
+                {
+                  label: 'CƠ CHẾ KẾT NỐI',
+                  text: 'Kết nối qua các vòng *Bio-Link* quân sự tại *Khu Nội Thành Vòm Trắng*, phân quyền theo chức vụ trong Pháo đài.'
+                },
+                {
+                  label: 'HAI KÊNH CHÍNH',
+                  text: '**#Sắc-Lệnh-Vòm-Trắng** (ban hành chỉ thị của *Thượng Viện "Thiên Khải"*, hạn ngạch thu gom Tinh hạch và tiến độ lắp đặt *Tháp Thanh Tẩy*) và **#Sàn-Cược-Huyết-Hạch** (cập nhật trực tiếp tỷ lệ đặt cược Tinh hạch cho các trận sinh tử chiến tại *Đấu Trường "Huyết Hạch"*).'
+                }
+              ]
             },
             {
               id: 'net2-rust',
+              pillLabel: 'Tần Số Rỉ Sét',
+              dotColor: '#f4be7e',
+              accentColor: '#f4be7e',
               badge: 'CHỢ ĐEN HỐ SÂU & VÙNG ĐẤT CHẾT',
-              title: 'Mạng Vô Tuyến Sóng Ngắn "TẦN SỐ RỈ SÉT"',
-              summary:
-                'Kết nối bảng điện tử tại Ga Đèn Đỏ với bộ đàm sóng ngắn độ pin Phôi Hạch để cảnh báo bào tử, giao dịch và đấu giá Nhà Kính.',
-              popup: {
-                subtitle: 'Rust-Wave — Nhịp sống giao thương & cảnh báo sinh tồn',
-                sections: [
-                  {
-                    title: 'Hạ tầng sóng ngắn',
-                    paragraphs: [
-                      'Kết nối giữa hệ thống bảng điện tử tại *Ga Trung Tâm "Đèn Đỏ"* với các máy tính bảng cổ đại và bộ đàm sóng ngắn được thợ săn độ lại bằng pin *Phôi Hạch*.'
-                    ]
-                  },
-                  {
-                    title: 'Các kênh chính',
-                    bullets: [
-                      '**#Radar-Bào-Tử & SOS:** Dự báo hướng **Mưa Bào Tử Đỏ**, cảnh báo tọa độ xuất hiện của *Mẫu Thể / Đao Phủ / Nguyên Thể* và phát tín hiệu cầu cứu từ *Rừng Huyết Thực*.',
-                      '**#Sàn-Hạch-Đèn-Đỏ:** Cập nhật tỷ giá quy đổi *Tinh hạch* theo giờ, giao dịch *Thuốc Ức Chế*, nước sạch và đấu thầu vũ khí từ *Tổ Hợp Chế Tác "Dây Cót Đen"*.',
-                      '**#Mật-Tần-Nhà-Kính:** Kênh mã hóa yêu cầu vé *Tâm Hạch*, chuyên gửi danh mục mặt hàng **Thẻ Đỏ, Thẻ Tím, Thẻ Đen, Thẻ Trắng** trước giờ đấu giá tại tầng hầm 80m.'
-                    ]
-                  }
-                ]
-              }
+              title: 'Mạng Vô Tuyến Sóng Ngắn "TẦN SỐ RỈ SÉT (Rust-Wave)"',
+              rows: [
+                {
+                  label: 'HẠ TẦNG SÓNG NGẮN',
+                  text: 'Kết nối giữa hệ thống bảng điện tử tại *Ga Trung Tâm "Đèn Đỏ"* với các máy tính bảng cổ đại và bộ đàm sóng ngắn được thợ săn độ lại bằng pin *Phôi Hạch*.'
+                },
+                {
+                  label: 'CÁC KÊNH CHÍNH',
+                  text: '**#Radar-Bào-Tử & SOS** (dự báo hướng **Mưa Bào Tử Đỏ**, cảnh báo tọa độ xuất hiện của *Mẫu Thể / Đao Phủ / Nguyên Thể* và phát tín hiệu cầu cứu từ *Rừng Huyết Thực*); **#Sàn-Hạch-Đèn-Đỏ** (cập nhật tỷ giá quy đổi *Tinh hạch* theo giờ, giao dịch *Thuốc Ức Chế*, nước sạch và đấu thầu vũ khí từ *Tổ Hợp Chế Tác "Dây Cót Đen"*); và **#Mật-Tần-Nhà-Kính** (kênh mã hóa yêu cầu vé *Tâm Hạch*, chuyên gửi danh mục mặt hàng **Thẻ Đỏ, Thẻ Tím, Thẻ Đen, Thẻ Trắng** trước giờ đấu giá tại tầng hầm 80m).'
+                }
+              ]
             },
             {
               id: 'net2-hive',
+              pillLabel: 'Mạch Vọng Đêm Trường',
+              dotColor: '#c79eff',
+              accentColor: '#c79eff',
               badge: 'SÓNG NÃO SINH HỌC',
-              title: 'Mạng Cộng Hưởng "MẠCH VỌNG ĐÊM TRƯỜNG"',
-              summary:
-                'Mạng lưới sóng não truyền qua bức xạ Tinh hạch trong đêm cực quang đỏ, chỉ Zombie có ý thức, Nguyên Thể và Dị năng giả Tâm linh mới bắt được.',
-              popup: {
-                subtitle: 'The Hive-Pulse — Giao tiếp vô hình giữa bầy săn đêm',
-                sections: [
+              title: 'Mạng Cộng Hưởng Sinh Học "MẠCH VỌNG ĐÊM TRƯỜNG (The Hive-Pulse)"',
+              rows: [
+                {
+                  label: 'CƠ CHẾ TIẾP NHẬN',
+                  text: 'Mạng lưới sóng não sinh học truyền qua bức xạ Tinh hạch trong đêm cực quang đỏ (chỉ *Zombie có ý thức / Nguyên Thể* và một số *Dị năng giả Hệ Thần Kinh* có thể tiếp nhận), dùng để lắng nghe sóng âm định vị con mồi từ *Kẻ Trinh Sát* và cảm nhận vị trí của các *Nguyên Thể Cấp 4–5*.'
+                }
+              ]
+            }
+          ],
+          thread: {
+            eraFeed: 't2',
+            network: '🌐 MẠNG VÔ TUYẾN: TẦN SỐ RỈ SÉT',
+            channelLabel: 'Kênh:',
+            channel: '#Sàn-Hạch-Đèn-Đỏ',
+            author: '@LòRèn_DâyCótĐen',
+            badge: '★ Chủ Xưởng Cơ Khí',
+            time: 'Vừa xong',
+            body: '"Vừa ra lò 2 khẩu súng trường xung kích khảm Vân Hạch Hệ Điện và 1 bộ giáp sừng Đao Phủ đã gia cố. Giá khởi điểm: **2 Vân Hạch** hoặc **35 Phôi Hạch** mỗi món. Giao dịch trực tiếp tại cổng lưới phía Tây, cấm rút vũ khí."',
+            stats: '💬 9 Bình luận ︱ 📡 Tín hiệu: Mạnh',
+            toggleLabel: '💬 Xem bình luận (9)',
+            replies: [
+              {
+                author: '@SóiĐộcHành',
+                badge: '★ Thợ Săn Vùng Đất Chết',
+                body: 'Giữ cho tôi bộ giáp sừng. Đoàn chúng tôi vừa rút khỏi Rừng Huyết Thực, trên đường về có 1 con Mẫu Thể đang di chuyển về hướng Trạm Xương Sắt.',
+                children: [
                   {
-                    paragraphs: [
-                      'Mạng lưới sóng não sinh học truyền qua bức xạ Tinh hạch trong đêm cực quang đỏ (chỉ *Zombie có ý thức / Nguyên Thể* và một số *Dị năng giả Hệ Thần Kinh* có thể tiếp nhận), dùng để lắng nghe sóng âm định vị con mồi từ *Kẻ Trinh Sát* và cảm nhận vị trí của các *Nguyên Thể Cấp 4–5*.'
+                    author: '@BáoĐen_TựDo',
+                    badge: '★ Người Biến Dị',
+                    body: 'Con Mẫu Thể đó đi kèm ít nhất hai chục con Thợ Gặt đấy, mùi bào tử nồng lắm, đừng ai đi đường cao tốc cũ!',
+                    children: [
+                      {
+                        author: '@SóiĐộcHành',
+                        badge: '★ Thợ Săn Vùng Đất Chết',
+                        body: 'Cảm ơn đã báo, bọn tôi vòng xuống đường hầm cống khô rồi.'
+                      }
                     ]
                   }
                 ]
-              }
-            },
-            {
-              id: 'net2-sample',
-              badge: '🌐 BÀI ĐĂNG MẪU · TẦN SỐ RỈ SÉT',
-              title: 'Kênh: #Sàn-Hạch-Đèn-Đỏ',
-              summary:
-                '[@LòRèn_DâyCótĐen]: "Vừa ra lò 2 khẩu súng trường xung kích khảm Vân Hạch Hệ Điện và 1 bộ giáp sừng Đao Phủ đã gia cố..."',
-              kaomoji: '( •̀ ω •́ )✧',
-              popup: {
-                subtitle: 'Tín hiệu vô tuyến thu được gần Ga Đèn Đỏ',
-                sections: [
+              },
+              {
+                author: '@KháchĐeoMặtNạ_77',
+                badge: '★ Ẩn danh',
+                body: 'Đêm nay ở tầng 80m Nhà Kính có mở phiên đấu giá hàng Thẻ Đen không?',
+                children: [
                   {
-                    thread: {
-                      network: '🌐 MẠNG VÔ TUYẾN: TẦN SỐ RỈ SÉT',
-                      channelLabel: 'Kênh:',
-                      channel: '#Sàn-Hạch-Đèn-Đỏ',
-                      author: '@LòRèn_DâyCótĐen',
-                      badge: '★ Chủ Xưởng Cơ Khí',
-                      time: 'Vừa xong',
-                      body: '"Vừa ra lò 2 khẩu súng trường xung kích khảm Vân Hạch Hệ Điện và 1 bộ giáp sừng Đao Phủ đã gia cố. Giá khởi điểm: **2 Vân Hạch** hoặc **35 Phôi Hạch** mỗi món. Giao dịch trực tiếp tại cổng lưới phía Tây, cấm rút vũ khí."',
-                      stats: '💬 9 Bình luận ︱ 📡 Tín hiệu: Mạnh',
-                      replies: [
-                        {
-                          author: '@SóiĐộcHành',
-                          badge: '★ Thợ Săn Vùng Đất Chết',
-                          body: 'Giữ cho tôi bộ giáp sừng. Đoàn chúng tôi vừa rút khỏi Rừng Huyết Thực, trên đường về có 1 con Mẫu Thể đang di chuyển về hướng Trạm Xương Sắt.',
-                          children: [
-                            {
-                              author: '@BáoĐen_TựDo',
-                              badge: '★ Người Biến Dị',
-                              body: 'Con Mẫu Thể đó đi kèm ít nhất hai chục con Thợ Gặt đấy, mùi bào tử nồng lắm, đừng ai đi đường cao tốc cũ!',
-                              children: [
-                                {
-                                  author: '@SóiĐộcHành',
-                                  badge: '★ Thợ Săn Vùng Đất Chết',
-                                  body: 'Cảm ơn đã báo, bọn tôi vòng xuống đường hầm cống khô rồi.'
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          author: '@KháchĐeoMặtNạ_77',
-                          badge: '★ Ẩn danh',
-                          body: 'Đêm nay ở tầng 80m Nhà Kính có mở phiên đấu giá hàng Thẻ Đen không?',
-                          children: [
-                            {
-                              author: '@MôiGiới_ĐènĐỏ',
-                              badge: '★ Thương Nhân',
-                              body: 'Có 1 kiện hàng Thẻ Đen mới sập bẫy lưới điện ở Rừng Huyết Thực chiều nay. Chuẩn bị sẵn Tâm Hạch đi.'
-                            }
-                          ]
-                        }
-                      ]
-                    }
+                    author: '@MôiGiới_ĐènĐỏ',
+                    badge: '★ Thương Nhân',
+                    body: 'Có 1 kiện hàng Thẻ Đen mới sập bẫy lưới điện ở Rừng Huyết Thực chiều nay. Chuẩn bị sẵn Tâm Hạch đi.'
                   }
                 ]
               }
-            }
-          ]
+            ]
+          }
         }
       ]
     }

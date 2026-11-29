@@ -194,6 +194,9 @@
       html += '<div class="thread-reply"><div class="thread-reply-card">';
       html += '<div class="thread-author-row">';
       if (isNested) html += '<span class="thread-reply-arrow">↳</span>';
+      if (r.dotColor) {
+        html += '<span class="thread-empathy-dot" style="--empathy-color:' + escapeHtml(r.dotColor) + '" aria-hidden="true"></span>';
+      }
       html += '<span class="thread-author">' + formatRichText(r.author) + '</span>';
       if (r.badge) html += '<span class="thread-badge">' + formatRichText(r.badge) + '</span>';
       html += '</div>';
@@ -207,24 +210,54 @@
     return html;
   }
 
-  function renderThreadHtml(thread) {
-    let html = '<div class="thread-box">';
+  function renderThreadHtml(thread, isCollapsible) {
+    const eraAttr = thread.eraFeed ? ' data-era-feed="' + escapeHtml(thread.eraFeed) + '"' : '';
+    const hasReplies = Array.isArray(thread.replies) && thread.replies.length > 0;
+
+    let html = '<div class="thread-box"' + eraAttr + '>';
     html += '<div class="thread-topbar">';
     html += '<span class="thread-network">' + escapeHtml(thread.network || '') + '</span>';
     html += '<span class="thread-channel">◈ ' + escapeHtml(thread.channelLabel || 'Kênh:') + ' ' + escapeHtml(thread.channel || '') + '</span>';
     html += '</div>';
     html += '<div class="thread-root">';
     html += '<div class="thread-author-row">';
+    if (thread.dotColor) {
+      html += '<span class="thread-empathy-dot" style="--empathy-color:' + escapeHtml(thread.dotColor) + '" aria-hidden="true"></span>';
+    }
     html += '<span class="thread-author">' + formatRichText(thread.author) + '</span>';
     if (thread.badge) html += '<span class="thread-badge">' + formatRichText(thread.badge) + '</span>';
     if (thread.time) html += '<span class="thread-time">• ' + formatRichText(thread.time) + '</span>';
     html += '</div>';
     html += '<p class="thread-body">' + formatRichText(thread.body) + '</p>';
-    if (thread.stats) html += '<p class="thread-stats">' + formatRichText(thread.stats) + '</p>';
-    html += '</div>';
-    if (Array.isArray(thread.replies) && thread.replies.length) {
-      html += '<div class="thread-replies">' + renderRepliesHtml(thread.replies, false) + '</div>';
+
+    if (isCollapsible && hasReplies) {
+      const btnText = thread.toggleLabel || '💬 Xem bình luận';
+      html += '<div class="thread-actions-bar">';
+      html += thread.stats ? '<p class="thread-stats">' + formatRichText(thread.stats) + '</p>' : '<span></span>';
+      html +=
+        '<button type="button" class="thread-toggle-btn" data-open-label="' + escapeHtml(btnText) + '">' +
+        '<span class="tgb-label">' + escapeHtml(btnText) + '</span>' +
+        '<span class="thread-toggle-arrow" aria-hidden="true">▾</span>' +
+        '</button>';
+      html += '</div>';
+    } else if (thread.stats) {
+      html += '<p class="thread-stats">' + formatRichText(thread.stats) + '</p>';
     }
+
+    html += '</div>';
+
+    if (hasReplies) {
+      if (isCollapsible) {
+        html +=
+          '<div class="thread-replies-collapse">' +
+          '<div class="thread-replies-inner">' +
+          '<div class="thread-replies">' + renderRepliesHtml(thread.replies, false) + '</div>' +
+          '</div></div>';
+      } else {
+        html += '<div class="thread-replies">' + renderRepliesHtml(thread.replies, false) + '</div>';
+      }
+    }
+
     html += '</div>';
     return html;
   }
@@ -567,6 +600,193 @@
         explorer.appendChild(axis);
         explorer.appendChild(inspector);
         wrapper.appendChild(explorer);
+        target.appendChild(wrapper);
+        return;
+      }
+
+      function mountPillInspector(targetNode, items) {
+        const pillsBar = document.createElement('div');
+        pillsBar.className = 'pi-pills-bar';
+
+        const panel = document.createElement('div');
+        panel.className = 'pi-panel';
+
+        let activeIdx = 0;
+
+        function fillPanel(item) {
+          if (item.accentColor) {
+            panel.style.setProperty('--pi-accent', item.accentColor);
+          } else {
+            panel.style.removeProperty('--pi-accent');
+          }
+
+          let pHtml = '<div class="pi-head">';
+          if (item.badge || item.tag) {
+            pHtml += '<div class="pi-badges">';
+            if (item.badge) pHtml += '<span class="pi-badge">' + escapeHtml(item.badge) + '</span>';
+            if (item.tag) pHtml += '<span class="pi-tag">' + escapeHtml(item.tag) + '</span>';
+            pHtml += '</div>';
+          }
+          pHtml += '<h4 class="pi-title">' + formatRichText(item.title) + '</h4>';
+          pHtml += '</div>';
+
+          if (Array.isArray(item.rows) && item.rows.length) {
+            pHtml += '<div class="pi-rows">';
+            item.rows.forEach(function (r) {
+              pHtml +=
+                '<div class="pi-row">' +
+                (r.label ? '<span class="pi-row-label">' + escapeHtml(r.label) + '</span>' : '') +
+                '<p class="pi-row-text">' + formatRichText(r.text) + '</p>' +
+                '</div>';
+            });
+            pHtml += '</div>';
+          }
+
+          if (Array.isArray(item.compare) && item.compare.length) {
+            pHtml += '<div class="pi-compare">';
+            item.compare.forEach(function (c) {
+              pHtml +=
+                '<div class="pi-compare-card" data-tone="' + escapeHtml(c.tone || 'safe') + '">' +
+                (c.badge ? '<span class="pi-cmp-badge">' + escapeHtml(c.badge) + '</span>' : '') +
+                '<h5 class="pi-cmp-title">' + formatRichText(c.title) + '</h5>' +
+                '<p class="pi-cmp-text">' + formatRichText(c.text) + '</p>' +
+                '</div>';
+            });
+            pHtml += '</div>';
+          }
+
+          if (item.callout) {
+            pHtml += renderCalloutHtml(item.callout);
+          }
+
+          panel.innerHTML = pHtml;
+        }
+
+        const pillBtns = [];
+        items.forEach(function (item, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pi-pill' + (idx === 0 ? ' is-active' : '');
+          if (item.accentColor) {
+            btn.style.setProperty('--pi-accent', item.accentColor);
+          }
+          btn.innerHTML =
+            (item.dotColor ? '<span class="pi-dot" aria-hidden="true"></span>' : '') +
+            '<span>' + escapeHtml(item.pillLabel || item.title) + '</span>';
+
+          btn.addEventListener('click', function () {
+            if (idx === activeIdx) return;
+            activeIdx = idx;
+            pillBtns.forEach(function (b, i) {
+              b.classList.toggle('is-active', i === activeIdx);
+            });
+            panel.classList.remove('is-entering');
+            panel.classList.add('is-leaving');
+            setTimeout(function () {
+              fillPanel(items[activeIdx]);
+              panel.classList.remove('is-leaving');
+              void panel.offsetWidth;
+              panel.classList.add('is-entering');
+            }, 140);
+          });
+
+          pillBtns.push(btn);
+          pillsBar.appendChild(btn);
+        });
+
+        fillPanel(items[0]);
+        targetNode.appendChild(pillsBar);
+        targetNode.appendChild(panel);
+      }
+
+      if (block.type === 'pill-inspector') {
+        const items = block.items || [];
+        if (!items.length) return;
+
+        if (block.title) {
+          const header = document.createElement('div');
+          header.className = 'block-header';
+          header.innerHTML =
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '');
+          wrapper.appendChild(header);
+        }
+
+        mountPillInspector(wrapper, items);
+        target.appendChild(wrapper);
+        return;
+      }
+
+      if (block.type === 'network-hub') {
+        if (block.title) {
+          const header = document.createElement('div');
+          header.className = 'block-header';
+          header.innerHTML =
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '');
+          wrapper.appendChild(header);
+        }
+
+        const modeBar = document.createElement('div');
+        modeBar.className = 'net-mode-bar';
+        modeBar.innerHTML =
+          '<button type="button" class="net-mode-btn is-active" data-net-mode="infra">◈ Hạ tầng &amp; Phân quyền</button>' +
+          '<button type="button" class="net-mode-btn" data-net-mode="feed">🌐 Bảng tin Trực tiếp</button>';
+        wrapper.appendChild(modeBar);
+
+        const stage = document.createElement('div');
+        stage.className = 'net-stage';
+        wrapper.appendChild(stage);
+
+        let activeMode = 'infra';
+        if (options && options.focusNetMode === 'feed') {
+          activeMode = 'feed';
+        }
+
+        function renderNetStage(mode) {
+          stage.innerHTML = '';
+          if (mode === 'infra') {
+            mountPillInspector(stage, block.infraItems || []);
+          } else if (block.thread) {
+            stage.innerHTML = renderThreadHtml(block.thread, true);
+            const toggleBtn = stage.querySelector('.thread-toggle-btn');
+            const collapseBox = stage.querySelector('.thread-replies-collapse');
+            if (toggleBtn && collapseBox) {
+              const openLabel = toggleBtn.getAttribute('data-open-label') || '💬 Xem bình luận';
+              const labelSpan = toggleBtn.querySelector('.tgb-label');
+              toggleBtn.addEventListener('click', function () {
+                const isOpen = collapseBox.classList.toggle('is-open');
+                toggleBtn.classList.toggle('is-open', isOpen);
+                if (labelSpan) {
+                  labelSpan.textContent = isOpen ? 'Ẩn bình luận' : openLabel;
+                }
+              });
+            }
+          }
+        }
+
+        const modeBtns = modeBar.querySelectorAll('.net-mode-btn');
+        modeBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-net-mode') === activeMode);
+          b.addEventListener('click', function () {
+            const nextMode = b.getAttribute('data-net-mode');
+            if (nextMode === activeMode) return;
+            activeMode = nextMode;
+            modeBtns.forEach(function (btn) {
+              btn.classList.toggle('is-active', btn.getAttribute('data-net-mode') === activeMode);
+            });
+            stage.classList.remove('is-entering');
+            stage.classList.add('is-leaving');
+            setTimeout(function () {
+              renderNetStage(activeMode);
+              stage.classList.remove('is-leaving');
+              void stage.offsetWidth;
+              stage.classList.add('is-entering');
+            }, 150);
+          });
+        });
+
+        renderNetStage(activeMode);
         target.appendChild(wrapper);
         return;
       }

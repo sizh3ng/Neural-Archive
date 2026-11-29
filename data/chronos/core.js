@@ -17,8 +17,8 @@ window.WORLDS.chronos.core = {
     'Người chơi nằm trong Khoang Kết Nối Thần Kinh Toàn Phần đồng bộ 100% sóng não với siêu máy chủ lượng tử sinh học CHRONOS. Tự do chọn mốc ngày khởi đầu, sinh tồn và chuyển tiếp trực tiếp qua các kỷ nguyên lịch sử.',
   subTabs: [
     {
-      id: 'core-all',
-      label: 'Quy tắc & Tọa độ',
+      id: 'rules',
+      label: 'Quy tắc vận hành',
       blocks: [
         {
           type: 'cards',
@@ -91,7 +91,13 @@ window.WORLDS.chronos.core = {
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      id: 'basin',
+      label: 'Lưu vực 25km',
+      blocks: [
         {
           type: 'evolution',
           title: 'Bốn Tọa Độ Trọng Yếu Qua 1.200 Năm Lịch Sử',

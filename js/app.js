@@ -349,10 +349,8 @@
                 });
               });
             });
-            } else if (block.type === 'evolution' || block.type === 'ledger' || block.type === 'flashcards') {
-            const itemsText = (block.items || []).map(function (it) {
-              return JSON.stringify(it);
-            }).join(' ');
+            } else if (block.type === 'evolution' || block.type === 'ledger' || block.type === 'flashcards' || block.type === 'pill-inspector' || block.type === 'network-hub') {
+            const itemsText = JSON.stringify(block.items || block.infraItems || '') + ' ' + JSON.stringify(block.thread || '');
             entries.push({
               title: block.title || sub.label,
               meta: tabLabel + ' · ' + sub.label,

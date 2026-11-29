@@ -17,8 +17,8 @@ window.WORLDS.ouroboros.core = {
     'Thế giới mô phỏng vận hành với độ khắc nghiệt vật lý và sinh học 100% như đời thực. Đếm ngược 30 ngày trước thảm họa — thất bại hoặc tử vong sẽ khiến tuyến thời gian sụp đổ và bị khóa vĩnh viễn.',
   subTabs: [
     {
-      id: 'core-all',
-      label: 'Quy tắc & Tọa độ',
+      id: 'rules',
+      label: 'Quy tắc vận hành',
       blocks: [
         {
           type: 'cards',
@@ -89,7 +89,13 @@ window.WORLDS.ouroboros.core = {
               }
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      id: 'basin',
+      label: 'Lưu vực 25km',
+      blocks: [
         {
           type: 'evolution',
           title: 'Bốn Tọa Độ Trọng Yếu Qua Ba Kỷ Nguyên',
