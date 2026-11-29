@@ -964,7 +964,11 @@ body {
 
 @media (max-width: 640px) {
   body {
-    padding: 0.85rem;
+    padding:
+      max(0.85rem, env(safe-area-inset-top))
+      max(0.85rem, env(safe-area-inset-right))
+      max(0.85rem, env(safe-area-inset-bottom))
+      max(0.85rem, env(safe-area-inset-left));
   }
 
   .hero-kicker {
@@ -982,7 +986,7 @@ body {
     font-size: 0.76rem;
   }
 
- .vr-header {
+  .vr-header {
     position: relative;
     display: flex;
     align-items: center;
@@ -1039,7 +1043,11 @@ body {
 /* Tối ưu khi xoay ngang điện thoại */
 @media (max-height: 520px) and (orientation: landscape) {
   body {
-    padding: 0.65rem 1.2rem;
+    padding:
+      0.65rem
+      max(1.2rem, env(safe-area-inset-right))
+      max(0.65rem, env(safe-area-inset-bottom))
+      max(1.2rem, env(safe-area-inset-left));
   }
 
   .cover-shell {

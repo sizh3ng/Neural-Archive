@@ -304,6 +304,10 @@
     el.btnOuro.tabIndex = 0;
     el.btnChro.tabIndex = 0;
     el.btnReplay.hidden = false;
+    await wait(480);
+    if (token === runId && state === 'choosing') {
+      el.vrStage.style.minHeight = '';
+    }
   }
 
   function applyInvert(node, firstRect, lastRect) {

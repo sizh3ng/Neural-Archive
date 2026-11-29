@@ -64,11 +64,16 @@
   function openMobileSidebar() {
     el.sidebar.classList.add('is-open');
     el.sidebarBackdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
   }
 
   function closeMobileSidebar() {
     el.sidebar.classList.remove('is-open');
     el.sidebarBackdrop.hidden = true;
+    const modalEl = document.getElementById('loreModal');
+    if (!modalEl || modalEl.hidden) {
+      document.body.style.overflow = '';
+    }
   }
 
   function updateWorldUI() {
@@ -432,6 +437,12 @@
   document.addEventListener('click', function (event) {
     if (!el.searchBox.contains(event.target)) {
       el.searchResults.hidden = true;
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && el.sidebar.classList.contains('is-open')) {
+      closeMobileSidebar();
     }
   });
 
