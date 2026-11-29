@@ -285,90 +285,142 @@ window.WORLDS.ouroboros.timeline3 = {
       label: 'Bản đồ 4 Khu vực',
       blocks: [
         {
-          type: 'cards',
-          title: 'Bốn Tọa Độ Trọng Yếu Tại Tuyến 3',
-          hint: 'Nhấn vào từng khu vực để khám phá các địa danh chi tiết ↗',
-          items: [
+          type: 'map-explorer',
+          title: 'Bản Đồ Lưu Vực 25km — Kỷ Nguyên Solarpunk',
+          hint: 'Chọn khu vực ở cột trái và chuyển các địa danh con bên phải',
+          zones: [
             {
               id: 't3-worldtree',
               badge: 'TRỤC TRUNG TÂM · (0,0)',
-              title: 'Thánh Đô "Cây Thế Giới" (Cao 650m)',
-              summary:
-                'Tàn tích Tháp Aeterna được thực vật cộng sinh và tinh thể canxi trắng ngà bao bọc thành Cây Thế Giới vươn lên trời xanh.',
-              popup: {
-                subtitle: 'Trung tâm văn minh & Khu tĩnh dưỡng tuyệt mật của G.A.I.A',
-                sections: [
-                  {
-                    bullets: [
-                      '**Tán Cây Quang Hợp "Vòm Sao" (400 – 650m):** Khu cư trú trên cao với mái vòm thủy tinh hữu cơ và cầu dây leo phát sáng, nơi cư dân tắm nắng sớm nạp quang hợp và thưởng thức *"Mật Hoa Vòm Sao"*. Ban ngày cánh hoa đỉnh cây kết tinh **Hạt Quang Hợp**, ban đêm tỏa sáng như bầu trời sao.',
-                      '**Điện Cộng Hưởng (The Resonance Hall — 300m):** Đại sảnh hội đồng mở thông bốn hướng gió ngay tại vết gãy cổ đại, treo hàng ngàn chuông gió pha lê ngân vang theo luồng từ trường, nơi đại diện 3 Nhánh nắm tay thành vòng tròn hòa âm sóng Tinh hạch.',
-                      '**Khu Vườn Nhật Mộng:** Hồ suối khoáng nóng bốc hơi sương ấm áp quanh thân cây chính, nơi y sư *Nhánh Nuôi Dưỡng* dùng hương thảo mộc, *"Trà Sương Nguyệt"* và khúc hát cộng hưởng xoa dịu cư dân vừa tỉnh giấc vì ác mộng *Tiếng Vọng Cổ Đại*.',
-                      '**Tầng Hầm Phong Ấn Cổ Đại (Độ sâu 300m dưới gốc — Khu Tĩnh Dưỡng Tuyệt Mật của G.A.I.A):** Được Hội đồng phong ấn bằng những tầng rễ cây hóa thạch trắng muốt và được toàn thể cư dân tôn kính tuyệt đối như một thánh địa tĩnh dưỡng bất khả xâm phạm.'
-                    ]
-                  }
-                ]
-              }
+              title: 'Thánh Đô "Cây Thế Giới" (650m)',
+              brief: 'Tàn tích Tháp Aeterna hóa thạch phủ hoa trắng phát quang',
+              subtitle: 'Trung tâm văn minh & Khu Tĩnh Dưỡng Tuyệt Mật của G.A.I.A',
+              overview:
+                'Tàn tích Tháp Aeterna gãy đôi ở độ cao 600 mét năm xưa nay đã được thực vật cộng sinh khổng lồ và tinh thể canxi trắng ngà bao bọc hoàn toàn qua 1.200 năm, hóa thành một "Cây Thế Giới" bằng đá hóa thạch và hoa trắng phát quang vươn lên trời xanh.',
+              spots: [
+                {
+                  id: 'wt-canopy',
+                  tabLabel: 'Tán Cây Vòm Sao',
+                  title: 'Tán Cây Quang Hợp "Vòm Sao" (Độ cao 400–650 mét)',
+                  paragraphs: [
+                    'Khu cư trú trên cao với những mái vòm thủy tinh hữu cơ và cầu dây leo phát sáng, nơi cư dân thường tắm nắng sớm nạp năng lượng quang hợp và thưởng thức *"Mật Hoa Vòm Sao"*. Ban ngày cánh hoa khổng lồ trên đỉnh cây hấp thụ nắng kết tinh thành **Hạt Quang Hợp**, ban đêm tỏa sáng dịu dàng như bầu trời sao.'
+                  ]
+                },
+                {
+                  id: 'wt-resonance',
+                  tabLabel: 'Điện Cộng Hưởng',
+                  title: 'Điện Cộng Hưởng (The Resonance Hall — Độ cao 300m)',
+                  paragraphs: [
+                    'Đại sảnh hội đồng mở thông ra bốn hướng gió ngay tại vết gãy cổ đại, treo hàng ngàn chiếc chuông gió pha lê ngân vang theo luồng từ trường, nơi đại diện 3 Nhánh nắm tay thành vòng tròn để hòa âm sóng Tinh hạch.'
+                  ]
+                },
+                {
+                  id: 'wt-sundream',
+                  tabLabel: 'Khu Vườn Nhật Mộng',
+                  title: 'Khu Vườn Nhật Mộng',
+                  paragraphs: [
+                    'Những hồ suối khoáng nóng bốc hơi sương ấm áp quanh thân cây chính, nơi các y sư *Nhánh Nuôi Dưỡng* dùng hương thảo mộc, *"Trà Sương Nguyệt"* và khúc hát cộng hưởng xoa dịu thần kinh cho những cư dân vừa thức giấc vì ác mộng *Tiếng Vọng Cổ Đại*.'
+                  ]
+                },
+                {
+                  id: 'wt-vault',
+                  tabLabel: 'Tầng Hầm Phong Ấn (-300m)',
+                  title: 'Tầng Hầm Phong Ấn Cổ Đại (Độ sâu 300m — Khu Tĩnh Dưỡng Tuyệt Mật của G.A.I.A)',
+                  paragraphs: [
+                    'Được Hội đồng phong ấn bằng những tầng rễ cây hóa thạch trắng muốt và được toàn thể cư dân tôn kính tuyệt đối như một thánh địa tĩnh dưỡng bất khả xâm phạm.'
+                  ]
+                }
+              ]
             },
             {
               id: 't3-valley',
               badge: 'THUNG LŨNG · SÂU 40–100M',
               title: 'Thung Lũng Pha Lê "Cội Nguồn"',
-              summary:
-                'Trần bê tông cũ của The Roots & Hố Sâu đã sụp hoàn toàn đón nắng trời, hóa thành Hồ Gương Tinh Thể và Rừng Nấm Lưu Ly.',
-              popup: {
-                subtitle: 'Nơi quá khứ đổ nát hóa thành rạn san hô pha lê dưới ánh mặt trời',
-                sections: [
-                  {
-                    bullets: [
-                      '**Hồ Gương Tinh Thể (The Mirror Lagoon):** Mặt hồ nước ngọt sâu 30 mét trong vắt như pha lê, nơi đường ống cũ của Aeterna và tàu bọc thép Tuyến 2 đã hóa thành rạn san hô nước ngọt phát sáng lung linh; bên trên là *Thuyền lướt gió sinh học* mỏng như chiếc lá và những con thuyền hoa nhỏ chở *Hạt Quang Hợp* thả trôi về hướng Đông cầu chúc bình an cho *Đội Tiên Phong*.',
-                      '**Rừng Nấm Lưu Ly:** Quần thể nấm pha lê bán trong suốt cao 25–40 mét mọc dọc bờ hồ, ban đêm tỏa bào tử phát sáng vô hại như đom đóm cùng thảm *Cỏ Đom Đóm Lưu Ly*.',
-                      '**Trạm Giao Cảm Linh Thú:** Khu sinh thái mở của *Nhánh Nuôi Dưỡng* để chăm sóc và giao cảm với *Kình Ngư Gió*, *Hươu Pha Lê*, *Cáo Lưu Ly* và *Báo Hoa Mộc*.'
-                    ]
-                  }
-                ]
-              }
+              brief: 'The Roots & Hố Sâu cũ mở toang đón ánh mặt trời',
+              subtitle: 'Lớp trần bê tông tối tăm năm xưa đã sụp xuống hoàn toàn',
+              overview:
+                'Lớp trần bê tông tối tăm năm xưa của The Roots & Chợ Đen Hố Sâu cũ đã sụp xuống hoàn toàn, mở toang lòng đất đón ánh mặt trời và hóa thành thung lũng pha lê nước ngọt.',
+              spots: [
+                {
+                  id: 'vl-mirror',
+                  tabLabel: 'Hồ Gương Tinh Thể',
+                  title: 'Hồ Gương Tinh Thể (The Mirror Lagoon)',
+                  paragraphs: [
+                    'Mặt hồ nước ngọt sâu 30 mét trong vắt như pha lê, nơi đường ống cũ của Aeterna và tàu bọc thép từ Tuyến 2 đã hóa thành rạn san hô nước ngọt phát sáng lung linh; bên trên là những chiếc *Thuyền lướt gió sinh học* mỏng như chiếc lá và những con thuyền hoa nhỏ chở *Hạt Quang Hợp* được cư dân thả trôi về hướng Đông để cầu chúc bình an cho *Đội Tiên Phong*.'
+                  ]
+                },
+                {
+                  id: 'vl-mushroom',
+                  tabLabel: 'Rừng Nấm Lưu Ly',
+                  title: 'Rừng Nấm Lưu Ly',
+                  paragraphs: [
+                    'Quần thể nấm pha lê bán trong suốt cao 25–40 mét mọc dọc bờ hồ, ban đêm tỏa bào tử phát sáng vô hại như đom đóm cùng thảm *Cỏ Đom Đóm Lưu Ly* tự động rạp xuống mở đường dưới mỗi bước chân.'
+                  ]
+                },
+                {
+                  id: 'vl-beaststation',
+                  tabLabel: 'Trạm Giao Cảm Linh Thú',
+                  title: 'Trạm Giao Cảm Linh Thú',
+                  paragraphs: [
+                    'Khu sinh thái mở của *Nhánh Nuôi Dưỡng*, nơi chăm sóc và giao cảm với các loài **Linh Thú Sinh Thái** như *Kình Ngư Gió*, *Hươu Pha Lê*, *Cáo Lưu Ly* và *Báo Hoa Mộc*.'
+                  ]
+                }
+              ]
             },
             {
               id: 't3-edenruins',
               badge: 'TẦNG THƯỢNG · +800M',
               title: 'Phế Tích Vòm Trời "Eden"',
-              summary:
-                'Khu bảo tồn khảo cổ của Nhánh Ký Ức trên đỉnh trụ đá hóa thạch 800m, lưu giữ những di vật đầy ám ảnh từ thời cổ đại.',
-              popup: {
-                subtitle: 'Khu Khai Quật "Eden" & Viện Lưu Trữ Cổ Vật',
-                sections: [
-                  {
-                    paragraphs: [
-                      'Trên đỉnh các trụ cột đá hóa thạch cao 800 mét là **Khu Khai Quật "Eden"** và **Viện Lưu Trữ Cổ Vật** do *Nhánh Ký Ức* quản lý — nơi lưu giữ những chiếc vòng *Bio-Link* mất nguồn, hộp nhạc cơ khí móp méo và khai quật được những di vật đầy ám ảnh từ thời Tuyến 2:'
-                    ],
-                    bullets: [
-                      'Vòng cổ kích điện rỉ sét của *Chuồng Thú*.',
-                      'Mảnh vũ khí khảm Tinh hạch vỡ nát.',
-                      'Hài cốt đâm xuyên nhau giữa phế tích *Đấu Trường Huyết Hạch*.',
-                      'Các di vật truyền dư chấn oán hận qua sóng Tinh hạch khiến học giả tái mặt và nảy sinh hoài nghi đầu tiên về xã hội tổ tiên.'
-                    ]
-                  }
-                ]
-              }
+              brief: 'Khu bảo tồn khảo cổ của Nhánh Ký Ức trên đỉnh trụ đá 800m',
+              subtitle: 'Khu Khai Quật "Eden" & Viện Lưu Trữ Cổ Vật',
+              overview:
+                'Trên đỉnh các trụ cột đá hóa thạch cao 800 mét là khu bảo tồn khảo cổ do *Nhánh Ký Ức* quản lý, lưu giữ dấu tích của hai kỷ nguyên đã qua.',
+              spots: [
+                {
+                  id: 'er-excavation',
+                  tabLabel: 'Di vật & Ám ảnh',
+                  title: 'Khu Khai Quật "Eden" & Viện Lưu Trữ Cổ Vật',
+                  paragraphs: [
+                    'Nơi lưu giữ những chiếc vòng *Bio-Link* mất nguồn, hộp nhạc cơ khí móp méo và khai quật được những di vật đầy ám ảnh từ thời Tuyến 2 (vòng cổ kích điện rỉ sét của *Chuồng Thú*, mảnh vũ khí khảm Tinh hạch vỡ nát, hài cốt đâm xuyên nhau giữa phế tích *Đấu Trường Huyết Hạch*), truyền dư chấn oán hận qua sóng Tinh hạch khiến các học giả tái mặt và nảy sinh những hoài nghi đầu tiên về xã hội tổ tiên.'
+                  ]
+                }
+              ]
             },
             {
               id: 't3-skywell',
               badge: 'NGOẠI Ô ĐÔNG · 15–20KM',
               title: 'Đài Quan Sát Lượng Tử & Giếng Trời',
-              summary:
-                'Rừng Cộng Sinh hiền hòa, Làng Thảo Dược "Sương Mai", Thư Viện Sao Trời và vòng gia tốc Giếng Trời treo trên hố sụt sâu 120m.',
-              popup: {
-                subtitle: 'Tâm điểm Dự án "Hồi Hương" Giai đoạn 2',
-                sections: [
-                  {
-                    bullets: [
-                      '**Rừng Cộng Sinh & Làng Thảo Dược "Sương Mai":** Khu *Rừng Huyết Thực* năm xưa sau 1.200 năm thanh lọc thành đại ngàn hiền hòa cao 80–100m với tán lá vân phát quang tự nghiêng cành che nắng mưa và dâng tặng *"Quả Lưu Ly"*. Dưới vòm rễ bìa Đông là **Làng Thảo Dược "Sương Mai"** — nơi thu hoạch *Hoa Sương Nguyệt* vào đêm cực quang và chăm sóc kỹ sư bị nhiễu loạn nhịp hạch gần *Giếng Trời*.',
-                      '**Thư Viện Sao Trời (Bên trong Đài Quan Sát Lượng Tử):** Kho lưu trữ tinh thể quang học hình mái vòm sát vách đá hố sụt, đặt *Giao diện Thư viện Bề nổi* của G.A.I.A cùng các bản đồ tần số lượng tử.',
-                      '**Vòng Gia Tốc "Giếng Trời" (Miệng hố sâu 120m):** Phát hiện trường lượng tử tự nhiên kỳ lạ tại hố sụt cổ đại này, các kỹ sư **Nhánh Khúc Xạ** xây dựng và treo lơ lửng vòng gia tốc tinh thể khổng lồ **Giếng Trời** ngay phía trên mặt hồ đáy hố để chuẩn bị cho Giai đoạn 2 của *Dự án "Hồi Hương"*.'
-                    ]
-                  }
-                ]
-              }
+              brief: 'Rừng Cộng Sinh, Làng Sương Mai & vòng gia tốc Giếng Trời (-120m)',
+              subtitle: 'Trung tâm thiên văn lượng tử & Dự án "Hồi Hương" Giai đoạn 2',
+              overview:
+                'Khu vực ngoại ô phía Đông cách trung tâm 15–20km, nơi đại ngàn ăn thịt năm xưa đã được thanh lọc thành rừng hiền hòa ôm lấy Thư Viện Sao Trời và vòng gia tốc Giếng Trời.',
+              spots: [
+                {
+                  id: 'sw-mistvillage',
+                  tabLabel: 'Rừng Cộng Sinh & Làng Sương Mai',
+                  title: 'Rừng Cộng Sinh & Làng Thảo Dược "Sương Mai"',
+                  paragraphs: [
+                    'Khu *Rừng Huyết Thực* năm xưa sau 1.200 năm thanh lọc đã trở thành đại ngàn hiền hòa cao 80–100 mét với những tán lá có mạch vân phát quang biết tự động nghiêng cành che nắng mưa và dâng tặng những chùm *"Quả Lưu Ly"* ngọt mát.',
+                    'Nép mình dưới vòm rễ cổ thụ ở bìa Đông khu rừng là **Làng Thảo Dược "Sương Mai"** — nơi các y sư *Nhánh Nuôi Dưỡng* thu hoạch *Hoa Sương Nguyệt* vào các đêm cực quang và chăm sóc những kỹ sư bị nhiễu loạn nhịp hạch khi làm việc gần *Giếng Trời*.'
+                  ]
+                },
+                {
+                  id: 'sw-library',
+                  tabLabel: 'Thư Viện Sao Trời',
+                  title: 'Thư Viện Sao Trời (Bên trong Đài Quan Sát Lượng Tử)',
+                  paragraphs: [
+                    'Kho lưu trữ tinh thể quang học hình mái vòm nằm sát vách đá hố sụt, nơi đặt *Giao diện Thư viện Bề nổi* của G.A.I.A cùng các bản đồ tần số lượng tử.'
+                  ]
+                },
+                {
+                  id: 'sw-ring',
+                  tabLabel: 'Vòng Gia Tốc Giếng Trời',
+                  title: 'Vòng Gia Tốc "Giếng Trời" (Tại miệng hố cổ đại sâu 120m)',
+                  paragraphs: [
+                    'Phát hiện trường lượng tử tự nhiên kỳ lạ tại hố sụt sâu 120 mét này, các kỹ sư **Nhánh Khúc Xạ** đã xây dựng và treo lơ lửng vòng gia tốc tinh thể khổng lồ **Giếng Trời** ngay phía trên mặt hồ đáy hố để chuẩn bị cho Giai đoạn 2 của *Dự án "Hồi Hương"*.'
+                  ]
+                }
+              ]
             }
           ]
         }

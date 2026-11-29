@@ -229,7 +229,7 @@
     return html;
   }
 
-  function renderBlocksInto(target, blocks) {
+  function renderBlocksInto(target, blocks, options) {
     target.innerHTML = '';
     if (!Array.isArray(blocks) || !blocks.length) {
       target.innerHTML = '<p class="modal-p">Nội dung đang được cập nhật... (｡･ω･)ﾉﾞ</p>';
@@ -412,6 +412,161 @@
         });
 
         wrapper.appendChild(grid);
+        target.appendChild(wrapper);
+        return;
+      }
+
+      if (block.type === 'map-explorer') {
+        const zones = block.zones || [];
+        if (!zones.length) return;
+
+        if (block.title) {
+          const header = document.createElement('div');
+          header.className = 'block-header';
+          header.innerHTML =
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '');
+          wrapper.appendChild(header);
+        }
+
+        const explorer = document.createElement('div');
+        explorer.className = 'map-explorer';
+
+        const axis = document.createElement('div');
+        axis.className = 'map-axis';
+
+        const inspector = document.createElement('div');
+        inspector.className = 'map-inspector';
+
+        let activeZoneIdx = 0;
+        let activeSpotIdx = 0;
+
+        if (options && options.focusZoneId) {
+          const foundZone = zones.findIndex(function (z) { return z.id === options.focusZoneId; });
+          if (foundZone >= 0) {
+            activeZoneIdx = foundZone;
+            if (options.focusSpotId && Array.isArray(zones[foundZone].spots)) {
+              const foundSpot = zones[foundZone].spots.findIndex(function (sp) { return sp.id === options.focusSpotId; });
+              if (foundSpot >= 0) activeSpotIdx = foundSpot;
+            }
+          }
+        }
+
+        function buildSpotContent(spot) {
+          if (!spot) return '';
+          let sHtml = '<h4 class="mi-spot-title">' + formatRichText(spot.title) + '</h4>';
+          if (Array.isArray(spot.paragraphs)) {
+            spot.paragraphs.forEach(function (p) {
+              sHtml += '<p class="mi-spot-p">' + formatRichText(p) + '</p>';
+            });
+          }
+          if (Array.isArray(spot.bullets)) {
+            sHtml += '<ul class="modal-list">';
+            spot.bullets.forEach(function (b) {
+              sHtml += '<li>' + formatRichText(b) + '</li>';
+            });
+            sHtml += '</ul>';
+          }
+          if (spot.callout) {
+            sHtml += renderCalloutHtml(spot.callout);
+          }
+          return sHtml;
+        }
+
+        function renderZoneInspector(zone, spotIndex) {
+          const spots = zone.spots || [];
+          const activeSpot = spots[spotIndex] || spots[0];
+
+          let html = '<div class="mi-zone-wrap" id="miZoneWrap">';
+          html += '<div class="mi-head">';
+          if (zone.badge) html += '<span class="mi-badge">' + escapeHtml(zone.badge) + '</span>';
+          html += '<h4 class="mi-title">' + formatRichText(zone.title) + '</h4>';
+          if (zone.subtitle) html += '<p class="mi-subtitle">' + formatRichText(zone.subtitle) + '</p>';
+          if (zone.overview) html += '<p class="mi-overview">' + formatRichText(zone.overview) + '</p>';
+          html += '</div>';
+
+          if (spots.length) {
+            html += '<p class="mi-spots-label">ĐỊA DANH &amp; PHÂN KHU BÊN TRONG</p>';
+            html += '<div class="mi-spots-bar">';
+            spots.forEach(function (sp, idx) {
+              const activeCls = idx === spotIndex ? ' is-active' : '';
+              html +=
+                '<button type="button" class="mi-spot-btn' + activeCls + '" data-spot-idx="' + idx + '">' +
+                escapeHtml(sp.tabLabel || sp.title) +
+                '</button>';
+            });
+            html += '</div>';
+            html += '<div class="mi-spot-panel" id="miSpotPanel">' + buildSpotContent(activeSpot) + '</div>';
+          }
+
+          html += '</div>';
+          inspector.innerHTML = html;
+
+          const spotBtns = inspector.querySelectorAll('.mi-spot-btn');
+          const spotPanel = inspector.querySelector('#miSpotPanel');
+          spotBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const nextSpotIdx = Number(btn.getAttribute('data-spot-idx'));
+              if (nextSpotIdx === activeSpotIdx || !spotPanel) return;
+              activeSpotIdx = nextSpotIdx;
+              spotBtns.forEach(function (b) {
+                b.classList.toggle('is-active', Number(b.getAttribute('data-spot-idx')) === activeSpotIdx);
+              });
+              spotPanel.classList.remove('is-entering');
+              spotPanel.classList.add('is-leaving');
+              setTimeout(function () {
+                spotPanel.innerHTML = buildSpotContent(spots[activeSpotIdx]);
+                spotPanel.classList.remove('is-leaving');
+                void spotPanel.offsetWidth;
+                spotPanel.classList.add('is-entering');
+              }, 150);
+            });
+          });
+        }
+
+        const zoneBtns = [];
+        zones.forEach(function (z, zIdx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'map-zone-btn' + (zIdx === activeZoneIdx ? ' is-active' : '');
+          btn.innerHTML =
+            '<span class="mz-dot" aria-hidden="true"></span>' +
+            '<span class="mz-badge">' + escapeHtml(z.badge || '') + '</span>' +
+            '<span class="mz-title">' + formatRichText(z.title) + '</span>' +
+            (z.brief ? '<span class="mz-brief">' + formatRichText(z.brief) + '</span>' : '');
+
+          btn.addEventListener('click', function () {
+            if (zIdx === activeZoneIdx) return;
+            activeZoneIdx = zIdx;
+            activeSpotIdx = 0;
+            zoneBtns.forEach(function (b, i) {
+              b.classList.toggle('is-active', i === activeZoneIdx);
+            });
+            const wrap = inspector.querySelector('#miZoneWrap');
+            if (wrap) {
+              wrap.classList.remove('is-entering');
+              wrap.classList.add('is-leaving');
+              setTimeout(function () {
+                renderZoneInspector(zones[activeZoneIdx], 0);
+                const newWrap = inspector.querySelector('#miZoneWrap');
+                if (newWrap) {
+                  void newWrap.offsetWidth;
+                  newWrap.classList.add('is-entering');
+                }
+              }, 160);
+            } else {
+              renderZoneInspector(zones[activeZoneIdx], 0);
+            }
+          });
+
+          zoneBtns.push(btn);
+          axis.appendChild(btn);
+        });
+
+        renderZoneInspector(zones[activeZoneIdx], activeSpotIdx);
+        explorer.appendChild(axis);
+        explorer.appendChild(inspector);
+        wrapper.appendChild(explorer);
         target.appendChild(wrapper);
         return;
       }
@@ -683,7 +838,7 @@
 
     const panel = document.getElementById('subtabPanel');
     if (activeSub) {
-      renderBlocksInto(panel, activeSub.blocks || []);
+      renderBlocksInto(panel, activeSub.blocks || [], options);
     }
 
     const tabBtns = container.querySelectorAll('.subtab-btn');
@@ -702,7 +857,7 @@
         panel.classList.remove('is-entering');
         panel.classList.add('is-leaving');
         setTimeout(function () {
-          renderBlocksInto(panel, nextSub.blocks || []);
+          renderBlocksInto(panel, nextSub.blocks || [], options);
           panel.classList.remove('is-leaving');
           void panel.offsetWidth;
           panel.classList.add('is-entering');

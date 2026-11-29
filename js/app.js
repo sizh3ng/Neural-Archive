@@ -174,10 +174,22 @@
 
     if (!window.ArchiveRender) return;
 
+    let focusZoneId = null;
+    let focusSpotId = null;
+    let modalCardId = openCardId;
+    if (typeof openCardId === 'string' && openCardId.indexOf('map:') === 0) {
+      const parts = openCardId.split(':');
+      focusZoneId = parts[1] || null;
+      focusSpotId = parts[2] || null;
+      modalCardId = null;
+    }
+
     const activeSub = subTabId || currentSubTabMap[currentTab];
     window.ArchiveRender.renderSection(el.viewport, section, {
       worldId: currentWorld,
       activeSubTabId: activeSub,
+      focusZoneId: focusZoneId,
+      focusSpotId: focusSpotId,
       isClassifiedUnlocked: window.LockSystem ? window.LockSystem.isUnlocked() : false,
       onSubTabChange: function (nextSubId) {
         currentSubTabMap[currentTab] = nextSubId;
@@ -191,10 +203,10 @@
       }
     });
 
-    if (openCardId && section) {
+    if (modalCardId && section) {
       const targetSub = activeSub || (section.subTabs && section.subTabs[0] && section.subTabs[0].id);
       setTimeout(function () {
-        window.ArchiveRender.openCardById(section, targetSub, openCardId);
+        window.ArchiveRender.openCardById(section, targetSub, modalCardId);
       }, 120);
     }
   }
@@ -314,6 +326,28 @@
               tabKey: tabKey,
               subTabId: sub.id,
               cardId: null
+            });
+            } else if (block.type === 'map-explorer') {
+            (block.zones || []).forEach(function (z) {
+              entries.push({
+                title: z.title,
+                meta: tabLabel + ' · ' + sub.label,
+                text: [z.badge, z.title, z.subtitle, z.overview].join(' '),
+                tabKey: tabKey,
+                subTabId: sub.id,
+                cardId: 'map:' + z.id
+              });
+              (z.spots || []).forEach(function (sp) {
+                const spText = [sp.title, sp.tabLabel].concat(sp.paragraphs || [], sp.bullets || []).join(' ');
+                entries.push({
+                  title: sp.title + ' (' + z.title + ')',
+                  meta: tabLabel + ' · ' + sub.label,
+                  text: spText,
+                  tabKey: tabKey,
+                  subTabId: sub.id,
+                  cardId: 'map:' + z.id + ':' + sp.id
+                });
+              });
             });
             } else if (block.type === 'evolution' || block.type === 'ledger' || block.type === 'flashcards') {
             const itemsText = (block.items || []).map(function (it) {

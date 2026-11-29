@@ -188,112 +188,176 @@ window.WORLDS.chronos.timeline1 = {
       label: 'Bản đồ 4 Khu vực',
       blocks: [
         {
-          type: 'cards',
-          title: 'Bốn Tọa Độ Trọng Yếu Tại Tuyến 1',
-          hint: 'Nhấn vào từng khu vực để xem các địa danh & thế lực chi tiết ↗',
-          items: [
+          type: 'map-explorer',
+          title: 'Bản Đồ Lưu Vực 25km — Kỷ Nguyên Biopunk',
+          hint: 'Chọn khu vực ở cột trái và chuyển các địa danh con bên phải',
+          zones: [
             {
               id: 'c1-eden',
               badge: 'TẦNG THƯỢNG · +800M',
               title: 'Thượng Đô Eden',
-              summary:
-                'Nằm trên các trụ chống khổng lồ cao 800 mét dưới mái vòm lọc khí tuyệt đối, bầu trời hologram 24°C vĩnh cửu.',
-              popup: {
-                subtitle: 'Kiến trúc San hô Canxi Sinh học · Thủy tinh Chitin tự liền vết xước',
-                sections: [
-                  {
-                    title: 'Không gian sinh thái thượng lưu',
-                    paragraphs: [
-                      'Bầu trời là **Trần Quang Học Hologram** luôn giữ nhiệt độ 24°C hoàn hảo với nắng vàng ban ngày và trăng tím dịu nhẹ ban đêm. Kiến trúc được "nuôi trồng" từ *San hô Canxi Sinh học* và *Thủy tinh Chitin* tự liền vết xước, tỏa hương **Thực vật Quang sinh học** an thần 24/7 cùng đàn **Thú cưng Chimera** thanh nhã (hồ ly phát quang, bướm pha lê) đã cắt bỏ gen hung dữ.'
-                    ]
-                  },
-                  {
-                    title: 'Các địa danh tiêu biểu',
-                    bullets: [
-                      '**Đại Lộ Bạch Ngọc (The Ivory Promenade):** Trục phố thượng lưu lát đá cẩm thạch phát quang tự nhiên, dinh thự vỏ sò và thác nước nhân tạo nơi đàn *Bướm Pha Lê* vỗ cánh phát nhạc âm tần thấp và những chiếc *Aero-Pod* lướt êm dưới sự giám sát của drone an ninh ngụy trang thành chim hạc thủy tinh.',
-                      '**Khu Vườn Treo "Ambrosia":** Tổ hợp nhà hát opera và sảnh tiệc xa hoa treo lơ lửng bằng dây leo phát quang khổng lồ. Trong tiếng hát đa âm sắc của ca sĩ cấy *Thanh quản Sơn Ca*, giới thượng lưu hít *"Sương Ngọc"*, nhấm nháp rượu vang huyết thanh, bàn chuyện thanh lọc gen và lén chuyền tay những ống thuốc **Nectar** thử nghiệm đầu tiên.',
-                      '**Thẩm Mỹ Viện Di Truyền "Chrysalis":** Trung tâm trẻ hóa tế bào dành riêng cho giới tinh hoa, ngâm mình trong bồn dịch ối nhân tạo ấm áp để thay nội tạng và cấy ghép *Bio-Mod* quý tộc không vết khâu.',
-                      '**Quảng Trường Thiên Thang:** Cửa ngõ kiểm soát trục thang máy trọng lực **Thiên Thang** nối xuống tầng đáy, canh gác 24/7 bởi **Vệ Binh Tinh Tuyển Aeterna** trong giáp vỏ sừng trắng toát và đàn **Chó Săn Sinh Học (Bio-Hounds)** không mắt có khả năng đánh hơi mã DNA lỗi hoặc *Bio-Mod* lậu từ cách 200 mét.'
-                    ]
-                  }
-                ]
-              }
+              brief: 'Mái vòm lọc khí 24°C trên các trụ chống cao 800m',
+              subtitle: 'Kiến trúc San hô Canxi Sinh học · Thủy tinh Chitin tự liền vết xước',
+              overview:
+                'Nằm trên các trụ chống khổng lồ cao 800 mét dưới mái vòm lọc khí tuyệt đối. Bầu trời tại đây là **Trần Quang Học Hologram** luôn giữ nhiệt độ 24°C hoàn hảo với nắng vàng ban ngày và trăng tím dịu nhẹ ban đêm. Kiến trúc được "nuôi trồng" từ *San hô Canxi Sinh học* và *Thủy tinh Chitin* tự liền vết xước, tỏa hương **Thực vật Quang sinh học** an thần 24/7 và thấp thoáng những đàn **Thú cưng Chimera** thanh nhã (hồ ly phát quang, bướm pha lê) đã bị cắt bỏ gen hung dữ.',
+              spots: [
+                {
+                  id: 'c1-eden-ivory',
+                  tabLabel: 'Đại Lộ Bạch Ngọc',
+                  title: 'Đại Lộ Bạch Ngọc (The Ivory Promenade)',
+                  paragraphs: [
+                    'Trục phố thượng lưu lát đá cẩm thạch phát quang tự nhiên, hai bên là dinh thự vỏ sò và thác nước nhân tạo nơi đàn *Bướm Pha Lê* vỗ cánh phát nhạc âm tần thấp và những chiếc *Aero-Pod* lướt êm dưới sự giám sát của drone an ninh ngụy trang thành chim hạc thủy tinh.'
+                  ]
+                },
+                {
+                  id: 'c1-eden-ambrosia',
+                  tabLabel: 'Vườn Treo Ambrosia',
+                  title: 'Khu Vườn Treo "Ambrosia"',
+                  paragraphs: [
+                    'Tổ hợp nhà hát opera và sảnh tiệc xa hoa treo lơ lửng bằng dây leo phát quang khổng lồ. Trong tiếng hát đa âm sắc của các ca sĩ cấy ghép *Thanh quản Sơn Ca*, giới thượng lưu vừa hít *"Sương Ngọc"*, nhấm nháp rượu vang huyết thanh vừa bình thản bàn chuyện thanh lọc gen tầng đáy và lén lút chuyền tay nhau những ống thuốc **Nectar** thử nghiệm đầu tiên.'
+                  ]
+                },
+                {
+                  id: 'c1-eden-chrysalis',
+                  tabLabel: 'Thẩm Mỹ Viện Chrysalis',
+                  title: 'Thẩm Mỹ Viện Di Truyền "Chrysalis"',
+                  paragraphs: [
+                    'Trung tâm trẻ hóa tế bào dành riêng cho giới tinh hoa, nơi khách hàng ngâm mình trong bồn dịch ối nhân tạo ấm áp để thay thế nội tạng và cấy ghép *Bio-Mod* quý tộc không để lại vết khâu.'
+                  ]
+                },
+                {
+                  id: 'c1-eden-square',
+                  tabLabel: 'Quảng Trường Thiên Thang',
+                  title: 'Quảng Trường Thiên Thang',
+                  paragraphs: [
+                    'Cửa ngõ kiểm soát trục thang máy trọng lực **Thiên Thang** nối xuống tầng đáy, canh gác 24/7 bởi **Vệ Binh Tinh Tuyển Aeterna** trong bộ giáp vỏ sừng trắng toát và đàn **Chó Săn Sinh Học (Bio-Hounds)** không mắt có khả năng đánh hơi mã DNA lỗi hoặc *Bio-Mod* lậu từ khoảng cách 200 mét.'
+                  ]
+                }
+              ]
             },
             {
               id: 'c1-roots',
               badge: 'TẦNG ĐÁY · 0–8KM',
               title: 'Xứ Nod / The Roots (Khu Rễ)',
-              summary:
-                'Vĩnh viễn dưới bóng râm đáy kim loại của Thượng Đô Eden, chìm trong Mưa Axit Nhẹ và ánh đèn ống dẫn dịch sinh học.',
-              popup: {
-                subtitle: 'Tên quý tộc gọi: Xứ Nod · Tên dân bản địa gọi: The Roots (Khu Rễ)',
-                sections: [
-                  {
-                    title: 'Nhịp sống dưới bóng tối vĩnh cửu',
-                    paragraphs: [
-                      'Không bao giờ thấy mặt trời. "Ban ngày" đánh dấu bằng tiếng còi báo ca và dàn đèn cao áp công nghiệp vàng đục bật sáng dưới bụng trụ cột; "Ban đêm" (Giờ giới nghiêm) chìm vào bóng tối ẩm ướt của **Mưa Axit Nhẹ**, khói hơi nước và ánh sáng lập lòe từ các đường ống dẫn dịch sinh học xanh-tím.'
-                    ]
-                  },
-                  {
-                    title: 'Các địa danh & thế lực đường phố',
-                    bullets: [
-                      '**Chợ Đêm "Mạch Máu" (The Vein Market):** Khu chợ sầm uất bám dọc ống dẫn dịch chính dưới ánh đèn lồng nấm — giao dịch xiên nấm nướng, *Ống Huyết Thanh Miễn Dịch* pha loãng, thuốc nhỏ mắt *"Giọt Lệ Hồng"*, linh kiện tháo xác và dịch vụ *"Rửa Gen"*.',
-                      '**Phố Dao Mổ (Scalpel Alley):** Hẻm nhỏ nồng nặc mùi cồn và máu tươi nơi các **"Ripperdoc Sinh Học"** mở phòng khám cấy ghép chui sau rèm nhựa đục; xen lẫn giữa các tiệm chợ đen là trạm y tế từ thiện ngụy trang do hội **Người Gác Đêm** âm thầm vận hành.',
-                      '**Quán Bar "Bào Tử Đêm":** Khoét sâu vào thân cây nấm hóa thạch cao 30 mét dưới chân Trụ Cột Số 4 — điểm tập kết trung lập của lính đánh thuê, thám tử tư, kẻ buôn tin tức bên ly rượu *"Máu Rễ"*, nơi giao thoa giữa **Băng "Ký Sinh"** (chuyên đục trộm ống dẫn dịch, bắt cóc người vô gia cư bán làm vật thí nghiệm) và **Đội Tự Vệ Khu Rễ** (cựu binh *Bio-Mod* bảo vệ chung cư công nhân).',
-                      '**Hệ Thống Cống Ngầm Rừng Nấm (Độ sâu 50–100m):** Mê cung cống thoát nước nơi nước thải nhiễm hợp chất *Nectar* nuôi dưỡng rừng nấm phát sáng cao 15–20 mét. Chốn dung thân của dân vô gia cư (nhiều người gần đây mất tích bí ẩn), nơi râm ran lời đồn về **"Bóng Ma Máu Trắng"** (một cá thể **Mẫu vật X** trốn thoát bị mất trí nhớ có máu tự chữa lành mọi vết thương), và xuất hiện sinh vật biến dị đời đầu: quạ 3 mắt, đỉa ống dẫn, cá sấu bạch tạng mù và chó hoang mọc gai xương.'
-                    ]
-                  }
-                ]
-              }
+              brief: 'Dưới gầm trụ chống 800m, chìm trong Mưa Axit Nhẹ',
+              subtitle: 'Tên quý tộc Eden gọi: Xứ Nod · Tên dân bản địa tự gọi: The Roots (Khu Rễ)',
+              overview:
+                'Nằm vĩnh viễn dưới bóng râm của đáy kim loại Thượng Đô Eden, không bao giờ thấy mặt trời. "Ban ngày" được đánh dấu bằng tiếng còi báo ca và dàn đèn cao áp công nghiệp màu vàng đục bật sáng dưới bụng trụ cột; "Ban đêm" (Giờ giới nghiêm) chìm vào bóng tối ẩm ướt của **Mưa Axit Nhẹ**, khói hơi nước và ánh sáng lập lòe từ các đường ống dẫn dịch sinh học xanh-tím.',
+              spots: [
+                {
+                  id: 'c1-roots-vein',
+                  tabLabel: 'Chợ Đêm Mạch Máu',
+                  title: 'Chợ Đêm "Mạch Máu" (The Vein Market)',
+                  paragraphs: [
+                    'Khu chợ sầm uất bám dọc ống dẫn dịch chính dưới ánh đèn lồng nấm, nơi giao dịch từ xiên nấm nướng, **Ống Huyết Thanh Miễn Dịch** pha loãng, thuốc nhỏ mắt *"Giọt Lệ Hồng"*, linh kiện tháo xác cho tới dịch vụ *"Rửa Gen"*.'
+                  ]
+                },
+                {
+                  id: 'c1-roots-scalpel',
+                  tabLabel: 'Phố Dao Mổ',
+                  title: 'Phố Dao Mổ (Scalpel Alley)',
+                  paragraphs: [
+                    'Hẻm nhỏ nồng nặc mùi cồn và máu tươi nơi các **"Ripperdoc Sinh Học"** mở phòng khám cấy ghép chui sau rèm nhựa đục; xen lẫn giữa các tiệm dao mổ chợ đen là những trạm y tế từ thiện ngụy trang do hội **Người Gác Đêm** âm thầm vận hành để cứu chữa dân nghèo.'
+                  ]
+                },
+                {
+                  id: 'c1-roots-bar',
+                  tabLabel: 'Quán Bar Bào Tử Đêm',
+                  title: 'Quán Bar "Bào Tử Đêm"',
+                  paragraphs: [
+                    'Khoét sâu vào thân một cây nấm hóa thạch cao 30 mét dưới chân Trụ Cột Số 4 — điểm tập kết trung lập của lính đánh thuê, thám tử tư, kẻ buôn tin tức bên những ly rượu *"Máu Rễ"*, nơi giao thoa giữa các thế lực đường phố như **Băng "Ký Sinh"** (chuyên đục trộm ống dẫn dịch và bắt cóc người vô gia cư bán làm vật thí nghiệm) và **Đội Tự Vệ Khu Rễ** (những cựu binh *Bio-Mod* bảo vệ khu chung cư công nhân).'
+                  ]
+                },
+                {
+                  id: 'c1-roots-sewer',
+                  tabLabel: 'Cống Ngầm Rừng Nấm',
+                  title: 'Hệ Thống Cống Ngầm Rừng Nấm (Độ sâu 50–100m)',
+                  paragraphs: [
+                    'Mê cung cống thoát nước khổng lồ nơi nước thải nhiễm hợp chất *Nectar* từ Aeterna nuôi dưỡng rừng nấm phát sáng cao 15–20 mét. Đây là chốn dung thân của dân vô gia cư (nhiều người gần đây mất tích bí ẩn), nơi râm ran lời đồn về **"Bóng Ma Máu Trắng"** (một cá thể **Mẫu vật X** trốn thoát bị mất trí nhớ có máu tự chữa lành mọi vết thương), và cũng là nơi bắt đầu xuất hiện các sinh vật biến dị hung tợn đời đầu như quạ 3 mắt, đỉa ống dẫn, cá sấu bạch tạng mù và chó hoang mọc gai xương.'
+                  ]
+                }
+              ]
             },
             {
               id: 'c1-aeterna',
               badge: 'TRỤC TRUNG TÂM · (0,0)',
               title: 'Tháp Aeterna (Cao 1.200m)',
-              summary:
-                'Trụ sở Aeterna hình Chuỗi Xoắn Kép DNA: tầng Tartarus (150m) rút máu Mẫu vật X, và Bunker Số 0 (300m) của hội Người Gác Đêm.',
-              popup: {
-                subtitle: 'Đầu não Aeterna, Ngục Tartarus & Căn Cứ Ngầm Người Gác Đêm',
-                sections: [
-                  {
-                    title: 'Cấu trúc theo chiều dọc của Tháp',
-                    bullets: [
-                      '**Đỉnh tháp (800 – 1.200m):** **Cung Điện Trường Sinh** của *Hội đồng Trường Sinh*.',
-                      '**Thân tháp (0 – 800m):** Các viện nghiên cứu dược phẩm và trung tâm điều hành *Bio-Link*.',
-                      '**Tầng Âm "Tartarus" (Sâu 150m dưới lòng đất):** Nhà ngục giải phẫu tuyệt mật — nơi giam giữ, rút máu các cá thể **Mẫu vật X** để tổng hợp huyết thanh **Nectar** và đặt **Trạm Phát Sóng Ổn Định Từ Trường**.',
-                      '**Căn Cứ Ngầm "Bunker Số 0" (Độ sâu 300m dưới lòng đất):** Tổng hành dinh tuyệt mật của hội **Người Gác Đêm** (liên minh các nhà khoa học và bác sĩ có lương tri đang âm thầm nghiên cứu thuốc giải *Nectar*, lưu giữ kho tri thức y sinh nhân loại và thu thập bằng chứng lật đổ Aeterna).'
-                    ]
-                  },
-                  {
-                    title: 'Ba Phân Cục Quyền Lực Nội Bộ Aeterna',
-                    bullets: [
-                      '**1. Khối Nghiên Cứu Sinh Mệnh "Huyết Dương" (Helios Bio-Division):** Phụ trách y học thương mại trên mặt đất nhưng ngầm điều hành dự án huyết thanh *Nectar* dưới ngục *Tartarus*.',
-                      '**2. Cục Kiểm Soát Di Truyền & Thanh Lọc (Eugenics Bureau):** Quản lý mạng lưới *Bio-Link*, *Trạm Quét Mã DNA* và đội *Vệ Binh Tinh Tuyển*, nắm quyền giáng cấp bất kỳ ai có *G-Score* tụt xuống dưới 60% đày xuống *The Roots*.',
-                      '**3. Ban Xử Lý Đặc Nhiệm "Ám Ảnh" (Black-Ops Containment Unit):** Đơn vị mật chuyên phong tỏa *Hố Sụt Lượng Tử*, săn lùng *Mẫu vật X* trốn thoát dưới cống ngầm và truy sát các thành viên **Người Gác Đêm**.'
-                    ]
-                  }
-                ]
-              }
+              brief: 'Ngục Tartarus (150m) & Căn Cứ Bunker Số 0 (300m)',
+              subtitle: 'Đầu não Aeterna, Tầng Âm Tartarus & Căn cứ Người Gác Đêm',
+              overview:
+                'Trụ sở của **Tập đoàn Sinh học Aeterna** mang hình dáng **Chuỗi Xoắn Kép DNA** khổng lồ đâm xuyên từ lòng đất lên đỉnh *Thượng Đô Eden*.',
+              spots: [
+                {
+                  id: 'c1-aet-structure',
+                  tabLabel: 'Cấu trúc theo chiều dọc',
+                  title: 'Cấu Trúc Theo Chiều Dọc (1.200m xuống -300m)',
+                  bullets: [
+                    '**Đỉnh tháp (800 – 1.200m):** **Cung Điện Trường Sinh** của *Hội đồng Trường Sinh*.',
+                    '**Thân tháp (0 – 800m):** Các viện nghiên cứu dược phẩm và trung tâm điều hành *Bio-Link*.',
+                    '**Tầng Âm "Tartarus" (Sâu 150m dưới lòng đất):** Nhà ngục giải phẫu tuyệt mật — nơi giam giữ, rút máu các cá thể **Mẫu vật X** để tổng hợp huyết thanh **Nectar** và đặt **Trạm Phát Sóng Ổn Định Từ Trường**.',
+                    '**Căn Cứ Ngầm "Bunker Số 0" (Độ sâu 300m dưới lòng đất):** Tổng hành dinh tuyệt mật của hội **Người Gác Đêm** (liên minh các nhà khoa học và bác sĩ có lương tri đang âm thầm nghiên cứu thuốc giải *Nectar*, lưu giữ kho tri thức y sinh nhân loại và thu thập bằng chứng lật đổ Aeterna).'
+                  ]
+                },
+                {
+                  id: 'c1-aet-helios',
+                  tabLabel: 'Khối "Huyết Dương"',
+                  title: '1. Khối Nghiên Cứu Sinh Mệnh "Huyết Dương" (Helios Bio-Division)',
+                  paragraphs: [
+                    'Phụ trách y học thương mại trên mặt đất nhưng ngầm điều hành dự án huyết thanh *Nectar* dưới ngục *Tartarus*.'
+                  ]
+                },
+                {
+                  id: 'c1-aet-eugenics',
+                  tabLabel: 'Cục Thanh Lọc',
+                  title: '2. Cục Kiểm Soát Di Truyền & Thanh Lọc (Eugenics Bureau)',
+                  paragraphs: [
+                    'Quản lý mạng lưới *Bio-Link*, *Trạm Quét Mã DNA* và đội *Vệ Binh Tinh Tuyển*, nắm quyền giáng cấp bất kỳ ai có *G-Score* tụt xuống dưới 60% đày xuống *The Roots*.'
+                  ]
+                },
+                {
+                  id: 'c1-aet-blackops',
+                  tabLabel: 'Ban "Ám Ảnh"',
+                  title: '3. Ban Xử Lý Đặc Nhiệm "Ám Ảnh" (Black-Ops Containment Unit)',
+                  paragraphs: [
+                    'Đơn vị mật chuyên phong tỏa *Hố Sụt Lượng Tử*, săn lùng *Mẫu vật X* trốn thoát dưới cống ngầm và truy sát các thành viên **Người Gác Đêm**.'
+                  ]
+                }
+              ]
             },
             {
               id: 'c1-east',
               badge: 'NGOẠI Ô ĐÔNG · 15–20KM',
               title: 'Hố Sụt Lượng Tử & Vành Đai Đông',
-              summary:
-                'Rừng Vành Đai Xanh, Thị trấn Đá Đen và Hố Sụt sâu 120m — nơi các sinh vật cộng sinh bí ẩn (Mẫu vật X) lần đầu xuất hiện.',
-              popup: {
-                subtitle: 'Chấn động địa chất lượng tử dị thường & Khu phong tỏa số 9',
-                sections: [
-                  {
-                    title: 'Ba địa điểm tại Vành Đai Phía Đông',
-                    bullets: [
-                      '**Khu Rừng Bảo Tồn Sinh Học & Trạm Nghiên Cứu Ngoại Vi "Vành Đai Xanh":** Vành đai rừng thử nghiệm gen rộng lớn với cổ thụ xanh thẫm cao 40–50 mét có rễ nổi cuộn tròn như trăn và nhựa cây ăn mòn nhẹ (tiền thân của *Rừng Huyết Thực* ở Tuyến 2). Giữa rừng có các trạm nghiên cứu rào điện bảo vệ để nuôi cấy thực vật biến dị và huấn luyện *Chó Săn Sinh Học* cùng thú *Chimera* quân sự.',
-                      '**Thị Trấn Khai Khoáng Bỏ Hoang "Đá Đen" (Rìa phía Tây Hố Sụt):** Khu mỏ ngừng hoạt động sau sự kiện chấn động không gian, trở thành điểm tập kết ngầm của giới buôn lậu ngoại ô, lính đánh thuê tự do và các thành viên **Người Gác Đêm** tìm cách vượt lưới tuần tra.',
-                      '**Hố Sụt Lượng Tử (Khu Phong Tỏa Quân Sự Số 9):** Miệng hố sâu 120 mét bị thủy tinh hóa đen nhánh sau một vụ **chấn động địa chất lượng tử dị thường** — nơi các cá thể sinh vật cộng sinh bí ẩn có dòng máu tự chữa lành (**Mẫu vật X**) lần đầu tiên xuất hiện trước khi bị Aeterna vây bắt. Toàn bộ miệng hố bị phong tỏa bằng hàng rào laser và **Trạm Thu Sóng Lượng Tử**; dưới đáy hố sương mù vẫn còn hiện tượng nhiễu loạn trọng lực cục bộ làm đá vụn lơ lửng.'
-                    ]
-                  }
-                ]
-              }
+              brief: 'Rừng Vành Đai Xanh, Đá Đen & nơi Mẫu vật X xuất hiện',
+              subtitle: 'Vành đai thử nghiệm gen & Khu phong tỏa quân sự Số 9',
+              overview:
+                'Vùng ngoại ô cách trung tâm 15–20km, bao gồm vành đai rừng thử nghiệm sinh học của Aeterna, thị trấn khai khoáng bỏ hoang và miệng Hố Sụt Lượng Tử.',
+              spots: [
+                {
+                  id: 'c1-east-greenbelt',
+                  tabLabel: 'Rừng Vành Đai Xanh',
+                  title: 'Khu Rừng Bảo Tồn Sinh Học & Trạm Nghiên Cứu Ngoại Vi "Vành Đai Xanh"',
+                  paragraphs: [
+                    'Vành đai rừng thử nghiệm gen rộng lớn với những cây cổ thụ xanh thẫm cao 40–50 mét có bộ rễ nổi cuộn tròn như trăn và nhựa cây ăn mòn nhẹ (tiền thân của *Rừng Huyết Thực* ở Tuyến 2). Giữa rừng là các trạm nghiên cứu sinh thái có rào điện bảo vệ, nơi Aeterna nuôi cấy thực vật biến dị và huấn luyện các bầy *Chó Săn Sinh Học (Bio-Hounds)* cùng thú *Chimera* quân sự.'
+                  ]
+                },
+                {
+                  id: 'c1-east-blackrock',
+                  tabLabel: 'Thị Trấn Đá Đen',
+                  title: 'Thị Trấn Khai Khoáng Bỏ Hoang "Đá Đen" (Rìa phía Tây Hố Sụt)',
+                  paragraphs: [
+                    'Khu mỏ khoáng sản cũ đã ngừng hoạt động sau sự kiện chấn động không gian, trở thành điểm tập kết ngầm của giới buôn lậu ngoại ô, lính đánh thuê tự do và các thành viên **Người Gác Đêm** tìm cách vượt qua lưới tuần tra để tiếp cận khu phong tỏa.'
+                  ]
+                },
+                {
+                  id: 'c1-east-sinkhole',
+                  tabLabel: 'Hố Sụt Lượng Tử',
+                  title: 'Hố Sụt Lượng Tử (Khu Phong Tỏa Quân Sự Số 9)',
+                  paragraphs: [
+                    'Miệng hố sâu 120 mét bị thủy tinh hóa đen nhánh sau một vụ **chấn động địa chất lượng tử dị thường** — nơi các cá thể sinh vật cộng sinh bí ẩn có dòng máu tự chữa lành (**Mẫu vật X**) lần đầu tiên xuất hiện trước khi bị Aeterna vây bắt. Toàn bộ miệng hố bị phong tỏa bằng hàng rào laser và **Trạm Thu Sóng Lượng Tử**, dưới đáy hố sương mù vẫn còn hiện tượng nhiễu loạn trọng lực cục bộ làm đá vụn lơ lửng.'
+                  ]
+                }
+              ]
             }
           ]
         }

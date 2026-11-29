@@ -417,89 +417,174 @@ window.WORLDS.chronos.timeline2 = {
       label: 'Bản đồ 4 Khu vực',
       blocks: [
         {
-          type: 'cards',
-          title: 'Bốn Tọa Độ Trọng Yếu Tại Tuyến 2',
-          hint: 'Nhấn vào từng khu vực để xem các địa điểm & âm mưu chi tiết ↗',
-          items: [
+          type: 'map-explorer',
+          title: 'Bản Đồ Lưu Vực 25km — Năm Thứ 10 Tận Thế',
+          hint: 'Chọn khu vực ở cột trái và chuyển các địa danh con bên phải',
+          zones: [
             {
               id: 'c2-neweden',
               badge: 'TẦNG THƯỢNG · +800M',
               title: 'Pháo đài Tân Eden',
-              summary:
-                'Nửa mái vòm Eden còn sót lại, cai trị bởi Thượng Viện "Thiên Khải" (âm mưu tráo lõi Tháp Thanh Tẩy) và Hiến Binh "Bạch Giáp".',
-              popup: {
-                subtitle: 'Lực lượng bảo vệ bị dân ngoài gọi là "Khuyển Trắng"',
-                sections: [
-                  {
-                    title: 'Bốn phân khu tại Tân Eden',
-                    bullets: [
-                      '**Khu Nội Thành "Vòm Trắng":** Ốc đảo xa hoa dành cho Dị năng giả cấp cao, có nước sạch, *Máy Lọc Sóng Tinh Hạch* và bàn tiệc *"Trà Tâm Hạch"*.',
-                      '**Khu Vành Đai Bùn:** Rìa ngoài mái vòm vỡ hứng bụi bào tử, nơi *Người thường* khổ sai 16 tiếng/ngày tại xưởng đúc đạn, trạm lọc nước thô và lò ép *"Lương khô xám"*.',
-                      '**"Khu Lao Động" / "Chuồng Thú":** Vành đai rào điện ngoài cùng nơi mọi *Người biến dị* phải đeo **Vòng Cổ Kích Điện Cao Thế**, làm đội tiên phong dọn xác sống và lá chắn sống.',
-                      '**Đấu Trường "Huyết Hạch" (The Core Pit):** Phế tích vườn treo Ambrosia treo giữa dây cáp gỉ sét — nơi tù nhân và *Người biến dị* mang Thẻ Đỏ tử chiến với *Đao Phủ / Thợ Gặt*.'
-                    ]
-                  }
-                ]
-              }
+              brief: 'Thượng Viện "Thiên Khải" âm mưu tráo lõi Tháp Thanh Tẩy',
+              subtitle: 'Nửa mái vòm Thượng Đô Eden còn sót lại · Hiến Binh "Bạch Giáp" ("Khuyển Trắng")',
+              overview:
+                'Bao bọc bởi tường thép gỉ sét và lưới điện cao thế, cai trị bởi **Thượng Viện "Thiên Khải" (The Apocalypse Senate)** (nhóm Dị năng giả Cấp 4 đang ngầm âm mưu đánh tráo lõi *Tháp Thanh Tẩy*) và lực lượng **Hiến Binh "Bạch Giáp"** (bị dân bên ngoài gọi khinh miệt là *"Khuyển Trắng"*).',
+              spots: [
+                {
+                  id: 'c2-ne-whitedome',
+                  tabLabel: 'Nội Thành Vòm Trắng',
+                  title: 'Khu Nội Thành "Vòm Trắng"',
+                  paragraphs: [
+                    'Ốc đảo xa hoa còn nguyên mái vòm lọc khí dành riêng cho Dị năng giả cấp cao, nơi có nước sạch, *Máy Lọc Sóng Tinh Hạch* và những bàn tiệc *"Trà Tâm Hạch"*.'
+                  ]
+                },
+                {
+                  id: 'c2-ne-mudbelt',
+                  tabLabel: 'Khu Vành Đai Bùn',
+                  title: 'Khu Vành Đai Bùn',
+                  paragraphs: [
+                    'Rìa ngoài mái vòm vỡ nát hứng chịu gió bụi bào tử, nơi *Người thường* làm khổ sai 16 tiếng/ngày tại xưởng đúc đạn, trạm lọc nước thô và lò ép *"Lương khô xám"* (bột nấm khô ép protein côn trùng).'
+                  ]
+                },
+                {
+                  id: 'c2-ne-kennel',
+                  tabLabel: 'Chuồng Thú / Lao Động',
+                  title: '"Khu Lao Động" (Người biến dị gọi) / "Chuồng Thú" (Dị năng giả gọi sau lưng)',
+                  paragraphs: [
+                    'Vành đai rào lưới điện ngoài cùng. Mọi *Người biến dị* cư trú tại đây đều phải đeo **Vòng Cổ Kích Điện Cao Thế**, bị dụ dỗ bằng chút thịt tươi để làm đội quân tiên phong dọn xác sống và làm lá chắn sống bảo vệ vòng ngoài.'
+                  ]
+                },
+                {
+                  id: 'c2-ne-corepit',
+                  tabLabel: 'Đấu Trường Huyết Hạch',
+                  title: 'Đấu Trường "Huyết Hạch" (The Core Pit)',
+                  paragraphs: [
+                    'Phế tích sập một nửa của vườn treo Ambrosia cũ treo giữa những dây cáp gỉ sét, nơi tù nhân và *Người biến dị* mang Thẻ Đỏ bị ném xuống tử chiến với *Đao Phủ / Thợ Gặt* phục vụ thú vui cá cược và thu hoạch hạch tươi của giới quý tộc.'
+                  ]
+                }
+              ]
             },
             {
               id: 'c2-abyss',
               badge: 'TẦNG HẦM · SÂU 40–100M',
               title: 'Chợ Đen "Hố Sâu"',
-              summary:
-                'Đường hầm The Roots cũ bị sập trần bê tông đè lên, gồm Ga Đèn Đỏ, Tổ Hợp Dây Cót Đen, Nhà Kính và trạm tri thức Người Gác Đêm.',
-              popup: {
-                subtitle: 'Bốn phân khu vật lý theo độ sâu',
-                sections: [
-                  {
-                    bullets: [
-                      '**Ga Trung Tâm "Đèn Đỏ" (Sâu 40m):** Chợ giao thương chính sầm uất dưới đèn lồng khảm *Phôi Hạch* — đổi nước sạch, thịt biến dị hun khói, đạn dược, **Thuốc Ức Chế**, bác sĩ chui và quán *"Rượu Tro"*.',
-                      '**Tổ Hợp Chế Tác "Dây Cót Đen" (Khoang máy Tây):** Pháo đài cơ khí của kỹ sư *Người thường*, chế tạo súng xung kích khảm *Vân Hạch*, đạn tẩm độc *Mẫu Thể*, cưa máy *Tâm Hạch*, nỏ cáp thép và *Exosuit* giáp sừng *Đao Phủ*.',
-                      '**"Nhà Kính" (The Glasshouse — Sâu 80m):** Khu đấu giá ngầm sau cửa thép bảo mật, trưng bày "hàng sống" thuộc 4 chủng loài phân loại qua **4 màu thẻ: Thẻ Đỏ, Thẻ Tím, Thẻ Đen, Thẻ Trắng** (*thông tin chi tiết từng hạng đã bị hệ thống che mờ*).',
-                      '**Khu Đường Ray Ngập Nước Cuối Hầm (Sâu 100m):** Góc tối ẩm ướt nhất, nơi những cụ già *Người thường* thuộc hội **Người Gác Đêm** đem chút lương khô cuối cùng đổi lấy bo mạch quang học và linh kiện máy tính cũ để **duy trì trạm lưu trữ tri thức ngầm và giải mã âm mưu của Thượng Viện "Thiên Khải"**.'
-                    ]
-                  }
-                ]
-              }
+              brief: 'Đường hầm The Roots sập trần · 4 phân khu vật lý theo độ sâu',
+              subtitle: 'Tầng 40m – 100m dưới lòng đất',
+              overview:
+                'Đường hầm The Roots cũ bị sập trần bê tông đè lên, chia làm 4 phân khu vật lý ở các tầng độ sâu khác nhau, nơi dòng người, thợ săn và tin đồn ngầm lưu thông liên tục.',
+              spots: [
+                {
+                  id: 'c2-ab-redlight',
+                  tabLabel: 'Ga Đèn Đỏ (40m)',
+                  title: 'Ga Trung Tâm "Đèn Đỏ" (Tầng hầm nông 40m)',
+                  paragraphs: [
+                    'Khu chợ giao thương chính sầm uất, ngột ngạt khói thuốc dưới ánh sáng đỏ cam của hàng trăm đèn lồng khảm *Phôi Hạch*. Dọc các toa tàu trật bánh cải tạo thành sạp hàng, người ta mặc cả đổi Tinh hạch lấy nước sạch, thịt thú biến dị hun khói, đạn dược, **Thuốc Ức Chế**, xen lẫn các quầy bác sĩ chui khâu vết thương tươi tại bàn và quán bán *"Rượu Tro"*.'
+                  ]
+                },
+                {
+                  id: 'c2-ab-clockwork',
+                  tabLabel: 'Tổ Hợp Dây Cót Đen',
+                  title: 'Tổ Hợp Chế Tác "Dây Cót Đen" (The Black Clockwork)',
+                  paragraphs: [
+                    'Khoang máy phía Tây sau cổng lưới thép — pháo đài cơ khí rền vang tiếng búa máy của các kỹ sư *Người thường* ranh ma, chuyên chế tạo súng trường xung kích khảm *Vân Hạch*, đạn đầu rỗng tẩm độc *Mẫu Thể*, cưa máy chạy bằng nhịp đập *Tâm Hạch*, nỏ bắn cáp thép và khung xương trợ lực (*Exosuit*) ghép từ giáp sừng *Đao Phủ*.'
+                  ]
+                },
+                {
+                  id: 'c2-ab-glasshouse',
+                  tabLabel: 'Nhà Kính (80m)',
+                  title: '"Nhà Kính" (The Glasshouse — Tầng sâu 80m)',
+                  paragraphs: [
+                    'Khu đấu giá biệt lập sau cửa thép bảo mật — tổ hợp đấu giá ngầm tàn nhẫn nhất Hố Sâu, nơi các lồng kính cường lực cũ của Aeterna được dùng để trưng bày và đấu giá "hàng sống" thuộc cả 4 chủng loài (phân loại qua **4 màu thẻ kim loại: Thẻ Đỏ, Thẻ Tím, Thẻ Đen, Thẻ Trắng** — phục vụ từ đấu trường sinh tử, mổ lấy hạch tươi tại chỗ cho đến những mục đích riêng tư khác của giới quyền quý). *(Vì tính chất đặc thù nên thông tin cụ thể từng phân hạng đã bị hệ thống che mờ)*.'
+                  ]
+                },
+                {
+                  id: 'c2-ab-flooded',
+                  tabLabel: 'Đường Ray Cuối Hầm (100m)',
+                  title: 'Khu Đường Ray Ngập Nước Cuối Hầm (Độ sâu 100m)',
+                  paragraphs: [
+                    'Góc tối ẩm ướt và tĩnh lặng nhất ở đáy đường hầm bỏ hoang, nơi những cụ già *Người thường* gầy gò thuộc hội **Người Gác Đêm** trải bạt rách, đem chút lương khô cuối cùng ra đổi lấy các bo mạch quang học và linh kiện máy tính cũ để **duy trì trạm lưu trữ tri thức ngầm và giải mã âm mưu của Thượng Viện "Thiên Khải"**.'
+                  ]
+                }
+              ]
             },
             {
               id: 'c2-tower',
               badge: 'TRỤC TRUNG TÂM · (0,0)',
-              title: 'Tàn tích Tháp Aeterna (Gãy ở 600m)',
-              summary:
-                'Giàn khung Tháp Thanh Tẩy ở độ cao 600m, và sâu 300m dưới lòng đất là Đáy Hầm Sập Kín "Bunker Số 0" của Người Gác Đêm.',
-              popup: {
-                subtitle: 'Nơi nắm giữ bằng chứng mật về âm mưu đánh tráo lõi',
-                sections: [
-                  {
-                    bullets: [
-                      '**Thân tháp (0 – 600m):** Tử địa thẳng đứng phủ kín tổ tơ sinh học của *Thợ Gặt* và *Đao Phủ*.',
-                      '**Đỉnh tháp gãy (600m):** Giàn khung cộng hưởng của **Tháp Thanh Tẩy** bị bao vây bởi hàng chục *Kẻ Trinh Sát*.',
-                      '**Đáy Hầm Sập Kín "Bunker Số 0" (Sâu 300m dưới lòng đất):** Nơi các học giả già nua cuối cùng của hội **Người Gác Đêm** bảo tồn kho lưu trữ y sinh, hạt giống nguyên bản và nắm giữ bằng chứng mật về âm mưu đánh tráo lõi *Tháp Thanh Tẩy* của *Thượng Viện*.'
-                    ]
-                  }
-                ]
-              }
+              title: 'Tàn tích Tháp Aeterna (Gãy 600m)',
+              brief: 'Tử địa 600m, Tháp Thanh Tẩy & Đáy Hầm "Bunker Số 0"',
+              subtitle: 'Nơi hội Người Gác Đêm giữ bằng chứng âm mưu đánh tráo lõi',
+              overview:
+                'Thân tháp gãy ngang ở độ cao 600 mét tại Trục Trung Tâm `(0,0)`, phía trên đặt giàn khung Tháp Thanh Tẩy còn sâu 300 mét dưới lòng đất là Đáy Hầm Sập Kín "Bunker Số 0".',
+              spots: [
+                {
+                  id: 'c2-tw-body',
+                  tabLabel: 'Thân tháp (0–600m)',
+                  title: 'Thân Tháp Tử Địa (0 – 600m)',
+                  paragraphs: [
+                    'Thân tháp từ 0 đến 600 mét là tử địa thẳng đứng phủ kín tổ tơ sinh học của *Thợ Gặt* và *Đao Phủ*.'
+                  ]
+                },
+                {
+                  id: 'c2-tw-crown',
+                  tabLabel: 'Đỉnh Tháp Thanh Tẩy',
+                  title: 'Mặt Cắt Đỉnh Tháp Thanh Tẩy (Độ cao 600m)',
+                  paragraphs: [
+                    'Trên mặt cắt đỉnh tháp gãy ở độ cao 600 mét là giàn khung cộng hưởng của **Tháp Thanh Tẩy** bị bao vây bởi hàng chục *Kẻ Trinh Sát*.'
+                  ]
+                },
+                {
+                  id: 'c2-tw-bunker',
+                  tabLabel: 'Bunker Số 0 (-300m)',
+                  title: 'Đáy Hầm Sập Kín "Bunker Số 0" (Sâu 300m dưới lòng đất)',
+                  paragraphs: [
+                    'Sâu dưới đống đổ nát 300 mét dưới lòng đất là **Đáy Hầm Sập Kín "Bunker Số 0"** — nơi các học giả già nua cuối cùng của hội **Người Gác Đêm** bảo tồn kho lưu trữ y sinh, hạt giống nguyên bản và nắm giữ bằng chứng mật về âm mưu đánh tráo lõi *Tháp Thanh Tẩy* của *Thượng Viện*.'
+                  ]
+                }
+              ]
             },
             {
               id: 'c2-deadlands',
               badge: 'NGOẠI Ô ĐÔNG · 15–20KM',
               title: 'Vùng Đất Chết & Rừng Huyết Thực',
-              summary:
-                'Trạm bọc thép Xương Sắt, Lãnh Địa Ngọn Cây "Huyết Lâm" của Người Biến Dị Tự Do, Giáo Phái Đêm Trường và Thánh Địa Đêm Trường.',
-              popup: {
-                subtitle: 'Tâm điểm tại Hố Sụt Lượng Tử cũ',
-                sections: [
-                  {
-                    bullets: [
-                      '**Trạm Dừng Chân Bọc Thép "Xương Sắt" (Rìa Tây):** Pháo đài dã chiến dựng từ xác xe bọc thép cũ và xương sườn quái vật — trạm tiếp tế cuối cùng.',
-                      '**Rừng Huyết Thực & Lãnh Địa Ngọn Cây "Huyết Lâm" (50–80m):** Đại ngàn ăn thịt đỏ thẫm cao 80–100m với *Huyết Nha (Quạ Hai Đầu)*, *Dây Leo Mạch Máu*, *Hoa Bào Tử "Nụ Hôn Đỏ"*. Trên tán cây cao là **Lãnh Địa "Huyết Lâm"** của các **Bộ Lạc Người Biến Dị Tự Do** kiểm soát *Cỏ Bạc Hà Huyết* và tiêu diệt kẻ buôn nô lệ.',
-                      '**Phế Tích Đền Thờ "Giáo Phái Đêm Trường":** Phế tích *Trạm Nghiên Cứu Ngoại Vi* bị chiếm bởi tà giáo tôn thờ *Nguyên Thể (Cấp 4 & 5)* như thần linh, chuyên phục kích bắt người sống treo giàn hiến tế.',
-                      '**Thánh Địa Đêm Trường (Hố Sụt Lượng Tử sâu 120m):** Vùng trũng bức xạ Tinh hạch đậm đặc nhất, canh giữ bởi *Mẫu Thể* khổng lồ và đại bản doanh của **Nguyên Thể (Cấp 4 & 5)**.'
-                    ]
-                  }
-                ]
-              }
+              brief: 'Đại ngàn ăn thịt 100m, Lãnh Địa Huyết Lâm & Thánh Địa',
+              subtitle: 'Ngoại ô phía Đông 15–20km — Tâm điểm tại Hố Sụt Lượng Tử cũ',
+              overview:
+                'Vùng tử địa ngoài trời phía Đông bản đồ, nơi rừng bảo tồn xưa đã đột biến thành đại ngàn ăn thịt đỏ thẫm và Hố Sụt Lượng Tử trở thành đại bản doanh của các Nguyên Thể.',
+              spots: [
+                {
+                  id: 'c2-dl-ironbone',
+                  tabLabel: 'Trạm Xương Sắt',
+                  title: 'Trạm Dừng Chân Bọc Thép "Xương Sắt" (Rìa phía Tây)',
+                  paragraphs: [
+                    'Pháo đài dã chiến dựng từ xác xe bọc thép cũ và xương sườn quái vật biến dị ngay rìa đường cao tốc gãy nát — trạm tiếp tế đạn dược, sửa xe và điểm tập kết cuối cùng của các đoàn thợ săn trước khi tiến vào rừng tử thần.'
+                  ]
+                },
+                {
+                  id: 'c2-dl-bloodforest',
+                  tabLabel: 'Rừng Huyết Thực & Huyết Lâm',
+                  title: 'Rừng Huyết Thực & Lãnh Địa Ngọn Cây "Huyết Lâm" (Độ cao 50–80m)',
+                  paragraphs: [
+                    'Khu rừng bảo tồn năm xưa nay đã đột biến thành đại ngàn ăn thịt đỏ thẫm cao 80–100 mét với những đàn *Huyết Nha (Quạ Hai Đầu)* trên bầu trời, dưới đất là *Dây Leo Mạch Máu* quất theo hơi ấm sinh học và những đóa *Hoa Bào Tử "Nụ Hôn Đỏ"* tỏa hương gây ảo giác.',
+                    'Trên các tầng tán cây cao chót vót không nhiễm sương độc là **Lãnh Địa "Huyết Lâm"** — quần thể nhà gỗ, cầu treo dây rừng và đại bản doanh của các **Bộ Lạc Người Biến Dị Tự Do** (những tộc thú sống theo luật lệ bầy đàn hoang dã, kiểm soát bãi hái *Cỏ Bạc Hà Huyết* và sẵn sàng tiêu diệt bất kỳ kẻ buôn nô lệ nào xâm phạm).'
+                  ]
+                },
+                {
+                  id: 'c2-dl-cult',
+                  tabLabel: 'Đền Giáo Phái Đêm Trường',
+                  title: 'Phế Tích Đền Thờ "Giáo Phái Đêm Trường" (Thung lũng sương mù sát Hố Sụt)',
+                  paragraphs: [
+                    'Phế tích của *Trạm Nghiên Cứu Ngoại Vi* cũ bị chiếm giữ bởi những kẻ cuồng tín thuộc **Giáo Phái Đêm Trường** — một tà giáo gồm cả *Dị năng giả* bị *"Ngáo Hạch"* lẫn những kẻ tuyệt vọng tôn thờ các *Nguyên Thể (Cấp 4 & 5)* như thần linh, chuyên phục kích bắt người sống treo lên giàn hiến tế quanh miệng hố sụt.'
+                  ]
+                },
+                {
+                  id: 'c2-dl-sanctuary',
+                  tabLabel: 'Thánh Địa Đêm Trường',
+                  title: 'Thánh Địa Đêm Trường (Tại Hố Sụt Lượng Tử sâu 120m)',
+                  paragraphs: [
+                    'Vùng trũng bức xạ Tinh hạch đậm đặc nhất bản đồ, được canh giữ vòng ngoài bởi hàng loạt *Mẫu Thể* khổng lồ và bên trong đống đổ nát của *Trạm Thu Sóng Lượng Tử* cũ là đại bản doanh của các **Nguyên Thể (Cấp 4 & 5)**.'
+                  ]
+                }
+              ]
             }
           ]
         }
