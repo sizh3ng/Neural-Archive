@@ -93,39 +93,46 @@ window.WORLDS.chronos.core = {
           ]
         },
         {
-          type: 'table',
+          type: 'evolution',
           title: 'Bốn Tọa Độ Trọng Yếu Qua 1.200 Năm Lịch Sử',
           hint: 'Cùng một lưu vực 25km biến đổi qua ba kỷ nguyên',
-          headers: ['Tọa độ', 'Vị trí / Độ cao', 'Tuyến 1 (Biopunk)', 'Tuyến 2 (Apocalypse)', 'Tuyến 3 (Solarpunk)'],
-          rows: [
-            [
-              '**Trục Trung Tâm**',
-              'Tọa độ (0,0)',
-              'Tháp Aeterna (1.200m) · Tartarus & Bunker Số 0',
-              'Tàn tích Tháp Aeterna (600m) · Tháp Thanh Tẩy & Bunker Số 0',
-              'Thánh Đô "Cây Thế Giới" (650m) & Thánh Địa Trái Tim'
-            ],
-            [
-              '**Tầng Thượng**',
-              'Độ cao 800 mét',
-              'Thượng Đô Eden (mái vòm lọc khí & trần hologram)',
-              'Pháo đài Tân Eden (nửa mái vòm còn sót lại)',
-              'Phế Tích Vòm Trời "Eden" (khu khảo cổ Nhánh Ký Ức)'
-            ],
-            [
-              '**Tầng Đáy & Phía Nam**',
-              'Bán kính 0–8km · Sâu 40–100m',
-              'Xứ Nod / Khu Rễ (The Roots) & Cống ngầm Rừng Nấm',
-              'Chợ Đen "Hố Sâu" (Ga Đèn Đỏ, Dây Cót Đen, Nhà Kính)',
-              'Thung Lũng Pha Lê "Cội Nguồn" & Hồ Gương Tinh Thể'
-            ],
-            [
-              '**Ngoại Ô Phía Đông**',
-              'Cách tâm 15–20km',
-              'Rừng Vành Đai Xanh, Thị trấn Đá Đen & Hố Sụt Lượng Tử',
-              'Vùng Đất Chết, Rừng Huyết Thực & Thánh Địa Đêm Trường',
-              'Rừng Cộng Sinh, Làng Sương Mai & Vòng Cộng Hưởng Giếng Trời'
-            ]
+          items: [
+            {
+              coord: 'Trục Trung Tâm',
+              position: 'Tọa độ (0,0)',
+              stages: [
+                { era: 't1', label: '☽ Tuyến 1 · Biopunk', text: 'Tháp Aeterna (1.200m) · Tartarus & Bunker Số 0' },
+                { era: 't2', label: '✦ Tuyến 2 · Apocalypse', text: 'Tàn tích Tháp Aeterna (600m) · Tháp Thanh Tẩy & Bunker Số 0' },
+                { era: 't3', label: '☼ Tuyến 3 · Solarpunk', text: 'Thánh Đô "Cây Thế Giới" (650m) & Thánh Địa Trái Tim' }
+              ]
+            },
+            {
+              coord: 'Tầng Thượng',
+              position: 'Độ cao 800 mét',
+              stages: [
+                { era: 't1', label: '☽ Tuyến 1 · Biopunk', text: 'Thượng Đô Eden (mái vòm lọc khí & trần hologram)' },
+                { era: 't2', label: '✦ Tuyến 2 · Apocalypse', text: 'Pháo đài Tân Eden (nửa mái vòm còn sót lại)' },
+                { era: 't3', label: '☼ Tuyến 3 · Solarpunk', text: 'Phế Tích Vòm Trời "Eden" (khu khảo cổ Nhánh Ký Ức)' }
+              ]
+            },
+            {
+              coord: 'Tầng Đáy & Phía Nam',
+              position: 'Bán kính 0–8km · Sâu 40–100m',
+              stages: [
+                { era: 't1', label: '☽ Tuyến 1 · Biopunk', text: 'Xứ Nod / Khu Rễ (The Roots) & Cống ngầm Rừng Nấm' },
+                { era: 't2', label: '✦ Tuyến 2 · Apocalypse', text: 'Chợ Đen "Hố Sâu" (Ga Đèn Đỏ, Dây Cót Đen, Nhà Kính)' },
+                { era: 't3', label: '☼ Tuyến 3 · Solarpunk', text: 'Thung Lũng Pha Lê "Cội Nguồn" & Hồ Gương Tinh Thể' }
+              ]
+            },
+            {
+              coord: 'Vành Đai Ngoại Ô Phía Đông',
+              position: 'Cách tâm 15–20km',
+              stages: [
+                { era: 't1', label: '☽ Tuyến 1 · Biopunk', text: 'Rừng Vành Đai Xanh, Thị trấn Đá Đen & Hố Sụt Lượng Tử' },
+                { era: 't2', label: '✦ Tuyến 2 · Apocalypse', text: 'Vùng Đất Chết, Rừng Huyết Thực & Thánh Địa Đêm Trường' },
+                { era: 't3', label: '☼ Tuyến 3 · Solarpunk', text: 'Rừng Cộng Sinh, Làng Sương Mai & Vòng Cộng Hưởng Giếng Trời' }
+              ]
+            }
           ]
         }
       ]

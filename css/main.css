@@ -1518,6 +1518,354 @@ body.is-boot-anim .vr-frame {
   margin-right: 0.15rem;
 }
 
+/* --- Đề xuất 3: Dải Tiến Hóa Ngang (Evolution Strips) --- */
+.evo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.evo-strip {
+  border-radius: 16px;
+  border: 1px solid rgba(164, 186, 224, 0.14);
+  background: rgba(255, 255, 255, 0.022);
+  padding: 0.95rem 1.05rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.evo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(164, 186, 224, 0.1);
+}
+
+.evo-coord {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.evo-pos {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--theme-accent);
+  padding: 0.16rem 0.58rem;
+  border-radius: 999px;
+  background: var(--theme-soft);
+  border: 1px solid var(--theme-border);
+}
+
+.evo-stages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.evo-stage {
+  padding: 0.68rem 0.82rem;
+  border-radius: 12px;
+  background: rgba(7, 10, 20, 0.52);
+  border: 1px solid rgba(164, 186, 224, 0.11);
+  border-top-width: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.evo-stage[data-era="t1"] { border-top-color: rgba(203, 168, 255, 0.65); }
+.evo-stage[data-era="t2"] { border-top-color: rgba(255, 142, 153, 0.65); }
+.evo-stage[data-era="t3"] { border-top-color: rgba(125, 245, 206, 0.65); }
+
+.evo-stage-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+}
+
+.evo-stage[data-era="t1"] .evo-stage-label { color: #cba8ff; }
+.evo-stage[data-era="t2"] .evo-stage-label { color: #ff8e99; }
+.evo-stage[data-era="t3"] .evo-stage-label { color: #7df5ce; }
+
+.evo-stage-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.evo-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--theme-accent);
+  opacity: 0.65;
+  font-size: 0.9rem;
+}
+
+/* --- Thang Vật Giá Kinh Tế (Ledger Cards) --- */
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+  gap: 0.85rem;
+}
+
+.ledger-card {
+  padding: 0.95rem 1.05rem;
+  border-radius: 14px;
+  border: 1px solid rgba(164, 186, 224, 0.14);
+  border-left-width: 3px;
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.ledger-card[data-tier="bottom"] { border-left-color: #7c90ad; }
+.ledger-card[data-tier="mid"] { border-left-color: #6ef3c5; }
+.ledger-card[data-tier="blackmarket"] { border-left-color: #cba8ff; }
+.ledger-card[data-tier="elite"] { border-left-color: #ffe29a; }
+
+.ledger-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.ledger-badge {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.ledger-price {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--theme-accent);
+}
+
+.ledger-card[data-tier="elite"] .ledger-price {
+  color: #ffe29a;
+}
+
+.ledger-name {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.ledger-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* --- Flashcard Lật 3D Tinh Hạch --- */
+.fc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.fc-flip-all-btn {
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  border: 1px solid var(--theme-border);
+  background: var(--theme-soft);
+  color: var(--theme-accent);
+  font-size: 0.74rem;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.fc-flip-all-btn:hover {
+  background: var(--theme-border);
+  transform: translateY(-1px);
+}
+
+.flashcards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: 0.95rem;
+}
+
+.flashcard {
+  flex: 0 1 calc((100% - 1.9rem) / 3);
+  min-width: 225px;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  perspective: 1100px;
+  cursor: pointer;
+}
+
+.flashcard-inner {
+  width: 100%;
+  flex: 1;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.65s var(--ease-lyric);
+}
+
+.flashcard.is-flipped .flashcard-inner {
+  transform: rotateY(180deg);
+}
+
+.flashcard-front,
+.flashcard-back {
+  grid-area: 1 / 1;
+  height: 100%;
+  min-height: 285px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(164, 186, 224, 0.16);
+  background: rgba(13, 18, 33, 0.85);
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.flashcard-front {
+  transform: rotateY(0deg);
+  align-items: center;
+  text-align: center;
+}
+
+.flashcard-back {
+  transform: rotateY(180deg);
+  background: rgba(16, 22, 40, 0.92);
+}
+
+@media (max-width: 860px) {
+  .flashcard {
+    flex: 0 1 calc((100% - 0.95rem) / 2);
+  }
+}
+
+@media (max-width: 560px) {
+  .flashcard {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .flashcard-front,
+  .flashcard-back {
+    min-height: 235px;
+  }
+}
+
+.flashcard:hover .flashcard-front,
+.flashcard:hover .flashcard-back {
+  border-color: var(--theme-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 20px var(--theme-glow);
+}
+
+.fc-level {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(164, 186, 224, 0.18);
+  color: var(--text-secondary);
+}
+
+.fc-core-orb {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.flashcard[data-tone="tier1"] .fc-core-orb { color: #b6c2d4; background: rgba(148, 163, 184, 0.12); box-shadow: 0 0 18px rgba(148, 163, 184, 0.18); }
+.flashcard[data-tone="tier2"] .fc-core-orb { color: #eef8ff; background: rgba(226, 244, 255, 0.12); box-shadow: 0 0 22px rgba(226, 244, 255, 0.25); }
+.flashcard[data-tone="tier3"] .fc-core-orb { color: #67cbff; background: rgba(103, 203, 255, 0.14); box-shadow: 0 0 24px rgba(103, 203, 255, 0.32); }
+.flashcard[data-tone="tier4"] .fc-core-orb { color: #ff6b78; background: rgba(255, 107, 120, 0.15); box-shadow: 0 0 26px rgba(255, 107, 120, 0.36); }
+.flashcard[data-tone="tier5"] .fc-core-orb { color: #ffe29a; background: linear-gradient(135deg, rgba(199, 158, 255, 0.22), rgba(255, 226, 154, 0.2)); border-color: rgba(255, 226, 154, 0.45); box-shadow: 0 0 30px rgba(255, 226, 154, 0.34); }
+
+.fc-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.fc-tagline {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.fc-flip-hint {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--theme-accent);
+  opacity: 0.85;
+}
+
+.fc-back-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid rgba(164, 186, 224, 0.12);
+}
+
+.fc-back-title {
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--theme-accent);
+}
+
+.fc-back-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.fc-back-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.fc-back-text {
+  font-size: 0.81rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+@media (max-width: 820px) {
+  .evo-stages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .evo-arrow {
+    transform: rotate(90deg);
+    padding: 0.05rem 0;
+  }
+}
+
 /* --- Responsive Tablet & Điện thoại --- */
 @media (max-width: 960px) {
   .topbar {

@@ -148,36 +148,58 @@ window.WORLDS.chronos.timeline2 = {
       label: 'Tinh hạch & Đồng hóa',
       blocks: [
         {
-          type: 'table',
+          type: 'flashcards',
           title: '5 Cấp Độ Tinh Hạch & Thang Tỷ Giá Giao Dịch ("Đập Hộp")',
-          hint: 'Nhộng Thần Kinh Bán Tinh Thể luôn ấm nóng ở thân nhiệt 37°C và đập thình thịch',
-          headers: ['Cấp độ', 'Hình thái vật lý', 'Thang giá trị & Quy đổi chuẩn'],
-          rows: [
-            [
-              '**Cấp 1 — Phôi Hạch**',
-              'Hạt giống hóa thạch màu xám đục có sợi tơ thần kinh mờ ảo.',
-              '1 Phôi Hạch đổi **1 chai nước lọc sạch (500ml) + 2 thanh "Lương khô xám"**, hoặc **5–8 viên đạn**, hoặc **1 đêm ngủ lều** ở *Ga Đèn Đỏ*.'
-            ],
-            [
-              '**Cấp 2 — Vân Hạch**',
-              'Thủy tinh mềm trong suốt có hai sợi DNA màu trắng xoắn kép đang chảy trôi như chất lỏng.',
-              '*(~15–20 Phôi Hạch)*: Đổi **1 ống Thuốc Ức Chế**, hoặc **1 khẩu súng/đao cơ khí** tại *Dây Cót Đen*, hoặc **1 mặt nạ lọc bào tử** loại tốt.'
-            ],
-            [
-              '**Cấp 3 — Tâm Hạch**',
-              'Kết tinh màu lam hình trái tim nhỏ đập rõ rệt, truyền cảm xúc vụn vỡ của chủ cũ.',
-              '*(~15 Vân Hạch)*: Vé vào cửa sàn đấu giá *"Nhà Kính"*, mua đứt 1 nô lệ *Thẻ Đỏ / Thẻ Tím*, hoặc đặt chế tác **Vũ khí / Giáp Sinh Học khảm Tinh hạch**.'
-            ],
-            [
-              '**Cấp 4 — Nhãn Hạch**',
-              'Hổ phách đỏ thẫm như máu cô đặc, tâm có sợi DNA cuộn thành "Con ngươi Ouroboros", chiếu ký ức trước lúc chết.',
-              'Bảo vật chiến lược: đủ mua chuộc một nghị viên *Thượng Viện* hoặc đổi lấy vật phẩm *Thẻ Đen*.'
-            ],
-            [
-              '**Cấp 5 — Nguyên Hạch**',
-              'Hai dải ánh kim - tím quấn thành ký hiệu vô cực (∞) lơ lửng trong giọt pha lê không bao giờ vỡ.',
-              'Vô giá — chìa khóa kích hoạt **Tháp Thanh Tẩy**.'
-            ]
+          hint: 'Chạm thẻ để lật 3D ↻',
+          items: [
+            {
+              level: 'CẤP 1',
+              name: 'Phôi Hạch',
+              symbol: '◇',
+              tone: 'tier1',
+              tagline: 'Nhộng thần kinh sơ khai',
+              morphology: 'Hạt giống hóa thạch màu xám đục có sợi tơ thần kinh mờ ảo.',
+              value:
+                '1 Phôi Hạch đổi **1 chai nước lọc sạch (500ml) + 2 thanh "Lương khô xám"**, hoặc **5–8 viên đạn súng trường tiêu chuẩn**, hoặc **1 đêm ngủ lều tạm** ở *Ga Đèn Đỏ*.'
+            },
+            {
+              level: 'CẤP 2',
+              name: 'Vân Hạch',
+              symbol: '◈',
+              tone: 'tier2',
+              tagline: 'Thủy tinh xoắn kép DNA',
+              morphology: 'Thủy tinh mềm trong suốt có hai sợi DNA màu trắng xoắn kép đang chảy trôi như chất lỏng.',
+              value:
+                '*(~15–20 Phôi Hạch)*: Đổi **1 ống Thuốc Ức Chế** tiêu chuẩn, hoặc **1 khẩu súng/đao cơ khí cải tiến** tại *Tổ Hợp Dây Cót Đen*, hoặc **1 bộ mặt nạ lọc bào tử** loại tốt.'
+            },
+            {
+              level: 'CẤP 3',
+              name: 'Tâm Hạch',
+              symbol: '✦',
+              tone: 'tier3',
+              tagline: 'Trái tim lam đập nhịp',
+              morphology: 'Kết tinh màu lam mang hình dáng một trái tim nhỏ đập rõ rệt trong lòng bàn tay, truyền những luồng cảm xúc vụn vỡ của chủ nhân cũ.',
+              value:
+                '*(~15 Vân Hạch)*: Đủ làm vé vào cửa sàn đấu giá ngầm *"Nhà Kính"*, mua đứt một nô lệ *Thẻ Đỏ / Thẻ Tím*, hoặc đặt chế tác một món **Vũ khí / Giáp Sinh Học khảm Tinh hạch** cao cấp.'
+            },
+            {
+              level: 'CẤP 4',
+              name: 'Nhãn Hạch',
+              symbol: '◉',
+              tone: 'tier4',
+              tagline: 'Con ngươi mắt Ouroboros',
+              morphology: 'Khối hổ phách đỏ thẫm như máu cô đặc, ở tâm có sợi DNA tự cuộn tròn tạo thành hình "Con ngươi mắt Ouroboros", chiếu lại những thước phim ký ức trước lúc chết của vật chủ cũ.',
+              value: 'Bảo vật chiến lược, đủ để mua chuộc một nghị viên *Thượng Viện* hoặc đổi lấy vật phẩm *Thẻ Đen*.'
+            },
+            {
+              level: 'CẤP 5',
+              name: 'Nguyên Hạch',
+              symbol: '∞',
+              tone: 'tier5',
+              tagline: 'Chìa khóa Tháp Thanh Tẩy',
+              morphology: 'Hai dải ánh kim - tím quấn lấy nhau thành ký hiệu vô cực (∞) lơ lửng trong giọt pha lê không bao giờ vỡ.',
+              value: 'Vô giá — chìa khóa kích hoạt **Tháp Thanh Tẩy**.'
+            }
           ]
         },
         {

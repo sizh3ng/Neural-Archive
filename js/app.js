@@ -315,6 +315,18 @@
               subTabId: sub.id,
               cardId: null
             });
+            } else if (block.type === 'evolution' || block.type === 'ledger' || block.type === 'flashcards') {
+            const itemsText = (block.items || []).map(function (it) {
+              return JSON.stringify(it);
+            }).join(' ');
+            entries.push({
+              title: block.title || sub.label,
+              meta: tabLabel + ' · ' + sub.label,
+              text: (block.title || '') + ' ' + itemsText,
+              tabKey: tabKey,
+              subTabId: sub.id,
+              cardId: null
+            });
           } else if (block.type === 'table') {
             const rowsText = (block.rows || []).map(function (r) { return r.join(' '); }).join(' ');
             entries.push({

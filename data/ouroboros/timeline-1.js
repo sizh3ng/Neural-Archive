@@ -127,17 +127,52 @@ window.WORLDS.ouroboros.timeline1 = {
       label: 'Kinh tế A-Cred',
       blocks: [
         {
-          type: 'table',
+          type: 'ledger',
           title: 'Thang Vật Giá Kinh Tế Tham Khảo (Tín tệ A-Cred)',
           hint: 'Chênh lệch giai cấp thể hiện qua từng con số',
-          headers: ['Hạng mục / Dịch vụ', 'Mức giá / Thu nhập (A-Cred)', 'Ghi chú thực tế'],
-          rows: [
-            ['Thu nhập công nhân tầng đáy *The Roots*', '**40 – 60** / ngày', 'Mức thu nhập lao động cơ bản dưới đáy trụ cột'],
-            ['Bữa ăn bình dân ở chợ đêm', '**10 – 25**', 'Xiên nấm nướng, mì tổng hợp, ly rượu *"Máu Rễ"*'],
-            ['1 *Ống Huyết Thanh Miễn Dịch* pha loãng', '**250 – 400**', 'Dùng để dập cơn sốt và rỉ máu của Hội chứng Đào Thải Mô'],
-            ['Cấy 1 bộ phận *Bio-Mod dòng Chimera*', '**1.500 – 5.000**', 'Thực hiện chui tại *Phố Dao Mổ*, lộ đường khâu sinh học'],
-            ['Dịch vụ *"Rửa Gen"* qua trạm quét DNA', '**8.000 – 15.000**', 'Làm thẻ DNA giả dùng một lần'],
-            ['Cấy *Bio-Mod Chrysalis* / Ly rượu *Ambrosia*', '**20.000 – > 100.000**', 'Chuẩn tinh hoa Thượng Đô, không vết sẹo, giữ nguyên G-Score']
+          items: [
+            {
+              tier: 'bottom',
+              badge: 'TẦNG ĐÁY · THU NHẬP',
+              price: '40 – 60 / ngày',
+              item: 'Thu nhập công nhân tầng đáy *The Roots*',
+              note: 'Mức thu nhập lao động cơ bản dưới đáy trụ cột'
+            },
+            {
+              tier: 'bottom',
+              badge: 'SINH HOẠT · CHỢ ĐÊM',
+              price: '10 – 25 A-Cred',
+              item: 'Bữa ăn bình dân ở chợ đêm',
+              note: 'Xiên nấm nướng, mì tổng hợp, ly rượu *"Máu Rễ"*'
+            },
+            {
+              tier: 'mid',
+              badge: 'Y TẾ · SỐNG CÒN',
+              price: '250 – 400 A-Cred',
+              item: '1 *Ống Huyết Thanh Miễn Dịch* pha loãng',
+              note: 'Dùng để dập cơn sốt và rỉ máu của Hội chứng Đào Thải Mô'
+            },
+            {
+              tier: 'blackmarket',
+              badge: 'CHỢ ĐEN · PHỐ DAO MỔ',
+              price: '1.500 – 5.000 A-Cred',
+              item: 'Cấy 1 bộ phận *Bio-Mod dòng Chimera*',
+              note: 'Thực hiện chui tại *Phố Dao Mổ*, lộ đường khâu sinh học'
+            },
+            {
+              tier: 'blackmarket',
+              badge: 'LẬU · QUA TRẠM QUÉT',
+              price: '8.000 – 15.000 A-Cred',
+              item: 'Dịch vụ *"Rửa Gen"* qua trạm quét DNA',
+              note: 'Làm thẻ DNA giả dùng một lần qua trạm kiểm soát'
+            },
+            {
+              tier: 'elite',
+              badge: 'TINH HOA · THƯỢNG ĐÔ',
+              price: '20.000 – > 100.000 A-Cred',
+              item: 'Cấy *Bio-Mod Chrysalis* / Ly rượu *Ambrosia*',
+              note: 'Chuẩn tinh hoa Thượng Đô, không vết sẹo, giữ nguyên G-Score'
+            }
           ]
         },
         {

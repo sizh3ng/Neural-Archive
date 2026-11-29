@@ -171,6 +171,134 @@
         return;
       }
 
+      if (block.type === 'evolution') {
+        let html = '';
+        if (block.title) {
+          html +=
+            '<div class="block-header">' +
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '') +
+            '</div>';
+        }
+        html += '<div class="evo-list">';
+        (block.items || []).forEach(function (row) {
+          html += '<div class="evo-strip">';
+          html +=
+            '<div class="evo-head">' +
+            '<span class="evo-coord">' + formatRichText(row.coord) + '</span>' +
+            '<span class="evo-pos">' + escapeHtml(row.position || '') + '</span>' +
+            '</div>';
+          html += '<div class="evo-stages">';
+          (row.stages || []).forEach(function (st, sIdx) {
+            if (sIdx > 0) html += '<span class="evo-arrow" aria-hidden="true">▸</span>';
+            html +=
+              '<div class="evo-stage" data-era="' + escapeHtml(st.era || '') + '">' +
+              '<span class="evo-stage-label">' + escapeHtml(st.label || '') + '</span>' +
+              '<p class="evo-stage-text">' + formatRichText(st.text) + '</p>' +
+              '</div>';
+          });
+          html += '</div></div>';
+        });
+        html += '</div>';
+        wrapper.innerHTML = html;
+        target.appendChild(wrapper);
+        return;
+      }
+
+      if (block.type === 'ledger') {
+        let html = '';
+        if (block.title) {
+          html +=
+            '<div class="block-header">' +
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '') +
+            '</div>';
+        }
+        html += '<div class="ledger-grid">';
+        (block.items || []).forEach(function (entry) {
+          html +=
+            '<div class="ledger-card" data-tier="' + escapeHtml(entry.tier || 'bottom') + '">' +
+            '<div class="ledger-top">' +
+            '<span class="ledger-badge">' + escapeHtml(entry.badge || '') + '</span>' +
+            '<span class="ledger-price">' + escapeHtml(entry.price || '') + '</span>' +
+            '</div>' +
+            '<p class="ledger-name">' + formatRichText(entry.item) + '</p>' +
+            (entry.note ? '<p class="ledger-note">' + formatRichText(entry.note) + '</p>' : '') +
+            '</div>';
+        });
+        html += '</div>';
+        wrapper.innerHTML = html;
+        target.appendChild(wrapper);
+        return;
+      }
+
+      if (block.type === 'flashcards') {
+        const header = document.createElement('div');
+        header.className = 'block-header';
+        header.innerHTML =
+          '<h3 class="block-title">' + formatRichText(block.title || '') + '</h3>' +
+          '<div class="fc-toolbar">' +
+          (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '') +
+          '<button type="button" class="fc-flip-all-btn">↻ Lật tất cả</button>' +
+          '</div>';
+        wrapper.appendChild(header);
+
+        const grid = document.createElement('div');
+        grid.className = 'flashcards-grid';
+        const cardBtns = [];
+
+        (block.items || []).forEach(function (fc) {
+          const card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'flashcard';
+          card.setAttribute('data-tone', fc.tone || 'tier1');
+          card.setAttribute('aria-pressed', 'false');
+          card.innerHTML =
+            '<div class="flashcard-inner">' +
+            '<div class="flashcard-front">' +
+            '<span class="fc-level">' + escapeHtml(fc.level || '') + '</span>' +
+            '<div class="fc-core-orb" aria-hidden="true">' + escapeHtml(fc.symbol || '◇') + '</div>' +
+            '<div><h4 class="fc-name">' + formatRichText(fc.name) + '</h4>' +
+            '<p class="fc-tagline">' + formatRichText(fc.tagline || '') + '</p></div>' +
+            '<span class="fc-flip-hint">↻ Chạm để lật thẻ</span>' +
+            '</div>' +
+            '<div class="flashcard-back">' +
+            '<div class="fc-back-head">' +
+            '<span class="fc-back-title">' + escapeHtml(fc.level) + ' · ' + formatRichText(fc.name) + '</span>' +
+            '<span class="fc-flip-hint">↺ Lật lại</span>' +
+            '</div>' +
+            '<div class="fc-back-block"><span class="fc-back-label">HÌNH THÁI VẬT LÝ</span>' +
+            '<p class="fc-back-text">' + formatRichText(fc.morphology) + '</p></div>' +
+            '<div class="fc-back-block"><span class="fc-back-label">THANG GIÁ TRỊ & QUY ĐỔI</span>' +
+            '<p class="fc-back-text">' + formatRichText(fc.value) + '</p></div>' +
+            '</div>' +
+            '</div>';
+
+          card.addEventListener('click', function () {
+            const flipped = card.classList.toggle('is-flipped');
+            card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+          });
+
+          cardBtns.push(card);
+          grid.appendChild(card);
+        });
+
+        const flipAllBtn = header.querySelector('.fc-flip-all-btn');
+        let allFlipped = false;
+        flipAllBtn.addEventListener('click', function () {
+          allFlipped = !allFlipped;
+          cardBtns.forEach(function (c) {
+            c.classList.toggle('is-flipped', allFlipped);
+            c.setAttribute('aria-pressed', allFlipped ? 'true' : 'false');
+          });
+          flipAllBtn.textContent = allFlipped ? '↺ Úp tất cả' : '↻ Lật tất cả';
+        });
+
+        wrapper.appendChild(grid);
+        target.appendChild(wrapper);
+        return;
+      }
+
       if (block.type === 'cards') {
         const items = block.items || [];
         const hasPopups = items.some(function (it) { return Boolean(it.popup); });
