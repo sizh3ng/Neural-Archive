@@ -392,7 +392,6 @@
       '<div class="section-title-row">' +
       '<h1 class="section-title"><span class="section-icon">' + escapeHtml(sectionData.icon || '❖') + '</span>' +
       '<span>' + formatRichText(sectionData.title) + '</span></h1>' +
-      (sectionData.kaomoji ? '<span class="section-kaomoji">' + escapeHtml(sectionData.kaomoji) + '</span>' : '') +
       '</div>';
 
     if (sectionData.subtitle) {

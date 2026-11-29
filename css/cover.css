@@ -651,6 +651,10 @@ body {
 }
 
 /* --- Pha 3: Màn hình Loading trong khung --- */
+.vr-panel.is-loading .vr-stage {
+  min-height: 280px;
+}
+
 .vr-panel.is-loading .protocol-stage {
   opacity: 0;
   filter: blur(10px);
@@ -662,7 +666,7 @@ body {
 .loading-stage {
   position: absolute;
   inset: 0;
-  padding: 1.8rem;
+  padding: 1.5rem 1.8rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -684,54 +688,79 @@ body {
 
 .loading-orbit {
   position: relative;
-  width: 62px;
-  height: 62px;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  perspective: 420px;
+  transform-style: preserve-3d;
   display: grid;
   place-items: center;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.75rem;
 }
 
 .orbit-ring {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1.5px solid rgba(164, 186, 224, 0.2);
+  border: 2px solid rgba(164, 186, 224, 0.16);
   border-top-color: var(--accent-vr);
-  animation: spinOrbit 2.2s linear infinite;
+  border-right-color: rgba(140, 228, 255, 0.45);
+  animation: spinOrbit3D1 2.2s linear infinite;
 }
 
 .orbit-ring--inner {
-  inset: 9px;
-  border-top-color: transparent;
+  inset: 5px;
+  border: 2px solid rgba(164, 186, 224, 0.12);
   border-bottom-color: var(--accent-vr);
-  opacity: 0.72;
-  animation: spinOrbitReverse 1.5s linear infinite;
+  border-left-color: rgba(140, 228, 255, 0.45);
+  opacity: 0.88;
+  animation: spinOrbit3D2 1.7s linear infinite;
 }
 
 .orbit-symbol {
+  position: relative;
+  z-index: 2;
   font-size: 1.2rem;
   color: var(--accent-vr);
 }
 
-.vr-panel[data-selected="ouroboros"] .orbit-ring { border-top-color: #f6a9cf; }
-.vr-panel[data-selected="ouroboros"] .orbit-ring--inner { border-bottom-color: #c79eff; }
+.vr-panel[data-selected="ouroboros"] .orbit-ring {
+  border-top-color: #f6a9cf;
+  border-right-color: rgba(255, 226, 154, 0.55);
+}
+.vr-panel[data-selected="ouroboros"] .orbit-ring--inner {
+  border-bottom-color: #c79eff;
+  border-left-color: rgba(246, 169, 207, 0.5);
+}
 .vr-panel[data-selected="ouroboros"] .orbit-symbol,
-.vr-panel[data-selected="ouroboros"] .loading-title { color: #ffdca0; }
+.vr-panel[data-selected="ouroboros"] .loading-title {
+  color: #ffdca0;
+}
 .vr-panel[data-selected="ouroboros"] .loading-bar-fill {
   background: linear-gradient(90deg, #c79eff, #f6a9cf, #ffe29a);
   box-shadow: 0 0 14px rgba(246, 169, 207, 0.35);
 }
 
-.vr-panel[data-selected="chronos"] .orbit-ring { border-top-color: #74e8ff; }
-.vr-panel[data-selected="chronos"] .orbit-ring--inner { border-bottom-color: #7affd4; }
+.vr-panel[data-selected="chronos"] .orbit-ring {
+  border-top-color: #74e8ff;
+  border-right-color: rgba(122, 255, 212, 0.55);
+}
+.vr-panel[data-selected="chronos"] .orbit-ring--inner {
+  border-bottom-color: #7affd4;
+  border-left-color: rgba(154, 184, 255, 0.55);
+}
 .vr-panel[data-selected="chronos"] .orbit-symbol,
-.vr-panel[data-selected="chronos"] .loading-title { color: #84f2ff; }
+.vr-panel[data-selected="chronos"] .loading-title {
+  color: #84f2ff;
+}
 .vr-panel[data-selected="chronos"] .loading-bar-fill {
   background: linear-gradient(90deg, #9ab8ff, #74e8ff, #7affd4);
   box-shadow: 0 0 14px rgba(122, 255, 212, 0.35);
 }
 
 .loading-title {
+  flex-shrink: 0;
   font-family: 'Syne', var(--font-display);
   font-size: 1.45rem;
   font-weight: 600;
@@ -740,14 +769,16 @@ body {
 }
 
 .loading-status {
+  flex-shrink: 0;
   font-weight: 300;
   font-size: 0.88rem;
   color: var(--text-secondary);
   min-height: 1.5em;
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.05rem;
 }
 
 .loading-bar-track {
+  flex-shrink: 0;
   width: 100%;
   max-width: 340px;
   height: 4px;
@@ -764,6 +795,7 @@ body {
 }
 
 .loading-meta {
+  flex-shrink: 0;
   width: 100%;
   max-width: 340px;
   display: flex;
@@ -776,6 +808,7 @@ body {
 }
 
 .loading-fallback {
+  flex-shrink: 0;
   margin-top: 1.15rem;
   display: flex;
   flex-direction: column;
@@ -962,6 +995,16 @@ body {
   to { transform: rotate(-360deg); }
 }
 
+@keyframes spinOrbit3D1 {
+  from { transform: rotateX(66deg) rotateY(-22deg) rotateZ(0deg); }
+  to   { transform: rotateX(66deg) rotateY(-22deg) rotateZ(360deg); }
+}
+
+@keyframes spinOrbit3D2 {
+  from { transform: rotateX(66deg) rotateY(24deg) rotateZ(360deg); }
+  to   { transform: rotateX(66deg) rotateY(24deg) rotateZ(0deg); }
+}
+
 @media (max-width: 640px) {
   body {
     padding:
@@ -1018,7 +1061,7 @@ body {
   }
 
   .vr-panel.is-loading .vr-stage {
-    min-height: 270px;
+    min-height: 300px;
   }
 
   .loading-stage {
