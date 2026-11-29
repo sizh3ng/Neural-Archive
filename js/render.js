@@ -54,6 +54,123 @@
     return html;
   }
 
+  function getCoreIconSvg(tone, fallbackSymbol) {
+    if (tone === 'tier1') {
+      return (
+        '<svg class="fc-core-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+        '<defs>' +
+        '<linearGradient id="fc1Top" x1="14" y1="8" x2="48" y2="38" gradientUnits="userSpaceOnUse">' +
+        '<stop offset="0%" stop-color="#cbd5e1" stop-opacity="0.48"/><stop offset="100%" stop-color="#475569" stop-opacity="0.28"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="fc1Side" x1="34" y1="16" x2="50" y2="56" gradientUnits="userSpaceOnUse">' +
+        '<stop offset="0%" stop-color="#64748b" stop-opacity="0.42"/><stop offset="100%" stop-color="#1e293b" stop-opacity="0.65"/>' +
+        '</linearGradient>' +
+        '</defs>' +
+        '<polygon points="32,7 48,17 51,36 39,54 27,57 15,47 13,27 21,13" fill="url(#fc1Side)" stroke="#94a3b8" stroke-width="1.35" stroke-linejoin="round"/>' +
+        '<polygon points="32,7 48,17 33,31 13,27 21,13" fill="url(#fc1Top)"/>' +
+        '<path d="M32 7 L33 31 L27 57 M13 27 L33 31 L51 36" stroke="rgba(226,232,240,0.32)" stroke-width="1"/>' +
+        '<path d="M31 16 C30 25, 34 34, 30 47 M31 24 L21 19 M32 29 L43 24 M32 37 L22 41 M31 41 L39 46" stroke="#e2e8f0" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>' +
+        '<circle cx="32" cy="29" r="2.2" fill="#f1f5f9" opacity="0.9"/>' +
+        '<circle cx="21" cy="19" r="1.2" fill="#cbd5e1"/><circle cx="43" cy="24" r="1.2" fill="#cbd5e1"/>' +
+        '<path d="M22 14 L30 9" stroke="rgba(255,255,255,0.55)" stroke-width="1.2" stroke-linecap="round"/>' +
+        '</svg>'
+      );
+    }
+    if (tone === 'tier2') {
+      return (
+        '<svg class="fc-core-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+        '<defs>' +
+        '<radialGradient id="fc2Glass" cx="38%" cy="30%" r="65%">' +
+        '<stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>' +
+        '<stop offset="55%" stop-color="#bae6fd" stop-opacity="0.14"/>' +
+        '<stop offset="100%" stop-color="#0f172a" stop-opacity="0.45"/>' +
+        '</radialGradient>' +
+        '</defs>' +
+        '<path d="M32 7 C43 16, 49 27, 48 40 C47 51, 40 57, 32 57 C24 57, 17 51, 16 40 C15 27, 21 16, 32 7 Z" fill="url(#fc2Glass)" stroke="rgba(226,244,255,0.75)" stroke-width="1.45"/>' +
+        '<path d="M39 17 C39 23, 25 26, 25 33 C25 40, 39 43, 39 49" stroke="rgba(186,230,253,0.45)" stroke-width="2" stroke-linecap="round"/>' +
+        '<path d="M27 21 H37 M26 33 H38 M27 45 H37" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" stroke-linecap="round"/>' +
+        '<path d="M25 17 C25 23, 39 26, 39 33 C39 40, 25 43, 25 49" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/>' +
+        '<path d="M22 23 C19.5 31, 19.5 39, 22.5 47" stroke="rgba(255,255,255,0.58)" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<circle cx="29" cy="14" r="1.4" fill="#ffffff" opacity="0.8"/>' +
+        '</svg>'
+      );
+    }
+    if (tone === 'tier3') {
+      return (
+        '<svg class="fc-core-svg fc-core-svg--beat" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+        '<defs>' +
+        '<linearGradient id="fc3Left" x1="12" y1="12" x2="34" y2="54" gradientUnits="userSpaceOnUse">' +
+        '<stop offset="0%" stop-color="#bae6fd" stop-opacity="0.72"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0.42"/>' +
+        '</linearGradient>' +
+        '<linearGradient id="fc3Right" x1="32" y1="14" x2="54" y2="52" gradientUnits="userSpaceOnUse">' +
+        '<stop offset="0%" stop-color="#38bdf8" stop-opacity="0.45"/><stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.7"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="fc3Core" cx="50%" cy="50%" r="50%">' +
+        '<stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>' +
+        '</radialGradient>' +
+        '</defs>' +
+        '<path d="M32 54 L12 34 C7 28, 7 18, 15 13 C21 9, 28 12, 32 19 Z" fill="url(#fc3Left)"/>' +
+        '<path d="M32 54 L52 34 C57 28, 57 18, 49 13 C43 9, 36 12, 32 19 Z" fill="url(#fc3Right)"/>' +
+        '<path d="M32 54 L12 34 C7 28, 7 18, 15 13 C21 9, 28 12, 32 19 C36 12, 43 9, 49 13 C57 18, 57 28, 52 34 Z" stroke="#7dd3fc" stroke-width="1.5" stroke-linejoin="round"/>' +
+        '<path d="M32 19 L32 54 M12 28 L32 33 L52 28 M17 13.5 L32 33 L47 13.5" stroke="rgba(224,242,254,0.42)" stroke-width="1"/>' +
+        '<path d="M32 31 L22 24 L17 26 M32 31 L42 25 L47 22" stroke="#e0f2fe" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>' +
+        '<circle cx="32" cy="31" r="7" fill="url(#fc3Core)"/>' +
+        '<circle cx="32" cy="31" r="2.2" fill="#ffffff"/>' +
+        '</svg>'
+      );
+    }
+    if (tone === 'tier4') {
+      return (
+        '<svg class="fc-core-svg" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+        '<defs>' +
+        '<linearGradient id="fc4AmberTop" x1="12" y1="6" x2="48" y2="48" gradientUnits="userSpaceOnUse">' +
+        '<stop offset="0%" stop-color="#ff8a95" stop-opacity="0.45"/><stop offset="100%" stop-color="#881337" stop-opacity="0.62"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="fc4EyeBg" cx="50%" cy="50%" r="55%">' +
+        '<stop offset="0%" stop-color="#7f1d1d"/><stop offset="70%" stop-color="#3b0712"/><stop offset="100%" stop-color="#140207"/>' +
+        '</radialGradient>' +
+        '</defs>' +
+        '<polygon points="32,4 54,17 59,32 54,47 32,60 10,47 5,32 10,17" fill="url(#fc4AmberTop)" stroke="#ff6b78" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<path d="M32 4 L32 19 M10 17 L19 24 M54 17 L45 24 M10 47 L19 40 M54 47 L45 40 M32 60 L32 45" stroke="rgba(255,180,160,0.34)" stroke-width="1"/>' +
+        '<path d="M9 32 C18 17.5, 46 17.5, 55 32 C46 46.5, 18 46.5, 9 32 Z" fill="url(#fc4EyeBg)" stroke="#ff7a85" stroke-width="1.5" stroke-linejoin="round"/>' +
+        '<path d="M32 20.5 A11.5 11.5 0 1 1 24.4 23.4" stroke="#ffb38a" stroke-width="2.1" stroke-linecap="round"/>' +
+        '<path d="M36.5 21.5 A11.5 11.5 0 0 1 32 43.5 A11.5 11.5 0 0 1 20.5 32" stroke="#ff455e" stroke-width="1.35" stroke-dasharray="2.5 2.5"/>' +
+        '<path d="M23.2 24.6 L30.2 18.6 L28.6 24.2 Z" fill="#ffd8b8"/>' +
+        '<circle cx="27.8" cy="21.5" r="0.8" fill="#7f1d1d"/>' +
+        '<path d="M32 23.2 C35.2 28, 35.2 36, 32 40.8 C28.8 36, 28.8 28, 32 23.2 Z" fill="#0d0104" stroke="#ff9478" stroke-width="1.15"/>' +
+        '<circle cx="28.6" cy="27.5" r="1.7" fill="#fff5ee"/>' +
+        '<circle cx="34.2" cy="36.2" r="0.8" fill="#ffd8c2" opacity="0.8"/>' +
+        '</svg>'
+      );
+    }
+    if (tone === 'tier5') {
+      return (
+        '<svg class="fc-core-svg fc-core-svg--float" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+        '<defs>' +
+        '<linearGradient id="fc5Rim" x1="14" y1="6" x2="50" y2="58" gradientUnits="userSpaceOnUse">' +
+        '<stop offset="0%" stop-color="#ffe29a"/><stop offset="50%" stop-color="#f6a9cf"/><stop offset="100%" stop-color="#c79eff"/>' +
+        '</linearGradient>' +
+        '<radialGradient id="fc5Drop" cx="38%" cy="32%" r="68%">' +
+        '<stop offset="0%" stop-color="#ffe29a" stop-opacity="0.22"/><stop offset="55%" stop-color="#c79eff" stop-opacity="0.16"/><stop offset="100%" stop-color="#0e1026" stop-opacity="0.5"/>' +
+        '</radialGradient>' +
+        '<mask id="fc5Mask" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">' +
+        '<rect x="0" y="0" width="64" height="64" fill="#ffffff"/>' +
+        '<path d="M34 36.1 L30 41.9" stroke="#000000" stroke-width="4.6" stroke-linecap="round"/>' +
+        '</mask>' +
+        '</defs>' +
+        '<path d="M32 5 C32 5, 51 25, 51 39 A19 19 0 1 1 13 39 C13 25, 32 5, 32 5 Z" fill="url(#fc5Drop)" stroke="url(#fc5Rim)" stroke-width="1.55" stroke-linejoin="round"/>' +
+        '<path d="M32 5 L23 26 L32 21 L41 26 Z" fill="rgba(255,245,214,0.16)"/>' +
+        '<path d="M21 27 C17.5 34, 17.5 42, 21.5 49" stroke="rgba(255,255,255,0.45)" stroke-width="1.35" stroke-linecap="round"/>' +
+        '<path mask="url(#fc5Mask)" d="M19.5 39 C19.5 33.2, 28 33.2, 32 39 C36 44.8, 44.5 44.8, 44.5 39" stroke="#ffe29a" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<path d="M44.5 39 C44.5 33.2, 36 33.2, 32 39 C28 44.8, 19.5 44.8, 19.5 39" stroke="#c79eff" stroke-width="2.5" stroke-linecap="round"/>' +
+        '<path d="M32 13 V18 M29.5 15.5 H34.5" stroke="#ffe29a" stroke-width="1.25" stroke-linecap="round"/>' +
+        '<circle cx="48" cy="18" r="1.2" fill="#c79eff" opacity="0.85"/><circle cx="15" cy="21" r="1" fill="#ffe29a" opacity="0.85"/>' +
+        '</svg>'
+      );
+    }
+    return escapeHtml(fallbackSymbol || '◇');
+  }
+
   function renderCalloutHtml(block) {
     const tone = escapeHtml(block.tone || 'info');
     const lines = Array.isArray(block.text) ? block.text : [block.text];
@@ -257,7 +374,7 @@
             '<div class="flashcard-inner">' +
             '<div class="flashcard-front">' +
             '<span class="fc-level">' + escapeHtml(fc.level || '') + '</span>' +
-            '<div class="fc-core-orb" aria-hidden="true">' + escapeHtml(fc.symbol || '◇') + '</div>' +
+            '<div class="fc-core-orb" aria-hidden="true">' + getCoreIconSvg(fc.tone, fc.symbol) + '</div>' +
             '<div><h4 class="fc-name">' + formatRichText(fc.name) + '</h4>' +
             '<p class="fc-tagline">' + formatRichText(fc.tagline || '') + '</p></div>' +
             '<span class="fc-flip-hint">↻ Chạm để lật thẻ</span>' +
