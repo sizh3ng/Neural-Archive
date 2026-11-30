@@ -516,7 +516,7 @@
           setTimeout(function () {
             el.body.classList.remove('is-boot-anim');
           }, 2800);
-        }, 200);
+        }, 60);
       });
     }
   });
