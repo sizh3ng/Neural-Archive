@@ -425,7 +425,7 @@ window.WORLDS.ouroboros.timeline2 = {
         {
           type: 'map-explorer',
           title: 'Bản Đồ Lưu Vực 25km — Năm Thứ 10 Tận Thế',
-          hint: 'Chọn khu vực ở cột trái và chuyển các địa danh con bên phải',
+          hint: 'Bản đồ của chế độ Ouroboros và Chronos có sự khác biệt nhất định',
           zones: [
             {
               id: 't2-neweden',
@@ -625,7 +625,10 @@ window.WORLDS.ouroboros.timeline2 = {
                 },
                 {
                   label: 'HAI KÊNH CHÍNH',
-                  text: '**#Sắc-Lệnh-Vòm-Trắng** (ban hành chỉ thị của *Thượng Viện "Thiên Khải"*, hạn ngạch thu gom Tinh hạch và tiến độ lắp đặt *Tháp Thanh Tẩy*) và **#Sàn-Cược-Huyết-Hạch** (cập nhật trực tiếp tỷ lệ đặt cược Tinh hạch cho các trận sinh tử chiến tại *Đấu Trường "Huyết Hạch"*).'
+                  bullets: [
+                    '**#Sắc-Lệnh-Vòm-Trắng:** Ban hành chỉ thị của *Thượng Viện "Thiên Khải"*, hạn ngạch thu gom Tinh hạch và tiến độ lắp đặt *Tháp Thanh Tẩy*.',
+                    '**#Sàn-Cược-Huyết-Hạch:** Cập nhật trực tiếp tỷ lệ đặt cược Tinh hạch cho các trận sinh tử chiến tại *Đấu Trường "Huyết Hạch"*.'
+                  ]
                 }
               ]
             },
@@ -643,7 +646,11 @@ window.WORLDS.ouroboros.timeline2 = {
                 },
                 {
                   label: 'CÁC KÊNH CHÍNH',
-                  text: '**#Radar-Bào-Tử & SOS** (dự báo hướng **Mưa Bào Tử Đỏ**, cảnh báo tọa độ xuất hiện của *Mẫu Thể / Đao Phủ / Nguyên Thể* và phát tín hiệu cầu cứu từ *Rừng Huyết Thực*); **#Sàn-Hạch-Đèn-Đỏ** (cập nhật tỷ giá quy đổi *Tinh hạch* theo giờ, giao dịch *Thuốc Ức Chế*, nước sạch và đấu thầu vũ khí từ *Tổ Hợp Chế Tác "Dây Cót Đen"*); và **#Mật-Tần-Nhà-Kính** (kênh mã hóa yêu cầu vé *Tâm Hạch*, chuyên gửi danh mục mặt hàng **Thẻ Đỏ, Thẻ Tím, Thẻ Đen, Thẻ Trắng** trước giờ đấu giá tại tầng hầm 80m).'
+                  bullets: [
+                    '**#Radar-Bào-Tử & SOS:** Dự báo hướng **Mưa Bào Tử Đỏ**, cảnh báo tọa độ xuất hiện của *Mẫu Thể / Đao Phủ / Nguyên Thể* và phát tín hiệu cầu cứu từ *Rừng Huyết Thực*.',
+                    '**#Sàn-Hạch-Đèn-Đỏ:** Cập nhật tỷ giá quy đổi *Tinh hạch* theo giờ, giao dịch *Thuốc Ức Chế*, nước sạch và đấu thầu vũ khí từ *Tổ Hợp Chế Tác "Dây Cót Đen"*.',
+                    '**#Mật-Tần-Nhà-Kính:** Kênh mã hóa yêu cầu vé *Tâm Hạch*, chuyên gửi danh mục mặt hàng **Thẻ Đỏ, Thẻ Tím, Thẻ Đen, Thẻ Trắng** trước giờ đấu giá tại tầng hầm 80m.'
+                  ]
                 }
               ]
             },

@@ -6,8 +6,7 @@ window.WORLDS.chronos.timeline3 = {
   icon: '☼',
   navTitle: 'Tuyến 3 · Rạng Đông',
   title: 'Rạng Đông Nơi Phế Tích',
-  subtitle: '1.200 Năm Hậu Tận Thế — Solarpunk Yên Bình & Bí Ẩn Cổ Đại',
-  kaomoji: 'ദ്ദിˉ͈̀꒳ˉ͈́ )✧',
+  subtitle: 'Kỷ Nguyên Hậu Tận Thế — Solarpunk Yên Bình & Bí Ẩn Cổ Đại',
   metaChips: [
     { label: 'Mốc thời gian', value: '1.200 năm sau Sóng Dung Hợp · Không đếm ngược' },
     { label: 'Chủng loại', value: 'Chủng Cộng Sinh (Homo Symbiosis)' }
@@ -228,7 +227,7 @@ window.WORLDS.chronos.timeline3 = {
         {
           type: 'map-explorer',
           title: 'Bản Đồ Lưu Vực 25km — Kỷ Nguyên Solarpunk',
-          hint: 'Chọn khu vực ở cột trái và chuyển các địa danh con bên phải',
+          hint: 'Bản đồ của chế độ Ouroboros và Chronos có sự khác biệt nhất định',
           zones: [
             {
               id: 'c3-worldtree',

@@ -7,36 +7,35 @@ window.WORLDS.ouroboros.timeline1 = {
   navTitle: 'Tuyến 1 · Địa Đàng',
   title: 'Khúc Chạng Vạng Nơi Địa Đàng',
   subtitle: 'Kỷ Nguyên Tiền Tận Thế — Biopunk',
-  kaomoji: '( •̀ ω •́ )✧',
   metaChips: [
     { label: 'Mốc thời gian', value: '30 ngày trước Ngày Số 0 (đại dịch bùng phát)' },
-    { label: 'Chủng loại', value: 'Homo Sapiens (Người thường + Bio-Mod)' }
+    { label: 'Chủng loại', value: 'Homo Sapiens (Người thường)' }
   ],
   bannerQuote:
     'Nhiệm Vụ Chính: Điều tra dự án "Thuốc Trường Sinh" tuyệt mật của Tập đoàn Sinh học Aeterna và ngăn chặn thảm họa phát tán virus.',
   subTabs: [
     {
       id: 'society',
-      label: 'Xã hội & Bio-Mod',
+      label: 'Kết cấu xã hội',
       blocks: [
         {
           type: 'callout',
           tone: 'lore',
-          title: 'Bối cảnh Công nghệ Sinh học & Di truyền',
-          text: 'Trong kỷ nguyên này, nhân loại đã vượt qua thời kỳ máy móc cơ khí thô kệch để bước vào đỉnh cao của Công nghệ Sinh học & Di truyền, nhưng lại mục ruỗng bởi sự phân hóa giai cấp tàn khốc giữa Thượng Đô Eden trên cao và Khu Rễ (The Roots) dưới bóng tối.'
+          title: 'Bối cảnh Công nghệ Sinh học - Di truyền',
+          text: 'Trong kỷ nguyên này, nhân loại đã vượt qua thời kỳ máy móc cơ khí thô kệch để bước vào đỉnh cao của Công nghệ Sinh học - Di truyền, nhưng lại mục ruỗng bởi sự phân hóa giai cấp tàn khốc giữa Thượng Đô Eden trên cao và Khu Rễ (The Roots) dưới bóng tối.'
         },
         {
           type: 'cards',
-          title: 'Cấu Trúc Giai Cấp, Công Nghệ & Văn Hóa',
+          title: 'Cấu Trúc Giai Cấp, Công Nghệ, Văn Hóa',
           hint: 'Nhấn vào thẻ để mở hồ sơ chi tiết ↗',
           items: [
             {
               id: 't1-biolink',
               badge: 'ĐỊNH DANH & PHÂN TẦNG',
-              title: 'Vòng Sinh Học Bio-Link & Chỉ số G-Score',
+              title: 'Bio-Link và G-Score',
               summary:
                 'Mọi công dân đều cấy vòng Bio-Link trực tiếp vào mạch máu cổ tay — vừa là căn cước DNA, ví Tín tệ A-Cred, vừa hiển thị Chỉ số Thuần Khiết Gen (G-Score).',
-              kaomoji: '( •̀ ω •́ )✧',
+              kaomoji: '( ꩜ ᯅ ꩜;)⁭',
               popup: {
                 subtitle: 'Hệ thống phân tầng mã gen khắc nghiệt của Aeterna',
                 sections: [
@@ -51,7 +50,7 @@ window.WORLDS.ouroboros.timeline1 = {
                     bullets: [
                       '**Trên 95%:** Nghiễm nhiên thuộc tầng lớp quý tộc thượng đẳng tại Thượng Đô Eden, được hưởng quyền miễn trừ pháp lý.',
                       '**Dưới 80% (tại tầng trên):** Chỉ được mặc đồng phục viền bạc làm hầu cận và luôn sống trong nỗi sợ bị giáng cấp xuống tầng đáy.',
-                      '**Dưới 60%:** Có nguy cơ bị Cục Kiểm Soát Di Truyền & Thanh Lọc đày thẳng xuống Khu Rễ (The Roots).'
+                      '**Dưới 60%:** Có nguy cơ bị Cục Kiểm Soát Di Truyền và Thanh Lọc đày thẳng xuống Khu Rễ (The Roots).'
                     ]
                   }
                 ]
@@ -60,7 +59,7 @@ window.WORLDS.ouroboros.timeline1 = {
             {
               id: 't1-biomod',
               badge: 'CẤY GHÉP MÔ SỐNG',
-              title: 'Hai Phân Cấp Bio-Mod & Đào Thải Mô',
+              title: 'Cơ chế Bio-Mod',
               summary:
                 'Nâng cấp cơ thể bằng cơ quan nuôi cấy nhân tạo, phân chia rõ rệt giữa dòng "Chrysalis" tinh hoa và dòng "Chimera" chợ đen đầy rủi ro.',
               kaomoji: '(｡•́︿•̀｡)',
@@ -76,8 +75,8 @@ window.WORLDS.ouroboros.timeline1 = {
                   {
                     title: 'So sánh 2 phân cấp Bio-Mod',
                     bullets: [
-                      '**Bio-Mod Thượng Đô (Dòng "Chrysalis" — Chuẩn Tinh Hoa):** Nuôi cấy vô trùng từ tế bào gốc tự thân, bề mặt liền mạch hoàn hảo không một vết sẹo, tích hợp mã định danh hợp pháp của Aeterna nên giữ nguyên chỉ số *G-Score*, nhưng đòi hỏi chi phí bảo dưỡng và khí dung dinh dưỡng đắt đỏ.',
-                      '**Bio-Mod Chợ Đen (Dòng "Chimera / Phố Dao Mổ" — Chuẩn Tầng Đáy):** Cắt ghép trực tiếp từ mô cơ, tuyến độc, vảy sừng hoặc mắt sinh vật biến dị. Mang lại uy lực chiến đấu hung bạo, lộ rõ đường gân và vết khâu sinh học dưới da. Mỗi bộ phận cấy lậu làm tụt **10%–25% chỉ số G-Score** khi đi qua các **Trạm Quét Mã DNA** (phải mua thẻ giả *"Rửa Gen"* hoặc đi ống ngầm).'
+                      '**Bio-Mod Thượng Đô (Dòng "Chrysalis"):** Nuôi cấy vô trùng từ tế bào gốc tự thân, bề mặt liền mạch hoàn hảo không một vết sẹo, tích hợp mã định danh hợp pháp của Aeterna nên giữ nguyên chỉ số *G-Score*, nhưng đòi hỏi chi phí bảo dưỡng và khí dung dinh dưỡng đắt đỏ.',
+                      '**Bio-Mod Chợ Đen (Dòng "Chimera"):** Cắt ghép trực tiếp từ mô cơ, tuyến độc, vảy sừng hoặc mắt sinh vật biến dị. Mang lại uy lực chiến đấu hung bạo, lộ rõ đường gân và vết khâu sinh học dưới da. Mỗi bộ phận cấy lậu làm tụt **10%–25% chỉ số G-Score** khi đi qua các **Trạm Quét Mã DNA** (phải mua thẻ giả *"Rửa Gen"* hoặc đi ống ngầm).'
                     ]
                   },
                   {
@@ -124,7 +123,7 @@ window.WORLDS.ouroboros.timeline1 = {
     },
     {
       id: 'economy',
-      label: 'Kinh tế A-Cred',
+      label: 'Kinh tế và Tiền tệ',
       blocks: [
         {
           type: 'ledger',
@@ -185,12 +184,12 @@ window.WORLDS.ouroboros.timeline1 = {
     },
     {
       id: 'map',
-      label: 'Bản đồ 4 Khu vực',
+      label: 'Bản đồ',
       blocks: [
         {
           type: 'map-explorer',
           title: 'Bản Đồ Lưu Vực 25km — Kỷ Nguyên Biopunk',
-          hint: 'Chọn khu vực ở cột trái và chuyển các địa danh con bên phải',
+          hint: 'Bản đồ của chế độ Ouroboros và Chronos có sự khác biệt nhất định',
           zones: [
             {
               id: 't1-eden',
@@ -298,27 +297,13 @@ window.WORLDS.ouroboros.timeline1 = {
                   ]
                 },
                 {
-                  id: 'aet-helios',
-                  tabLabel: 'Khối "Huyết Dương"',
-                  title: '1. Khối Nghiên Cứu Sinh Mệnh "Huyết Dương" (Helios Bio-Division)',
-                  paragraphs: [
-                    'Phụ trách y học thương mại trên mặt đất nhưng ngầm điều hành dự án huyết thanh *Nectar* dưới ngục *Tartarus*.'
-                  ]
-                },
-                {
-                  id: 'aet-eugenics',
-                  tabLabel: 'Cục Thanh Lọc',
-                  title: '2. Cục Kiểm Soát Di Truyền & Thanh Lọc (Eugenics Bureau)',
-                  paragraphs: [
-                    'Quản lý mạng lưới *Bio-Link*, *Trạm Quét Mã DNA* và đội *Vệ Binh Tinh Tuyển*, nắm quyền giáng cấp bất kỳ ai có *G-Score* tụt xuống dưới 60% đày xuống *The Roots*.'
-                  ]
-                },
-                {
-                  id: 'aet-blackops',
-                  tabLabel: 'Ban "Ám Ảnh"',
-                  title: '3. Ban Xử Lý Đặc Nhiệm "Ám Ảnh" (Black-Ops Containment Unit)',
-                  paragraphs: [
-                    'Đơn vị mật chuyên phong tỏa *Hố Sụt Lượng Tử*, săn lùng cá thể trốn thoát dưới cống ngầm và truy sát các thành viên **Người Gác Đêm**.'
+                  id: 'aet-divisions',
+                  tabLabel: 'Ba Phân Cục Quyền Lực',
+                  title: 'Ba Phân Cục Quyền Lực Nội Bộ Aeterna',
+                  bullets: [
+                    '**1. Khối Nghiên Cứu Sinh Mệnh "Huyết Dương" (Helios Bio-Division):** Phụ trách y học thương mại trên mặt đất nhưng ngầm điều hành dự án huyết thanh *Nectar* dưới ngục *Tartarus*.',
+                    '**2. Cục Kiểm Soát Di Truyền & Thanh Lọc (Eugenics Bureau):** Quản lý mạng lưới *Bio-Link*, *Trạm Quét Mã DNA* và đội *Vệ Binh Tinh Tuyển*, nắm quyền giáng cấp bất kỳ ai có *G-Score* tụt xuống dưới 60% đày xuống *The Roots*.',
+                    '**3. Ban Xử Lý Đặc Nhiệm "Ám Ảnh" (Black-Ops Containment Unit):** Đơn vị mật chuyên phong tỏa *Hố Sụt Lượng Tử*, săn lùng cá thể trốn thoát dưới cống ngầm và truy sát các thành viên **Người Gác Đêm**.'
                   ]
                 }
               ]
@@ -364,12 +349,12 @@ window.WORLDS.ouroboros.timeline1 = {
     },
     {
       id: 'network',
-      label: 'Mạng xã hội & Diễn đàn',
+      label: 'Mạng xã hội',
       blocks: [
         {
           type: 'callout',
           tone: 'lore',
-          title: 'Mạng Thần Kinh Quang Học "Bio-Net" (Aether & Mạch Ngầm)',
+          title: 'Mạng Thần Kinh Quang Học "Bio-Net" (Aether & Mycelium)',
           text: 'Công dân truy cập mạng thông qua màn hình Hologram chiếu từ vòng cổ tay *Bio-Link* hoặc hiển thị trực tiếp lên võng mạc *Bio-Mod*, bị phân hóa thành hai tầng mạng đối lập.'
         },
         {
@@ -379,29 +364,39 @@ window.WORLDS.ouroboros.timeline1 = {
           infraItems: [
             {
               id: 'net1-aether',
-              pillLabel: 'Thượng Lưu "AETHER"',
+              pillLabel: 'Aether',
               dotColor: '#ebd082',
               accentColor: '#ebd082',
               badge: 'THƯỢNG ĐÔ EDEN',
-              title: 'Mạng Xã Hội Thượng Lưu "AETHER"',
+              title: 'Mạng Xã Hội Thượng Lưu "Aether"',
               rows: [
                 {
                   label: 'CƠ CHẾ PHÂN QUYỀN MÃ GEN',
-                  text: 'Mọi tài khoản bắt buộc liên kết với mã DNA thật và hiển thị công khai huy hiệu **Chỉ số Thuần Khiết Gen (G-Score)** ngay cạnh tên: `⟡ Hào Quang Bạch Kim | G-Score > 95%` (giới quý tộc và Hội đồng Aeterna — bài đăng luôn được thuật toán ưu tiên đẩy lên đầu và có quyền xóa bài của cấp thấp hơn); `◈ Lam Ngọc | G-Score: 80%–94%` (nhân sự cấp cao, bác sĩ *Chrysalis*, nghệ sĩ); `▫ Bạc Xám | G-Score: 60%–79%` (tầng lớp hầu cận). Cư dân tầng đáy có *G-Score* dưới 60% bị khóa ở chế độ *Khán Giả Câm (Chỉ đọc)*, không có quyền bình luận trừ khi sử dụng chip bẻ khóa lậu.'
+                  text: 'Mọi tài khoản bắt buộc liên kết với mã DNA thật và hiển thị công khai huy hiệu **Chỉ số Thuần Khiết Gen (G-Score)** ngay cạnh tên:',
+                  bullets: [
+                    '`⟡ Hào Quang Bạch Kim | G-Score > 95%`: Giới quý tộc và Hội đồng Aeterna — bài đăng luôn được thuật toán ưu tiên đẩy lên đầu và có quyền xóa bài của cấp thấp hơn.',
+                    '`◈ Lam Ngọc | G-Score: 80%–94%`: Nhân sự cấp cao, bác sĩ *Chrysalis*, nghệ sĩ.',
+                    '`▫ Bạc Xám | G-Score: 60%–79%`: Tầng lớp hầu cận.',
+                    '**G-Score dưới 60%:** Cư dân tầng đáy bị khóa ở chế độ *Khán Giả Câm (Chỉ đọc)*, không có quyền bình luận trừ khi sử dụng chip bẻ khóa lậu.'
+                  ]
                 },
                 {
                   label: 'CÁC KÊNH CHÍNH',
-                  text: '**#Nhật-Ký-Vòm-Trời** (nơi giới thượng lưu phô trương thú cưng *Chimera*, các buổi dạ tiệc ở *Khu Vườn Treo Ambrosia* và các ca trẻ hóa tế bào tại *Chrysalis*); **#Bản-Tin-Aeterna** (kênh thông báo chính thống và lệnh truy nã của *Cục Kiểm Soát Di Truyền*); và **#Hội-Trường-Sinh** (phòng thảo luận kín chỉ dành cho *G-Score ≥ 96%* hoặc có mã mời — nơi giới tinh hoa bí mật bàn luận về thuốc thử nghiệm **Nectar** cùng những phản ứng phụ kỳ lạ).'
+                  bullets: [
+                    '**#Nhật-Ký-Vòm-Trời:** Nơi giới thượng lưu phô trương thú cưng *Chimera*, các buổi dạ tiệc ở *Khu Vườn Treo Ambrosia* và các ca trẻ hóa tế bào tại *Chrysalis*.',
+                    '**#Bản-Tin-Aeterna:** Kênh thông báo chính thống và lệnh truy nã của *Cục Kiểm Soát Di Truyền*.',
+                    '**#Hội-Trường-Sinh:** Phòng thảo luận kín chỉ dành cho *G-Score ≥ 96%* hoặc có mã mời — nơi giới tinh hoa bí mật bàn luận về thuốc thử nghiệm **Nectar** cùng những phản ứng phụ kỳ lạ.'
+                  ]
                 }
               ]
             },
             {
               id: 'net1-mycelium',
-              pillLabel: 'Diễn Đàn "MẠCH NGẦM"',
+              pillLabel: 'Mycelium',
               dotColor: '#6ef3c5',
               accentColor: '#6ef3c5',
               badge: 'TẦNG ĐÁY · THE ROOTS / XỨ NOD',
-              title: 'Diễn Đàn Ngầm "MẠCH NGẦM (The Mycelium)"',
+              title: 'Diễn Đàn Ngầm "The Mycelium (Mạch Ngầm)"',
               rows: [
                 {
                   label: 'CƠ CHẾ ẨN DANH',
@@ -409,14 +404,18 @@ window.WORLDS.ouroboros.timeline1 = {
                 },
                 {
                   label: 'CÁC KÊNH CHÍNH',
-                  text: '**#Bảng-Máu** (sàn giao nhận ủy thác của lính đánh thuê, thám tử tư, tìm người mất tích dưới cống ngầm hoặc treo thưởng ám sát); **#Chợ-Dao-Mổ** (mua bán *Bio-Mod dòng Chimera* tháo xác, *Ống Huyết Thanh Miễn Dịch*, dịch vụ *"Rửa Gen"* và đánh giá các phòng khám *Ripperdoc* tại *Phố Dao Mổ*); **#Tiếng-Thì-Thầm-Khu-Rễ** (diễn đàn chia sẻ lộ trình tuần tra của *Vệ Binh Tinh Tuyển*, cảnh báo nạn bắt cóc của *Băng "Ký Sinh"* và tin đồn về *"Bóng Ma Máu Trắng"*).'
+                  bullets: [
+                    '**#Bảng-Máu:** Sàn giao nhận ủy thác của lính đánh thuê, thám tử tư, tìm người mất tích dưới cống ngầm hoặc treo thưởng ám sát.',
+                    '**#Chợ-Dao-Mổ:** Mua bán *Bio-Mod dòng Chimera* tháo xác, *Ống Huyết Thanh Miễn Dịch*, dịch vụ *"Rửa Gen"* và đánh giá các phòng khám *Ripperdoc* tại *Phố Dao Mổ*.',
+                    '**#Tiếng-Thì-Thầm-Khu-Rễ:** Diễn đàn chia sẻ lộ trình tuần tra của *Vệ Binh Tinh Tuyển*, cảnh báo nạn bắt cóc của *Băng "Ký Sinh"* và tin đồn về *"Bóng Ma Máu Trắng"*.'
+                  ]
                 }
               ]
             }
           ],
           thread: {
             eraFeed: 't1',
-            network: '🌐 DIỄN ĐÀN NGẦM: MẠCH NGẦM',
+            network: '🌐 DIỄN ĐÀN NGẦM: THE MYCELIUM',
             channelLabel: 'Kênh:',
             channel: '#Tiếng-Thì-Thầm-Khu-Rễ',
             author: '@ĐènLồngNấm_04',

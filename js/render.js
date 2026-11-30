@@ -366,24 +366,17 @@
       if (Array.isArray(item.rows) && item.rows.length) {
         pHtml += '<div class="pi-rows">';
         item.rows.forEach(function (r) {
-          pHtml +=
-            '<div class="pi-row">' +
-            (r.label ? '<span class="pi-row-label">' + escapeHtml(r.label) + '</span>' : '') +
-            '<p class="pi-row-text">' + formatRichText(r.text) + '</p>' +
-            '</div>';
-        });
-        pHtml += '</div>';
-      }
-
-      if (Array.isArray(item.compare) && item.compare.length) {
-        pHtml += '<div class="pi-compare">';
-        item.compare.forEach(function (c) {
-          pHtml +=
-            '<div class="pi-compare-card" data-tone="' + escapeHtml(c.tone || 'safe') + '">' +
-            (c.badge ? '<span class="pi-cmp-badge">' + escapeHtml(c.badge) + '</span>' : '') +
-            '<h5 class="pi-cmp-title">' + formatRichText(c.title) + '</h5>' +
-            '<p class="pi-cmp-text">' + formatRichText(c.text) + '</p>' +
-            '</div>';
+          pHtml += '<div class="pi-row">';
+          if (r.label) pHtml += '<span class="pi-row-label">' + escapeHtml(r.label) + '</span>';
+          if (r.text) pHtml += '<p class="pi-row-text">' + formatRichText(r.text) + '</p>';
+          if (Array.isArray(r.bullets)) {
+            pHtml += '<ul class="modal-list"' + (r.text ? ' style="margin-top:0.45rem"' : '') + '>';
+            r.bullets.forEach(function (b) {
+              pHtml += '<li>' + formatRichText(b) + '</li>';
+            });
+            pHtml += '</ul>';
+          }
+          pHtml += '</div>';
         });
         pHtml += '</div>';
       }

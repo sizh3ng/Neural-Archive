@@ -6,7 +6,7 @@ window.WORLDS.ouroboros.timeline3 = {
   icon: '☼',
   navTitle: 'Tuyến 3 · Rạng Đông',
   title: 'Rạng Đông Nơi Phế Tích',
-  subtitle: '1.200 Năm Hậu Tận Thế — Solarpunk',
+  subtitle: 'Kỷ Nguyên Hậu Tận Thế — Solarpunk',
   kaomoji: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
   metaChips: [
     { label: 'Mốc thời gian', value: '1.200 năm sau · 30 ngày trước Giếng Trời (Giai đoạn 2)' },
@@ -228,7 +228,7 @@ window.WORLDS.ouroboros.timeline3 = {
         {
           type: 'map-explorer',
           title: 'Bản Đồ Lưu Vực 25km — Kỷ Nguyên Solarpunk',
-          hint: 'Chọn khu vực ở cột trái và chuyển các địa danh con bên phải',
+          hint: 'Bản đồ của chế độ Ouroboros và Chronos có sự khác biệt nhất định',
           zones: [
             {
               id: 't3-worldtree',
