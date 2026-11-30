@@ -2,7 +2,7 @@
   const TEXT = {
     status: 'ᶻ 𝗓 𐰁 Đang kết nối vào Hệ thống Lưu trữ Hồ sơ Kỷ nguyên...',
     welcome: 'Chào mừng người kết nối đã bước vào kho lưu trữ thực tế ảo. ٩(ˊᗜˋ )و',
-    lead: 'Hệ thống hiện lưu hành 2 giao thức trải nghiệm riêng biệt:',
+    lead: 'Hệ thống hiện lưu hành 2 giao thức trải nghiệm riêng biệt trên cùng một bản đồ:',
     ouroName: 'Ouroboros',
     ouroDesc: ' - Hành trình tìm kiếm manh mối giải mã cốt truyện ẩn trong 30 ngày sinh tử.',
     chroName: 'Chronos',

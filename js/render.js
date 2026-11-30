@@ -54,6 +54,44 @@
     return html;
   }
 
+  function getBranchCoreSvg(branch) {
+    if (branch === 'nurture') {
+      return (
+        '<svg class="sym-core-svg" viewBox="0 0 56 56" fill="none" aria-hidden="true">' +
+        '<defs><radialGradient id="symGradN" cx="40%" cy="32%" r="65%">' +
+        '<stop offset="0%" stop-color="#fde68a" stop-opacity="0.6"/><stop offset="55%" stop-color="#34d399" stop-opacity="0.35"/><stop offset="100%" stop-color="#f9a8d4" stop-opacity="0.22"/>' +
+        '</radialGradient></defs>' +
+        '<path d="M28 7 C38 15, 44 25, 42 36 C40 44, 34 49, 28 49 C22 49, 16 44, 14 36 C12 25, 18 15, 28 7 Z" fill="url(#symGradN)" stroke="#5eead4" stroke-width="1.4"/>' +
+        '<path d="M28 13 V44 M28 24 L20 19 M28 29 L36 23 M28 35 L20 31 M28 39 L35 35" stroke="#d1fae5" stroke-width="1.25" stroke-linecap="round"/>' +
+        '<circle cx="28" cy="28" r="2.2" fill="#fef08a"/>' +
+        '</svg>'
+      );
+    }
+    if (branch === 'memory') {
+      return (
+        '<svg class="sym-core-svg" viewBox="0 0 56 56" fill="none" aria-hidden="true">' +
+        '<defs><radialGradient id="symGradM" cx="42%" cy="35%" r="65%">' +
+        '<stop offset="0%" stop-color="#f8fafc" stop-opacity="0.65"/><stop offset="55%" stop-color="#60a5fa" stop-opacity="0.32"/><stop offset="100%" stop-color="#c084fc" stop-opacity="0.32"/>' +
+        '</radialGradient></defs>' +
+        '<polygon points="28,7 44,18 44,38 28,49 12,38 12,18" fill="url(#symGradM)" stroke="#c7d2fe" stroke-width="1.4" stroke-linejoin="round"/>' +
+        '<circle cx="28" cy="28" r="10" stroke="rgba(224,231,255,0.45)" stroke-width="1" stroke-dasharray="2 3"/>' +
+        '<circle cx="23" cy="23" r="1.5" fill="#ffffff"/><circle cx="33" cy="25" r="1.1" fill="#e0e7ff"/>' +
+        '<circle cx="27" cy="34" r="1.3" fill="#ddd6fe"/><circle cx="32" cy="32" r="0.9" fill="#ffffff"/>' +
+        '</svg>'
+      );
+    }
+    return (
+      '<svg class="sym-core-svg" viewBox="0 0 56 56" fill="none" aria-hidden="true">' +
+      '<defs><linearGradient id="symGradR" x1="10" y1="8" x2="46" y2="48" gradientUnits="userSpaceOnUse">' +
+      '<stop offset="0%" stop-color="#67e8f9"/><stop offset="50%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#a5f3fc"/>' +
+      '</linearGradient></defs>' +
+      '<polygon points="28,6 47,28 28,50 9,28" fill="rgba(103,232,249,0.14)" stroke="url(#symGradR)" stroke-width="1.45" stroke-linejoin="round"/>' +
+      '<path d="M28 14 V42 M16 28 H40 M20 20 L36 36 M36 20 L20 36" stroke="#cffafe" stroke-width="1.15" stroke-linecap="round"/>' +
+      '<polygon points="28,22 34,28 28,34 22,28" fill="rgba(255,255,255,0.35)" stroke="#ffffff" stroke-width="1"/>' +
+      '</svg>'
+    );
+  }
+
   function getCoreIconSvg(tone, fallbackSymbol) {
     if (tone === 'tier1') {
       return (
@@ -1319,6 +1357,419 @@
         });
 
         renderTheoryStage(items[0]);
+        wrapper.appendChild(nav);
+        wrapper.appendChild(stage);
+        target.appendChild(wrapper);
+        return;
+      }
+
+      if (block.type === 'species-codex') {
+        const races = block.races || [];
+        const zombies = block.zombies || [];
+
+        if (block.title) {
+          const header = document.createElement('div');
+          header.className = 'block-header';
+          header.innerHTML =
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '');
+          wrapper.appendChild(header);
+        }
+
+        const modeBar = document.createElement('div');
+        modeBar.className = 'sc-mode-bar';
+        modeBar.innerHTML =
+          '<button type="button" class="sc-mode-btn is-active" data-sc-mode="races">✦ Bốn Nhóm Sinh Tồn</button>' +
+          '<button type="button" class="sc-mode-btn" data-sc-mode="zombies">◈ Bầy Đàn Zombie (5 Chủng)</button>';
+        wrapper.appendChild(modeBar);
+
+        const stage = document.createElement('div');
+        stage.className = 'sc-stage';
+        wrapper.appendChild(stage);
+
+        let activeMode = 'races';
+        if (options && options.focusScMode === 'zombies') {
+          activeMode = 'zombies';
+        }
+
+        function renderRacesAccordion() {
+          let html = '';
+          if (block.racesCallout) {
+            html += renderCalloutHtml(block.racesCallout);
+          }
+          html += '<div class="sc-acc-list" style="margin-top:0.85rem">';
+          races.forEach(function (r, idx) {
+            html += '<article class="sc-acc-card" data-race-tone="' + escapeHtml(r.tone || 'esper') + '" data-race-idx="' + idx + '">';
+            html += '<button type="button" class="sc-acc-trigger" aria-expanded="false">';
+            html += '<div class="sc-acc-head">';
+            if (r.badge) html += '<span class="sc-acc-badge">' + escapeHtml(r.badge) + '</span>';
+            html += '<h4 class="sc-acc-title">' + formatRichText(r.title) + '</h4>';
+            if (r.summary) html += '<p class="sc-acc-summary">' + formatRichText(r.summary) + '</p>';
+            html += '</div>';
+            html += '<span class="sc-acc-pill"><span class="sap-text">Xem chi tiết</span><span class="sc-acc-arrow" aria-hidden="true">▾</span></span>';
+            html += '</button>';
+
+            html += '<div class="sc-acc-collapse"><div class="sc-acc-inner"><div class="sc-acc-body">';
+            (r.sections || []).forEach(function (sec) {
+              html += '<div class="sc-acc-sec">';
+              if (sec.title) html += '<h5 class="sc-acc-sec-title">' + formatRichText(sec.title) + '</h5>';
+              if (Array.isArray(sec.paragraphs)) {
+                sec.paragraphs.forEach(function (p) {
+                  html += '<p class="modal-p">' + formatRichText(p) + '</p>';
+                });
+              }
+              if (Array.isArray(sec.bullets)) {
+                html += '<ul class="modal-list">';
+                sec.bullets.forEach(function (b) {
+                  html += '<li>' + formatRichText(b) + '</li>';
+                });
+                html += '</ul>';
+              }
+              html += '</div>';
+            });
+            html += '</div></div></div>';
+            html += '</article>';
+          });
+          html += '</div>';
+          stage.innerHTML = html;
+
+          const cards = stage.querySelectorAll('.sc-acc-card');
+          cards.forEach(function (card) {
+            const trigger = card.querySelector('.sc-acc-trigger');
+            const labelEl = card.querySelector('.sap-text');
+            if (!trigger) return;
+            trigger.addEventListener('click', function () {
+              const isOpen = card.classList.toggle('is-open');
+              trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+              if (labelEl) labelEl.textContent = isOpen ? 'Thu gọn' : 'Xem chi tiết';
+            });
+          });
+        }
+
+        function renderZombiesHierarchy() {
+          let html = '';
+          if (block.zombiesCallout) {
+            html += renderCalloutHtml(block.zombiesCallout);
+          }
+          html += '<div class="sc-swarm-wrap" style="margin-top:0.9rem">';
+          html += '<div class="sc-swarm-nav">';
+          zombies.forEach(function (z, idx) {
+            const act = idx === 0 ? ' is-active' : '';
+            html +=
+              '<button type="button" class="sc-swarm-btn' + act + '" data-z-idx="' + idx + '">' +
+              '<span class="ssb-role">' + escapeHtml(z.stepRole || '') + '</span>' +
+              '<span class="ssb-name">' + escapeHtml(z.shortName || z.title) + '</span>' +
+              '</button>';
+          });
+          html += '</div>';
+          html += '<div class="sc-swarm-stage" id="scSwarmStage"></div>';
+          html += '</div>';
+          stage.innerHTML = html;
+
+          const swarmStage = stage.querySelector('#scSwarmStage');
+          const zBtns = stage.querySelectorAll('.sc-swarm-btn');
+          let activeZ = 0;
+
+          function fillZombie(z) {
+            if (!z || !swarmStage) return;
+            let zHtml = '<div class="sc-swarm-head">';
+            if (z.badge) zHtml += '<span class="lc-badge">' + escapeHtml(z.badge) + '</span>';
+            zHtml += '<h4 class="sc-swarm-title">' + formatRichText(z.title) + '</h4>';
+            if (z.subtitle) zHtml += '<p class="sc-swarm-sub">' + formatRichText(z.subtitle) + '</p>';
+            zHtml += '</div>';
+
+            zHtml += '<div class="sc-swarm-split">';
+            zHtml += '<div class="sc-swarm-box sc-swarm-box--role">';
+            zHtml += '<span class="sc-swarm-box-label">◈ CHỨC NĂNG TRONG BẦY</span>';
+            zHtml += '<p class="modal-p">' + formatRichText(z.roleText || '') + '</p>';
+            zHtml += '</div>';
+
+            zHtml += '<div class="sc-swarm-box sc-swarm-box--anat">';
+            zHtml += '<span class="sc-swarm-box-label">⚛ ĐẶC ĐIỂM GIẢI PHẪU</span>';
+            if (Array.isArray(z.anatomyBullets)) {
+              zHtml += '<ul class="modal-list">';
+              z.anatomyBullets.forEach(function (b) {
+                zHtml += '<li>' + formatRichText(b) + '</li>';
+              });
+              zHtml += '</ul>';
+            } else if (z.anatomyText) {
+              zHtml += '<p class="modal-p">' + formatRichText(z.anatomyText) + '</p>';
+            }
+            zHtml += '</div>';
+            zHtml += '</div>';
+
+            swarmStage.innerHTML = zHtml;
+          }
+
+          fillZombie(zombies[0]);
+
+          zBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const nextZ = Number(btn.getAttribute('data-z-idx'));
+              if (nextZ === activeZ || !swarmStage) return;
+              activeZ = nextZ;
+              zBtns.forEach(function (b, i) {
+                b.classList.toggle('is-active', i === activeZ);
+              });
+              swarmStage.classList.remove('is-entering');
+              swarmStage.classList.add('is-leaving');
+              setTimeout(function () {
+                fillZombie(zombies[activeZ]);
+                swarmStage.classList.remove('is-leaving');
+                void swarmStage.offsetWidth;
+                swarmStage.classList.add('is-entering');
+              }, 150);
+            });
+          });
+        }
+
+        function renderScStage(mode) {
+          if (mode === 'races') {
+            renderRacesAccordion();
+          } else {
+            renderZombiesHierarchy();
+          }
+        }
+
+        const modeBtns = modeBar.querySelectorAll('.sc-mode-btn');
+        modeBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b.getAttribute('data-sc-mode') === activeMode);
+          b.addEventListener('click', function () {
+            const nextMode = b.getAttribute('data-sc-mode');
+            if (nextMode === activeMode) return;
+            activeMode = nextMode;
+            modeBtns.forEach(function (btn) {
+              btn.classList.toggle('is-active', btn.getAttribute('data-sc-mode') === activeMode);
+            });
+            stage.classList.remove('is-entering');
+            stage.classList.add('is-leaving');
+            setTimeout(function () {
+              renderScStage(activeMode);
+              stage.classList.remove('is-leaving');
+              void stage.offsetWidth;
+              stage.classList.add('is-entering');
+            }, 150);
+          });
+        });
+
+        renderScStage(activeMode);
+        target.appendChild(wrapper);
+        return;
+      }
+
+      if (block.type === 'symbiosis-dossier') {
+        const chapters = block.chapters || [];
+        const branches = block.branches || [];
+        const wrap = document.createElement('div');
+        wrap.className = 'sym-dossier';
+
+        if (chapters.length) {
+          const storyBox = document.createElement('div');
+          storyBox.className = 'sym-story-box';
+          if (block.storyTitle) {
+            storyBox.innerHTML =
+              '<div class="block-header" style="margin-bottom:0">' +
+              '<h3 class="block-title">' + formatRichText(block.storyTitle) + '</h3>' +
+              '<span class="block-hint">Đọc tuần tự 3 chương</span>' +
+              '</div>';
+          }
+
+          const chapNav = document.createElement('div');
+          chapNav.className = 'sym-chapters';
+          const chapPanel = document.createElement('div');
+          chapPanel.className = 'sym-chap-panel';
+          let activeCh = 0;
+
+          function fillChapter(idx) {
+            const ch = chapters[idx];
+            if (!ch) return;
+            let html = '<div class="sym-chap-head">';
+            html += '<h4 class="sym-chap-title">' + formatRichText(ch.title) + '</h4>';
+            if (ch.subtitle) html += '<span class="sym-chap-sub">' + formatRichText(ch.subtitle) + '</span>';
+            html += '</div>';
+            if (Array.isArray(ch.paragraphs)) {
+              ch.paragraphs.forEach(function (p) {
+                html += '<p class="modal-p">' + formatRichText(p) + '</p>';
+              });
+            }
+            if (Array.isArray(ch.bullets)) {
+              html += '<ul class="modal-list">';
+              ch.bullets.forEach(function (b) {
+                html += '<li>' + formatRichText(b) + '</li>';
+              });
+              html += '</ul>';
+            }
+            html +=
+              '<div class="sym-chap-nav">' +
+              '<button type="button" class="li-nav-btn" id="btnSymPrev">◂ Chương trước</button>' +
+              '<button type="button" class="li-nav-btn" id="btnSymNext">Chương tiếp ▸</button>' +
+              '</div>';
+            chapPanel.innerHTML = html;
+
+            const prevBtn = chapPanel.querySelector('#btnSymPrev');
+            const nextBtn = chapPanel.querySelector('#btnSymNext');
+            if (prevBtn) prevBtn.addEventListener('click', function () { switchChap((activeCh - 1 + chapters.length) % chapters.length); });
+            if (nextBtn) nextBtn.addEventListener('click', function () { switchChap((activeCh + 1) % chapters.length); });
+          }
+
+          const chBtns = [];
+          function switchChap(nextIdx) {
+            if (nextIdx === activeCh) return;
+            activeCh = nextIdx;
+            chBtns.forEach(function (b, i) { b.classList.toggle('is-active', i === activeCh); });
+            chapPanel.classList.remove('is-entering');
+            chapPanel.classList.add('is-leaving');
+            setTimeout(function () {
+              fillChapter(activeCh);
+              chapPanel.classList.remove('is-leaving');
+              void chapPanel.offsetWidth;
+              chapPanel.classList.add('is-entering');
+            }, 150);
+          }
+
+          chapters.forEach(function (ch, idx) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'sym-chap-btn' + (idx === 0 ? ' is-active' : '');
+            b.innerHTML =
+              '<span class="scb-num">' + escapeHtml(ch.num || '') + '</span>' +
+              '<span class="scb-title">' + escapeHtml(ch.tabLabel || ch.title) + '</span>';
+            b.addEventListener('click', function () { switchChap(idx); });
+            chBtns.push(b);
+            chapNav.appendChild(b);
+          });
+
+          fillChapter(0);
+          storyBox.appendChild(chapNav);
+          storyBox.appendChild(chapPanel);
+          wrap.appendChild(storyBox);
+        }
+
+        if (branches.length) {
+          const pSection = document.createElement('div');
+          if (block.branchesTitle) {
+            pSection.innerHTML =
+              '<div class="block-header">' +
+              '<h3 class="block-title">' + formatRichText(block.branchesTitle) + '</h3>' +
+              '<span class="block-hint">Chuyển Năng lực ⇄ Lập trường trên từng trụ</span>' +
+              '</div>';
+          }
+          const pillarsGrid = document.createElement('div');
+          pillarsGrid.className = 'sym-pillars';
+
+          branches.forEach(function (br) {
+            const pillar = document.createElement('article');
+            pillar.className = 'sym-pillar';
+            pillar.setAttribute('data-branch', br.tone || 'nurture');
+            pillar.innerHTML =
+              '<div class="sym-pillar-top">' +
+              getBranchCoreSvg(br.tone) +
+              '<span class="sym-p-badge">' + escapeHtml(br.badge || '') + '</span>' +
+              '<h4 class="sym-p-title">' + formatRichText(br.title) + '</h4>' +
+              '<p class="sym-p-colors">' + escapeHtml(br.colors || '') + '</p>' +
+              '</div>' +
+              '<div class="sym-p-tabs">' +
+              '<button type="button" class="sym-p-tab is-active" data-ptab="power">Năng lực</button>' +
+              '<button type="button" class="sym-p-tab" data-ptab="stance">Lập trường</button>' +
+              '</div>' +
+              '<div class="sym-p-body">' + formatRichText(br.powerText || '') + '</div>';
+
+            const tabs = pillar.querySelectorAll('.sym-p-tab');
+            const bodyEl = pillar.querySelector('.sym-p-body');
+            let curMode = 'power';
+            tabs.forEach(function (t) {
+              t.addEventListener('click', function () {
+                const next = t.getAttribute('data-ptab');
+                if (next === curMode) return;
+                curMode = next;
+                tabs.forEach(function (tb) { tb.classList.toggle('is-active', tb.getAttribute('data-ptab') === curMode); });
+                bodyEl.classList.remove('is-entering');
+                bodyEl.classList.add('is-leaving');
+                setTimeout(function () {
+                  bodyEl.innerHTML = formatRichText(curMode === 'power' ? br.powerText : br.stanceText);
+                  bodyEl.classList.remove('is-leaving');
+                  void bodyEl.offsetWidth;
+                  bodyEl.classList.add('is-entering');
+                }, 140);
+              });
+            });
+
+            pillarsGrid.appendChild(pillar);
+          });
+
+          pSection.appendChild(pillarsGrid);
+          wrap.appendChild(pSection);
+        }
+
+        wrapper.appendChild(wrap);
+        target.appendChild(wrapper);
+        return;
+      }
+
+      if (block.type === 'biome-layers') {
+        const layers = block.layers || [];
+        if (!layers.length) return;
+
+        if (block.title) {
+          const header = document.createElement('div');
+          header.className = 'block-header';
+          header.innerHTML =
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '');
+          wrapper.appendChild(header);
+        }
+
+        const nav = document.createElement('div');
+        nav.className = 'biome-nav';
+        const stage = document.createElement('div');
+        stage.className = 'biome-stage';
+        let activeLayer = 0;
+
+        function fillLayer(layer) {
+          let html = '<div class="biome-head">';
+          html += '<h4 class="biome-title">' + formatRichText(layer.title) + '</h4>';
+          if (layer.subtitle) html += '<span class="biome-sub">' + formatRichText(layer.subtitle) + '</span>';
+          html += '</div>';
+          html += '<div class="biome-grid">';
+          (layer.entries || []).forEach(function (en) {
+            html +=
+              '<div class="biome-card">' +
+              '<div class="bc-top">' +
+              (en.icon ? '<span class="bc-icon">' + escapeHtml(en.icon) + '</span>' : '') +
+              (en.badge ? '<span class="bc-badge">' + escapeHtml(en.badge) + '</span>' : '') +
+              '</div>' +
+              '<h5 class="bc-name">' + formatRichText(en.name) + '</h5>' +
+              '<p class="bc-text">' + formatRichText(en.text) + '</p>' +
+              '</div>';
+          });
+          html += '</div>';
+          stage.innerHTML = html;
+        }
+
+        const btns = [];
+        layers.forEach(function (ly, idx) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'biome-btn' + (idx === 0 ? ' is-active' : '');
+          b.innerHTML = '<span>' + escapeHtml(ly.pillLabel || ly.title) + '</span>';
+          b.addEventListener('click', function () {
+            if (idx === activeLayer) return;
+            activeLayer = idx;
+            btns.forEach(function (btn, i) { btn.classList.toggle('is-active', i === activeLayer); });
+            stage.classList.remove('is-entering');
+            stage.classList.add('is-leaving');
+            setTimeout(function () {
+              fillLayer(layers[activeLayer]);
+              stage.classList.remove('is-leaving');
+              void stage.offsetWidth;
+              stage.classList.add('is-entering');
+            }, 150);
+          });
+          btns.push(b);
+          nav.appendChild(b);
+        });
+
+        fillLayer(layers[0]);
         wrapper.appendChild(nav);
         wrapper.appendChild(stage);
         target.appendChild(wrapper);

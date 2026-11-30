@@ -16,128 +16,176 @@ window.WORLDS.ouroboros.timeline2 = {
     'Nhiệm Vụ Chính: Sinh tồn qua địa ngục trần gian, thu thập Nguyên Hạch (Tinh hạch Cấp 5) và tiến lên đỉnh Tàn tích Tháp Aeterna (độ cao 600 mét) để kích hoạt Tháp Thanh Tẩy, xóa sổ virus tận thế.',
   subTabs: [
     {
-      id: 'races',
-      label: '4 Chủng loài',
+      id: 'species',
+      label: 'Chủng loài & Zombie',
       blocks: [
         {
-          type: 'callout',
-          tone: 'warn',
-          title: 'Khí quyển Thời Tận Thế (Năm thứ 10)',
-          text: 'Mười năm sau Ngày Số 0, bầu trời bị che kín bởi mây tro bụi xám xịt và những cơn **Mưa Bào Tử Đỏ** tanh nồng; đêm xuống là cái lạnh cắt da dưới ánh **Cực quang đỏ máu** từ bức xạ Tinh hạch.'
-        },
-        {
-          type: 'cards',
-          title: 'Bốn Nhóm Sinh Tồn Giữa Ranh Giới Đẫm Máu',
-          hint: 'Nhấn vào từng chủng loại để đọc đặc điểm sinh học & văn hóa ↗',
-          items: [
+          type: 'species-codex',
+          title: 'Hệ Sinh Thái Sinh Tồn & Săn Mồi (Năm Thứ 10)',
+          hint: 'Gạt giữa Bốn Nhóm Sinh Tồn và Bầy Đàn Zombie tiến hóa',
+          racesCallout: {
+            tone: 'warn',
+            title: 'Khí quyển Thời Tận Thế (Năm thứ 10)',
+            text: 'Mười năm sau Ngày Số 0, bầu trời bị che kín bởi mây tro bụi xám xịt và những cơn **Mưa Bào Tử Đỏ** tanh nồng; đêm xuống là cái lạnh cắt da dưới ánh **Cực quang đỏ máu** từ bức xạ Tinh hạch.'
+          },
+          zombiesCallout: {
+            tone: 'lore',
+            title: 'Hệ Sinh Thái Săn Mồi Tiến Hóa (Không còn xác thối chậm chạp)',
+            text: 'Zombie thối rữa chậm chạp của những năm đầu đã tuyệt chủng hoàn toàn. Sau 10 năm chọn lọc tự nhiên dưới virus *Nectar*, phần thịt thối đã rụng sạch, chuyển hóa thành các bó cơ-sừng dẻo dai và mạng lưới thần kinh phát quang với vùng tim hoặc hộp sọ luôn tỏa nhiệt ấm nóng. Chúng vận hành như một hệ sinh thái săn mồi có phân công chức năng chặt chẽ.'
+          },
+          races: [
             {
               id: 't2-esper',
+              tone: 'esper',
               badge: 'CHỦNG LOẠI 01',
               title: 'Dị năng giả (Espers)',
               summary:
-                'Giữ nguyên hình dáng con người và thức tỉnh siêu năng lực (nguyên tố, không gian, tâm linh, cường hóa...). Thống trị các pháo đài an toàn.',
-              kaomoji: '( •̀ ω •́ )✧',
-              popup: {
-                subtitle: 'Tầng lớp thống trị kiêu ngạo tại Tân Eden',
-                sections: [
-                  {
-                    title: 'Năng lực & Địa vị',
-                    paragraphs: [
-                      'Giữ nguyên hình dáng con người và thức tỉnh siêu năng lực (nguyên tố, không gian, tâm linh, cường hóa...). Thống trị các pháo đài an toàn với sự kiêu ngạo và đấu đá chính trị.'
-                    ]
-                  },
-                  {
-                    title: 'Cái giá sinh học & Văn hóa',
-                    bullets: [
-                      '**Phản phệ quá tải:** Sử dụng dị năng quá tải sẽ đốt cháy năng lượng Tinh hạch trong máu, làm nổi những đường **vân tinh thể phát sáng nóng rát dưới da**, gây chảy máu mũi/mắt và kích hoạt tiếng gào thét ảo giác từ ký ức chết chóc của viên hạch.',
-                      '**Thú vui thượng lưu:** Giới thượng lưu ở *Vòm Trắng* thường ngâm *Vân Hạch* vào bình để ủ thứ **"Trà Tâm Hạch"** tỏa sóng an thần nhẹ.'
-                    ]
-                  }
-                ]
-              }
+                'Giữ nguyên hình dáng con người và thức tỉnh siêu năng lực (nguyên tố, không gian, tâm linh, cường hóa...). Thống trị các pháo đài an toàn với sự kiêu ngạo và đấu đá chính trị.',
+              sections: [
+                {
+                  title: 'Cái giá sinh học & Văn hóa',
+                  bullets: [
+                    '**Phản phệ quá tải:** Sử dụng dị năng quá tải sẽ đốt cháy năng lượng Tinh hạch trong máu, làm nổi những đường **vân tinh thể phát sáng nóng rát dưới da**, gây chảy máu mũi/mắt và kích hoạt tiếng gào thét ảo giác từ ký ức chết chóc của viên hạch.',
+                    '**Thú vui thượng lưu:** Giới thượng lưu ở *Vòm Trắng* thường ngâm *Vân Hạch* vào bình để ủ thứ **"Trà Tâm Hạch"** tỏa sóng an thần nhẹ.'
+                  ]
+                }
+              ]
             },
             {
               id: 't2-mutant',
+              tone: 'mutant',
               badge: 'CHỦNG LOẠI 02',
               title: 'Người biến dị (Mutants)',
               summary:
-                'Vừa có dị năng vừa mang đặc điểm động vật (tai thú, đuôi, sừng, vảy, cánh...). Thể chất và sức chiến đấu trực diện vượt trội hơn Dị năng giả.',
-              kaomoji: 'Ი︵𐑼',
-              popup: {
-                subtitle: 'Mạnh mẽ bộc trực nhưng bị chi phối bởi bản năng động vật',
-                sections: [
-                  {
-                    title: 'Thể chất & Bản năng theo hệ thú',
-                    paragraphs: [
-                      'Xét về **thể chất, tốc độ hồi phục và sức chiến đấu trực diện thì vượt trội hơn hẳn Dị năng giả**, nhưng lại chịu chi phối mạnh bởi **bản năng động vật, đôi lúc bộc trực, ngây ngô và thuần tính**:'
-                    ],
-                    bullets: [
-                      '**Hệ Mèo / Báo:** Độc lập, kiêu kỳ nhưng dễ bị thu hút bởi đốm sáng hay hơi ấm nơi an toàn.',
-                      '**Hệ Chó / Sói:** Thẳng thắn, không biết nói dối, trung thành bảo vệ đồng đội đến cùng và hay giấu đồ ăn.',
-                      '**Hệ Chim:** Nhạy cảm với gió, thích đậu trên cao sưu tầm vật lấp lánh và yêu tự do.',
-                      '**Hệ Bò sát:** Điềm tĩnh nhưng sợ rét đêm.'
-                    ]
-                  },
-                  {
-                    title: 'Số phận & Bộ Lạc Tự Do',
-                    bullets: [
-                      '**Tại Tân Eden:** Một số dễ bị *Dị năng giả* lừa đeo **Vòng Cổ Kích Điện** làm bia đỡ đạn hoặc bị săn bắt vào *Nhà Kính*; khi bị tổn thương quá giới hạn sẽ rơi vào trạng thái **Cuồng hóa** không phân biệt địch ta.',
-                      '**Bộ Lạc Người Biến Dị Tự Do (Rừng Huyết Thực):** Cực kỳ căm ghét vòng cổ, sống theo luật bầy đàn, thích nhai **"Cỏ Bạc Hà Huyết"** để kìm hãm cơn *Cuồng hóa*, và bày tỏ sự tin cậy hay tán tỉnh bằng cách tặng con mồi tươi hoặc viên Tinh hạch đẹp nhất chứ không biết nói lời hoa mỹ.'
-                    ]
-                  }
-                ]
-              }
+                'Vừa có dị năng vừa biến đổi hình thái động vật (mọc tai thú, đuôi, sừng, vảy, cánh...). Thể chất, tốc độ hồi phục và sức chiến đấu trực diện vượt trội hơn hẳn Dị năng giả.',
+              sections: [
+                {
+                  title: 'Bản năng động vật & Các hệ thú',
+                  paragraphs: [
+                    'Chịu chi phối mạnh bởi **bản năng động vật, đôi lúc bộc trực, ngây ngô và thuần tính**:'
+                  ],
+                  bullets: [
+                    '**Hệ Mèo / Báo:** Độc lập, kiêu kỳ nhưng dễ bị thu hút bởi đốm sáng hay hơi ấm nơi an toàn.',
+                    '**Hệ Chó / Sói:** Thẳng thắn, không biết nói dối, trung thành bảo vệ đồng đội đến cùng và hay giấu đồ ăn.',
+                    '**Hệ Chim:** Nhạy cảm với gió, thích đậu trên cao sưu tầm vật lấp lánh và yêu tự do.',
+                    '**Hệ Bò sát:** Điềm tĩnh nhưng sợ rét đêm.'
+                  ]
+                },
+                {
+                  title: 'Số phận tại Tân Eden & Bộ Lạc Tự Do',
+                  bullets: [
+                    '**Tại Tân Eden:** Một số dễ bị *Dị năng giả* lừa đeo vòng cổ ở *Tân Eden* làm bia đỡ đạn hoặc bị săn bắt vào *Nhà Kính* (và khi bị tổn thương quá giới hạn sẽ rơi vào trạng thái **Cuồng hóa** không phân biệt địch ta).',
+                    '**Các Bộ Lạc Người Biến Dị Tự Do (Rừng Huyết Thực):** Cực kỳ căm ghét vòng cổ, sống theo luật bầy đàn, thích nhai **"Cỏ Bạc Hà Huyết"** để kìm hãm cơn *Cuồng hóa*, và bày tỏ sự tin cậy hay tán tỉnh bằng cách tặng con mồi tươi hoặc viên Tinh hạch đẹp nhất chứ không biết nói lời hoa mỹ.'
+                  ]
+                }
+              ]
             },
             {
               id: 't2-human',
-              badge: 'CHỦNG LOẠI 03',
-              title: 'Người thường ("Thịt Sạch")',
+              tone: 'human',
+              badge: 'CHỦNG LOẠI 03 · "THỊT SẠCH"',
+              title: 'Người thường (Homo Sapiens)',
               summary:
-                'Homo Sapiens không có dị năng cũng không có Tinh hạch, bị chà đạp dưới đáy xã hội nhưng những kẻ sống sót sau 10 năm đều cực kỳ ranh ma.',
-              kaomoji: '(｡•̀ᴗ-)✧',
-              popup: {
-                subtitle: 'Được dân chợ đen gọi là "Thịt Sạch"',
-                sections: [
-                  {
-                    title: 'Sinh tồn bên bờ tuyệt chủng',
-                    bullets: [
-                      'Không có dị năng cũng không có Tinh hạch, bị chà đạp dưới đáy xã hội và đứng bên bờ tuyệt chủng.',
-                      'Những kẻ sống sót sau 10 năm đều cực kỳ ranh ma, uống **"Rượu Tro (Ash-Brew)"** 70 độ để chống rét và rửa vết thương bào tử.',
-                      'Sinh tồn bằng độc dược, bẫy rập, giáp cơ học và vũ khí khảm Tinh hạch chế tác từ *Tổ Hợp Dây Cót Đen*.'
-                    ]
-                  }
-                ]
-              }
+                'Không có dị năng cũng không có Tinh hạch, bị chà đạp dưới đáy xã hội và đứng bên bờ tuyệt chủng — được dân chợ đen gọi là "Thịt Sạch".',
+              sections: [
+                {
+                  title: 'Sinh tồn ranh ma bên bờ tuyệt chủng',
+                  bullets: [
+                    'Những kẻ sống sót sau 10 năm đều cực kỳ ranh ma, uống **"Rượu Tro (Ash-Brew)"** 70 độ để chống rét và rửa vết thương bào tử.',
+                    'Sinh tồn bằng độc dược, bẫy rập, giáp cơ học và vũ khí khảm Tinh hạch chế tác từ *Tổ Hợp Dây Cót Đen*.'
+                  ]
+                }
+              ]
             },
             {
               id: 't2-zombie',
+              tone: 'zombie',
               badge: 'CHỦNG LOẠI 04 · ĐẶC BIỆT',
               title: 'Zombie có ý thức / Bán Nguyên Thể',
               summary:
-                'Ngoại hình gần như người thật với da trắng lạnh như cẩm thạch, mắt đồng tử kép Ouroboros và viên Tinh hạch đập trong lồng ngực tĩnh lặng.',
-              kaomoji: '◈',
-              popup: {
-                subtitle: 'Miễn nhiễm Mưa Bào Tử Đỏ nhưng bị trói bởi Cơn Đói Huyết Thực',
-                sections: [
-                  {
-                    title: 'Sinh lý học & Đặc quyền',
-                    bullets: [
-                      'Giữ ngoại hình gần như người thật với làn da trắng lạnh như cẩm thạch, đôi mắt **đồng tử kép Ouroboros** và viên Tinh hạch đập trong lồng ngực tĩnh lặng.',
-                      'Sở hữu sức mạnh thể chất phi thường cùng **Sóng Não Thống Lĩnh** (nghe thấy nhịp đói khát của bầy đàn từ xa, có thể ra lệnh hoặc xua đuổi *Kẻ Trinh Sát / Thợ Gặt* cấp thấp).',
-                      'Miễn nhiễm 100% với *Mưa Bào Tử Đỏ*, khí độc và thực vật ăn thịt ở *Rừng Huyết Thực*; có thể đi lại tự do giữa bầy xác sống mà không bị tấn công.'
-                    ]
-                  },
-                  {
-                    title: 'Cơ chế Hồi phục & Cơn Đói Huyết Thực',
-                    bullets: [
-                      'Dạ dày đã ngừng hoạt động nên không thể tiêu hóa thức ăn thường hay dùng thuốc y tế của con người.',
-                      'Để tự chữa lành vết thương hoặc nối liền cơ thể bị đứt gãy, buộc phải hấp thụ trực tiếp **Tinh hạch** hoặc uống **máu tươi giàu năng lượng của Dị năng giả / Người biến dị**.',
-                      'Nếu nhịn đói quá lâu hoặc ngửi thấy mùi máu tươi ở cự ly gần, **Cơn Đói Huyết Thực** trỗi dậy làm đồng tử kép Ouroboros rực sáng và tỏa mùi tử khí lạnh lẽo.',
-                      'Phải luôn che giấu thân phận dưới lớp áo choàng/mặt nạ khi vào chợ đen để tránh bị săn làm hàng **"Thẻ Đen"**, đồng thời luôn bị các **Nguyên Thể Cấp 4–5** coi là mục tiêu cần thôn tính Tinh hạch.'
-                    ]
-                  }
-                ]
-              }
+                'Đối với lũ Zombie tiến hóa sau 10 năm, máu thịt và Tinh hạch của Dị năng giả cùng Người biến dị là mồi ngon tuyệt đỉnh.',
+              sections: [
+                {
+                  title: 'Sinh lý học & Đặc quyền',
+                  bullets: [
+                    'Giữ được ngoại hình gần như người thật với làn da trắng lạnh như cẩm thạch, đôi mắt **đồng tử kép Ouroboros** và viên Tinh hạch đập trong lồng ngực tĩnh lặng.',
+                    'Sở hữu sức mạnh thể chất phi thường cùng **Sóng Não Thống Lĩnh** (nghe thấy nhịp đói khát của bầy đàn từ xa, có thể ra lệnh hoặc xua đuổi *Kẻ Trinh Sát / Thợ Gặt* cấp thấp).',
+                    'Miễn nhiễm 100% với *Mưa Bào Tử Đỏ*, khí độc và thực vật ăn thịt ở *Rừng Huyết Thực*; có thể đi lại tự do giữa bầy xác sống mà không bị tấn công.'
+                  ]
+                },
+                {
+                  title: 'Cơ chế Hồi phục & Cơn Đói Huyết Thực',
+                  bullets: [
+                    'Dạ dày đã ngừng hoạt động nên không thể tiêu hóa thức ăn thường hay dùng thuốc y tế của con người. Để tự chữa lành vết thương hoặc nối liền cơ thể bị đứt gãy, họ buộc phải hấp thụ trực tiếp **Tinh hạch** hoặc uống **máu tươi giàu năng lượng của Dị năng giả / Người biến dị**.',
+                    'Nếu nhịn đói quá lâu hoặc ngửi thấy mùi máu tươi ở cự ly gần, **Cơn Đói Huyết Thực** sẽ trỗi dậy làm đồng tử kép Ouroboros rực sáng và tỏa ra mùi tử khí lạnh lẽo.',
+                    'Họ phải luôn che giấu thân phận dưới lớp áo choàng/mặt nạ khi vào chợ đen để tránh bị săn làm hàng **"Thẻ Đen"**, đồng thời luôn bị các **Nguyên Thể Cấp 4–5** coi là mục tiêu cần thôn tính Tinh hạch.'
+                  ]
+                }
+              ]
+            }
+          ],
+          zombies: [
+            {
+              id: 'z-scout',
+              stepRole: '01 · RADAR CẢNH GIỚI',
+              shortName: 'Kẻ Trinh Sát',
+              badge: 'ĐÀI THU ÂM SỐNG',
+              title: '1. Kẻ Trinh Sát (Đài Thu Âm Sống)',
+              subtitle: 'Mắt thần & Còi báo động trên cao của bầy đàn',
+              roleText:
+                '**Hệ thống radar cảnh giới, định vị con mồi từ xa và truyền tin điều phối bầy đàn.** Chúng hầu như không trực tiếp tham chiến cận chiến mà ẩn mình ở các vị trí hiểm yếu trên cao để làm "mắt thần" và "còi báo động" cho toàn bộ khu vực.',
+              anatomyText:
+                'Thân hình gầy guộc, tứ chi dài ngoằng có giác bám sinh học để treo ngược trên vách tường cao hoặc gầm cầu. Đôi mắt đã tiêu biến hoàn toàn; thay vào đó hộp sọ và lồng ngực **nứt toác, nở bung ra như một đóa hoa thịt màu đỏ sẫm**, bên trong có hàng trăm sợi râu thần kinh mảnh như tơ liên tục rung rinh trong gió để "nếm" phân tử mùi máu và bức xạ Tinh hạch của Dị năng giả/Người biến dị từ cách hàng cây số. Ngay khi khóa được tọa độ con mồi, cổ họng chúng phồng to, phát ra luồng sóng âm tần số cao chói tai để dẫn đường cho các chủng săn mồi khác ập tới.'
+            },
+            {
+              id: 'z-harvester',
+              stepRole: '02 · VÂY BẮT SỐNG',
+              shortName: 'Thợ Gặt',
+              badge: 'BẦY SĂN DÂY CÁP',
+              title: '2. Thợ Gặt (Bầy Săn Dây Cáp)',
+              subtitle: 'Lực lượng truy kích tốc độ cao',
+              roleText:
+                '**Lực lượng truy kích tốc độ cao, vây bắt bầy đàn và thu gom "con mồi sống" về tổ.** Nhiệm vụ chính của chúng không phải là xé xác con mồi ngay tại chỗ mà là làm tê liệt, trói chặt và kéo lê những Dị năng giả hoặc Người biến dị còn thở về nộp cho *Mẫu Thể* hoặc các cá thể cấp cao hơn.',
+              anatomyText:
+                'Toàn bộ da ngoài đã bong tróc, phơi bày những bó cơ khô đét, đen nhánh xoắn chặt vào nhau như **dây cáp thép sinh học bện quanh khung xương xám tro**. Chúng di chuyển bằng cả bốn chi với tốc độ kinh hoàng và sự phối hợp ăn ý theo đàn. Từ cổ tay hoặc kẽ xương sườn của Thợ Gặt có thể phóng ra những sợi gân/tơ sinh học có gai ngược cực kỳ dẻo dai dùng để quấn trói, cắt đứt gân cốt và kéo con mồi về hang ổ.'
+            },
+            {
+              id: 'z-broodmother',
+              stepRole: '03 · LÒ ẤP BÀO TỬ',
+              shortName: 'Mẫu Thể',
+              badge: 'PHÁO ĐÀI HẬU CẦN',
+              title: '3. Mẫu Thể (Lò Ấp Bào Tử Di Động)',
+              subtitle: 'Trung tâm hậu cần, cải tạo khí quyển & sinh sản',
+              roleText:
+                '**Pháo đài sinh học di động, trạm ấp nở biến chủng mới, cải tạo môi trường khí quyển và hồi phục cho bầy đàn.** Mẫu Thể đóng vai trò là trung tâm hậu cần và sinh sản: nơi nào Mẫu Thể đi qua, nơi đó bị bao phủ bởi sương độc làm suy yếu con người và cường hóa lũ Zombie.',
+              anatomyText:
+                'Khổng lồ, nặng nề như sự kết hợp giữa quái vật và thực vật ăn thịt. Nửa thân dưới kéo lê những chùm rễ thịt cắm xuống đất để hút chất dinh dưỡng; phần lưng mọc đầy **những túi nang bán trong suốt màu đỏ đục đang phập phồng** (bên trong lớp màng nhầy dùng để giam giữ và đồng hóa xác của các Dị năng giả/Người biến dị mà *Thợ Gặt* kéo về, biến họ thành các *Đao Phủ* mới). Các lỗ khí khổng trên bả vai Mẫu Thể liên tục phun ra những cơn **Mưa Bào Tử Đỏ** làm giảm tầm nhìn, gây ảo giác và tiết dịch sinh học chữa lành vết thương cho các Zombie xung quanh.'
+            },
+            {
+              id: 'z-executioner',
+              stepRole: '04 · ĐỘT KÍCH NẶNG',
+              shortName: 'Đao Phủ',
+              badge: 'CỖ MÁY ĐỒ TỂ',
+              title: '4. Đao Phủ (Cỗ Máy Đồ Tể & Xác Sống Dị Năng)',
+              subtitle: 'Phân hóa hai nhánh cực đoan phá công sự',
+              roleText:
+                '**Lực lượng đột kích hạng nặng, phá vỡ công sự phòng thủ và đồ sát trực diện.** Khi bầy săn gặp phải các đội Dị năng giả mạnh, xe bọc thép hoặc tường chắn kiên cố mà *Thợ Gặt* không thể xuyên thủng, Đao Phủ sẽ được điều tới như những cỗ xe tăng sống để nghiền nát mọi sự kháng cự.',
+              anatomyBullets: [
+                '**Nhánh Cận chiến:** Được bao bọc bởi **lớp giáp sừng trắng đục hoặc gai xương sắc lẹm** dày tới mức đạn súng trường thông thường không thể bắn thủng, hai cánh tay hóa thành lưỡi đao xương khổng lồ.',
+                '**Nhánh Dị năng:** Chính là xác của những Dị năng giả hoặc Người biến dị bị *Mẫu Thể* đồng hóa hoàn tất, trên làn da xám tro nổi chằng chịt **mạch máu phát sáng màu lam/đỏ của Tinh hạch**, vẫn giữ được khả năng phóng tia lửa điện, lửa đen hoặc hình thái biến dị hung bạo lúc còn sống.'
+              ]
+            },
+            {
+              id: 'z-prime',
+              stepRole: '05 · BỘ NÃO CẤP 4–5',
+              shortName: 'Nguyên Thể',
+              badge: 'CHÚA TỂ ĐÊM TRƯỜNG',
+              title: '5. Nguyên Thể (Chúa Tể Đêm Trường — Cấp 4 & 5)',
+              subtitle: 'Đỉnh chuỗi thức ăn & Trí tuệ hoàn chỉnh',
+              roleText:
+                '**Bộ não tối cao (Cấp 4 & Cấp 5), thống lĩnh mạng lưới sóng não toàn vùng và giăng bẫy chiến thuật.** Nguyên Thể nằm ở đỉnh chuỗi thức ăn, có khả năng điều khiển đồng bộ hàng ngàn cá thể từ *Kẻ Trinh Sát* đến *Đao Phủ* như một đạo quân chính quy, thậm chí biết lợi dụng lòng tham Tinh hạch của con người để dụ các đội thợ săn vào chỗ chết.',
+              anatomyText:
+                'Tiến hóa ngược về hình thái nguyên vẹn, đẹp ma mị như người thật không một vết lở loét. Làn da trắng bệch mịn màng như đá cẩm thạch lạnh, đôi mắt mang **đồng tử kép Ouroboros phát sáng đỏ thẫm hoặc tím nhạt**, dưới lớp da ngực trái thấp thoáng ánh sáng ấm áp của viên *Nhãn Hạch / Nguyên Hạch*. Chúng có trí tuệ hoàn chỉnh, biết giao tiếp và đôi khi vô thức lẩm bẩm những mảnh ký ức vụn vỡ từ vòng lặp trước.'
             }
           ]
         }
@@ -365,146 +413,6 @@ window.WORLDS.ouroboros.timeline2 = {
                   text: 'Bắt buộc phải cất vào **túi da Đao Phủ thuộc kín** hoặc **hộp chì cách nhiệt** để triệt tiêu hơi ấm và nhịp bức xạ.'
                 }
               ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      id: 'zombies',
-      label: '5 Nhóm Zombie',
-      blocks: [
-        {
-          type: 'callout',
-          tone: 'lore',
-          title: 'Hệ Sinh Thái Săn Mồi Tiến Hóa (Không còn xác thối chậm chạp)',
-          text: 'Sau 10 năm chọn lọc tự nhiên dưới virus Nectar, phần thịt thối đã rụng sạch, chuyển hóa thành bó cơ-sừng dẻo dai và mạng lưới thần kinh phát quang với vùng tim hoặc hộp sọ luôn tỏa nhiệt ấm nóng.'
-        },
-        {
-          type: 'cards',
-          title: 'Phân Loại 5 Chủng Zombie Theo Chức Năng Sinh Thái',
-          hint: 'Nhấn để xem giải phẫu học chi tiết của từng chủng ↗',
-          items: [
-            {
-              id: 'z-scout',
-              badge: 'RADAR CẢNH GIỚI',
-              title: '1. Kẻ Trinh Sát (Đài Thu Âm Sống)',
-              summary:
-                'Ẩn mình trên cao làm "mắt thần" và "còi báo động", phát hiện mùi máu & Tinh hạch từ cách hàng cây số.',
-              popup: {
-                subtitle: 'Hệ thống radar & điều phối bầy đàn',
-                sections: [
-                  {
-                    title: 'Chức năng trong bầy',
-                    paragraphs: [
-                      '**Hệ thống radar cảnh giới, định vị con mồi từ xa và truyền tin điều phối bầy đàn.** Hầu như không trực tiếp cận chiến mà ẩn mình ở vị trí hiểm yếu trên cao.'
-                    ]
-                  },
-                  {
-                    title: 'Đặc điểm giải phẫu',
-                    paragraphs: [
-                      'Thân hình gầy guộc, tứ chi dài ngoằng có giác bám sinh học để treo ngược trên vách tường cao hoặc gầm cầu. Đôi mắt tiêu biến hoàn toàn; hộp sọ và lồng ngực **nứt toác, nở bung như đóa hoa thịt màu đỏ sẫm**, bên trong có hàng trăm sợi râu thần kinh mảnh liên tục rung rinh để "nếm" mùi máu và bức xạ Tinh hạch từ cách hàng cây số. Khóa được tọa độ sẽ phồng cổ họng phát sóng âm tần số cao chói tai dẫn đường cho cả bầy.'
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              id: 'z-harvester',
-              badge: 'TRUY KÍCH TỐC ĐỘ',
-              title: '2. Thợ Gặt (Bầy Săn Dây Cáp)',
-              summary:
-                'Truy kích bốn chi cực nhanh theo đàn, phóng tơ gai ngược quấn trói kéo "con mồi sống" về tổ.',
-              popup: {
-                subtitle: 'Lực lượng vây bắt con mồi sống',
-                sections: [
-                  {
-                    title: 'Chức năng trong bầy',
-                    paragraphs: [
-                      '**Lực lượng truy kích tốc độ cao, vây bắt bầy đàn và thu gom "con mồi sống" về tổ.** Làm tê liệt, trói chặt và kéo lê Dị năng giả hoặc Người biến dị còn thở về nộp cho *Mẫu Thể*.'
-                    ]
-                  },
-                  {
-                    title: 'Đặc điểm giải phẫu',
-                    paragraphs: [
-                      'Toàn bộ da ngoài bong tróc, phơi bày những bó cơ khô đét đen nhánh xoắn chặt như **dây cáp thép sinh học bện quanh khung xương xám tro**. Di chuyển bốn chi cực nhanh, phối hợp ăn ý theo đàn. Cổ tay và kẽ xương sườn phóng ra sợi gân/tơ sinh học có gai ngược cực kỳ dẻo dai để quấn trói, cắt gân cốt và kéo con mồi.'
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              id: 'z-broodmother',
-              badge: 'PHÁO ĐÀI HẬU CẦN',
-              title: '3. Mẫu Thể (Lò Ấp Bào Tử Di Động)',
-              summary:
-                'Pháo đài sinh học kết hợp thực vật ăn thịt: phun Mưa Bào Tử Đỏ, hồi phục bầy đàn và ấp nở Đao Phủ mới.',
-              popup: {
-                subtitle: 'Trạm ấp nở biến chủng mới & cải tạo khí quyển',
-                sections: [
-                  {
-                    title: 'Chức năng trong bầy',
-                    paragraphs: [
-                      '**Pháo đài sinh học di động, trạm ấp nở biến chủng mới, cải tạo khí quyển và hồi phục cho bầy đàn.** Nơi nào Mẫu Thể đi qua đều bị bao phủ bởi sương độc làm suy yếu con người và cường hóa Zombie.'
-                    ]
-                  },
-                  {
-                    title: 'Đặc điểm giải phẫu',
-                    paragraphs: [
-                      'Khổng lồ, nặng nề như sự kết hợp giữa quái vật và thực vật ăn thịt. Nửa thân dưới kéo lê chùm rễ thịt cắm xuống đất hút dinh dưỡng; phần lưng mọc đầy **túi nang bán trong suốt màu đỏ đục đang phập phồng** (giam giữ và đồng hóa xác do *Thợ Gặt* kéo về thành các *Đao Phủ* mới). Lỗ khí khổng trên bả vai liên tục phun **Mưa Bào Tử Đỏ** gây ảo giác và tiết dịch chữa lành vết thương cho Zombie xung quanh.'
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              id: 'z-executioner',
-              badge: 'ĐỘT KÍCH HẠNG NẶNG',
-              title: '4. Đao Phủ (Đồ Tể & Xác Sống Dị Năng)',
-              summary:
-                'Phân hóa hai nhánh cực đoan: xe tăng sống bọc giáp sừng đao xương, hoặc xác Dị năng giả giữ nguyên năng lực.',
-              popup: {
-                subtitle: 'Lực lượng phá công sự & đồ sát trực diện',
-                sections: [
-                  {
-                    title: 'Chức năng trong bầy',
-                    paragraphs: [
-                      '**Lực lượng đột kích hạng nặng, phá vỡ công sự phòng thủ và đồ sát trực diện** khi bầy săn gặp đội Dị năng giả mạnh, xe bọc thép hoặc tường chắn kiên cố.'
-                    ]
-                  },
-                  {
-                    title: 'Hai nhánh giải phẫu cực đoan',
-                    bullets: [
-                      '**Nhánh Cận chiến:** Bao bọc bởi **lớp giáp sừng trắng đục hoặc gai xương sắc lẹm** dày tới mức đạn súng trường thường không xuyên thủng, hai cánh tay hóa thành lưỡi đao xương khổng lồ.',
-                      '**Nhánh Dị năng:** Chính là xác Dị năng giả hoặc Người biến dị bị *Mẫu Thể* đồng hóa hoàn tất — trên làn da xám tro nổi chằng chịt **mạch máu phát sáng màu lam/đỏ của Tinh hạch**, vẫn giữ khả năng phóng tia lửa điện, lửa đen hoặc hình thái biến dị hung bạo lúc còn sống.'
-                    ]
-                  }
-                ]
-              }
-            },
-            {
-              id: 'z-prime',
-              badge: 'CẤP 4 & 5 · ĐỈNH CHUỖI THỨC ĂN',
-              title: '5. Nguyên Thể (Chúa Tể Đêm Trường)',
-              summary:
-                'Tiến hóa ngược về hình thái đẹp ma mị như người thật, mắt đồng tử kép Ouroboros, thống lĩnh hàng ngàn cá thể.',
-              popup: {
-                subtitle: 'Bộ não tối cao toàn vùng & Trí tuệ hoàn chỉnh',
-                sections: [
-                  {
-                    title: 'Chức năng trong bầy',
-                    paragraphs: [
-                      '**Bộ não tối cao (Cấp 4 & Cấp 5), thống lĩnh mạng lưới sóng não toàn vùng và giăng bẫy chiến thuật.** Điều khiển đồng bộ hàng ngàn cá thể từ *Kẻ Trinh Sát* đến *Đao Phủ* như đạo quân chính quy, thậm chí biết lợi dụng lòng tham Tinh hạch để dụ thợ săn vào chỗ chết.'
-                    ]
-                  },
-                  {
-                    title: 'Đặc điểm giải phẫu',
-                    paragraphs: [
-                      'Tiến hóa ngược về hình thái nguyên vẹn, đẹp ma mị như người thật không một vết lở loét. Da trắng bệch mịn màng như đá cẩm thạch lạnh, đôi mắt mang **đồng tử kép Ouroboros phát sáng đỏ thẫm hoặc tím nhạt**, dưới da ngực trái thấp thoáng ánh sáng ấm áp của viên *Nhãn Hạch / Nguyên Hạch*. Có trí tuệ hoàn chỉnh, biết giao tiếp và đôi khi vô thức lẩm bẩm những mảnh ký ức vụn vỡ từ vòng lặp trước.'
-                    ]
-                  }
-                ]
-              }
             }
           ]
         }
