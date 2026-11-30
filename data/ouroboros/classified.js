@@ -4,7 +4,7 @@ window.WORLDS.ouroboros.classified = {
   id: 'classified',
   theme: 'classified',
   icon: '◈',
-  navTitle: 'V. Lưu Trữ Tối Cao',
+  navTitle: 'Lưu Trữ Tối Cao',
   title: 'Hồ Sơ Giải Mã Toàn Diện: Cấu Trúc "OUROBOROS"',
   subtitle: 'Cơ sở Vật lý Lượng tử, Hai Vòng Lặp Đồng Tâm & Hệ thống Đa Kết Cục',
   kaomoji: '(✧ω✧)',

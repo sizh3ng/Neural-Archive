@@ -300,6 +300,43 @@
     return html;
   }
 
+  function attachSwipeTrack(barEl) {
+    if (!barEl || !barEl.parentNode) return;
+    const track = document.createElement('div');
+    track.className = 'swipe-track';
+    track.hidden = true;
+    const thumb = document.createElement('div');
+    thumb.className = 'swipe-thumb';
+    track.appendChild(thumb);
+    barEl.insertAdjacentElement('afterend', track);
+
+    function syncTrack() {
+      const cw = barEl.clientWidth;
+      const sw = barEl.scrollWidth;
+      if (cw <= 0 || sw <= cw + 4) {
+        track.hidden = true;
+        barEl.classList.remove('has-swipe-track');
+        return;
+      }
+      track.hidden = false;
+      barEl.classList.add('has-swipe-track');
+      const ratio = cw / sw;
+      const thumbPct = Math.max(ratio * 100, 18);
+      const maxScroll = sw - cw;
+      const progress = maxScroll > 0 ? barEl.scrollLeft / maxScroll : 0;
+      thumb.style.width = thumbPct + '%';
+      thumb.style.left = (progress * (100 - thumbPct)) + '%';
+    }
+
+    barEl.addEventListener('scroll', syncTrack, { passive: true });
+    window.addEventListener('resize', syncTrack);
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(syncTrack);
+      ro.observe(barEl);
+    }
+    requestAnimationFrame(syncTrack);
+  }
+
   function mountPillInspector(targetNode, items) {
     const pillsBar = document.createElement('div');
     pillsBar.className = 'pi-pills-bar';
@@ -392,6 +429,7 @@
 
     fillPanel(items[0]);
     targetNode.appendChild(pillsBar);
+    attachSwipeTrack(pillsBar);
     targetNode.appendChild(panel);
   }
 
@@ -675,6 +713,7 @@
           inspector.innerHTML = html;
 
           const spotBtns = inspector.querySelectorAll('.mi-spot-btn');
+          attachSwipeTrack(inspector.querySelector('.mi-spots-bar'));
           const spotPanel = inspector.querySelector('#miSpotPanel');
           spotBtns.forEach(function (btn) {
             btn.addEventListener('click', function () {
@@ -952,6 +991,7 @@
           stage.innerHTML = html;
 
           if (Array.isArray(item.branches) && item.branches.length) {
+            attachSwipeTrack(stage.querySelector('.end-branches-bar'));
             const brBtns = stage.querySelectorAll('.end-branch-btn');
             const brPanel = stage.querySelector('#endBranchPanel');
             let activeBrIdx = 0;
@@ -1297,6 +1337,7 @@
 
           if (Array.isArray(item.steps) && item.steps.length) {
             const chainBar = stage.querySelector('#phyChainBar');
+            attachSwipeTrack(chainBar);
             const chainContent = stage.querySelector('#phyChainContent');
             const toggleAllBtn = stage.querySelector('#btnPhyShowAll');
             const stepBtns = stage.querySelectorAll('.phy-step-pill');
@@ -1811,6 +1852,7 @@
 
         fillLayer(layers[0]);
         wrapper.appendChild(nav);
+        attachSwipeTrack(nav);
         wrapper.appendChild(stage);
         target.appendChild(wrapper);
         return;
@@ -2268,6 +2310,7 @@
       renderBlocksInto(panel, activeSub.blocks || [], options);
     }
 
+    attachSwipeTrack(container.querySelector('.subtabs-bar'));
     const tabBtns = container.querySelectorAll('.subtab-btn');
     tabBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
