@@ -791,6 +791,540 @@
         return;
       }
 
+      if (block.type === 'endings-showcase') {
+        const items = block.items || [];
+        if (!items.length) return;
+
+        if (block.title) {
+          const header = document.createElement('div');
+          header.className = 'block-header';
+          header.innerHTML =
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '');
+          wrapper.appendChild(header);
+        }
+
+        const stepper = document.createElement('div');
+        stepper.className = 'end-stepper';
+
+        const stage = document.createElement('div');
+        stage.className = 'end-stage';
+
+        let activeIdx = 0;
+
+        function renderEndingStage(item) {
+          stage.setAttribute('data-end-tone', item.tone || 'bad');
+
+          let html = '<div class="end-head">';
+          html += '<div class="end-badges">';
+          if (item.badge) html += '<span class="end-badge">' + escapeHtml(item.badge) + '</span>';
+          if (item.subtitle) html += '<span class="end-subtag">' + formatRichText(item.subtitle) + '</span>';
+          html += '</div>';
+          html += '<h4 class="end-title">' + formatRichText(item.title) + '</h4>';
+          html += '</div>';
+
+          if (Array.isArray(item.branches) && item.branches.length) {
+            if (item.condition) {
+              html +=
+                '<div class="end-box end-box--full">' +
+                '<span class="end-box-label">✦ ĐIỀU KIỆN MỞ KHÓA</span>' +
+                '<p class="end-box-text">' + formatRichText(item.condition) + '</p>' +
+                '</div>';
+            }
+            html += '<div class="end-branches-wrap">';
+            html += '<div class="end-branches-bar">';
+            item.branches.forEach(function (br, bIdx) {
+              const act = bIdx === 0 ? ' is-active' : '';
+              html +=
+                '<button type="button" class="end-branch-btn' + act + '" data-br-idx="' + bIdx + '">' +
+                escapeHtml(br.tabLabel) +
+                '</button>';
+            });
+            html += '</div>';
+            const firstBr = item.branches[0];
+            html +=
+              '<div class="end-branch-panel" id="endBranchPanel">' +
+              '<h5 class="end-branch-title">' + formatRichText(firstBr.title) + '</h5>' +
+              '<p class="end-branch-text">' + formatRichText(firstBr.text) + '</p>' +
+              '</div>';
+            html += '</div>';
+          } else {
+            html += '<div class="end-split">';
+            if (item.condition) {
+              html +=
+                '<div class="end-box">' +
+                '<span class="end-box-label">✦ ĐIỀU KIỆN KÍCH HOẠT</span>' +
+                '<p class="end-box-text">' + formatRichText(item.condition) + '</p>' +
+                '</div>';
+            }
+            if (item.consequence) {
+              html +=
+                '<div class="end-box">' +
+                '<span class="end-box-label">◈ HỆ QUẢ LỊCH SỬ</span>' +
+                '<p class="end-box-text">' + formatRichText(item.consequence) + '</p>' +
+                '</div>';
+            }
+            html += '</div>';
+          }
+
+          stage.innerHTML = html;
+
+          if (Array.isArray(item.branches) && item.branches.length) {
+            const brBtns = stage.querySelectorAll('.end-branch-btn');
+            const brPanel = stage.querySelector('#endBranchPanel');
+            let activeBrIdx = 0;
+            brBtns.forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                const nextBr = Number(btn.getAttribute('data-br-idx'));
+                if (nextBr === activeBrIdx || !brPanel) return;
+                activeBrIdx = nextBr;
+                brBtns.forEach(function (b, i) {
+                  b.classList.toggle('is-active', i === activeBrIdx);
+                });
+                brPanel.classList.remove('is-entering');
+                brPanel.classList.add('is-leaving');
+                setTimeout(function () {
+                  const targetBr = item.branches[activeBrIdx];
+                  brPanel.innerHTML =
+                    '<h5 class="end-branch-title">' + formatRichText(targetBr.title) + '</h5>' +
+                    '<p class="end-branch-text">' + formatRichText(targetBr.text) + '</p>';
+                  brPanel.classList.remove('is-leaving');
+                  void brPanel.offsetWidth;
+                  brPanel.classList.add('is-entering');
+                }, 140);
+              });
+            });
+          }
+        }
+
+        const stepBtns = [];
+        items.forEach(function (it, idx) {
+          if (idx > 0) {
+            const arr = document.createElement('span');
+            arr.className = 'end-step-arrow';
+            arr.setAttribute('aria-hidden', 'true');
+            arr.textContent = '▸';
+            stepper.appendChild(arr);
+          }
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'end-step-btn' + (idx === 0 ? ' is-active' : '');
+          btn.setAttribute('data-end-tone', it.tone || 'bad');
+          btn.innerHTML =
+            '<span class="end-step-num">' + escapeHtml(it.stepNum || '') + '</span>' +
+            '<span class="end-step-label">' + escapeHtml(it.stepLabel || it.title) + '</span>';
+
+          btn.addEventListener('click', function () {
+            if (idx === activeIdx) return;
+            activeIdx = idx;
+            stepBtns.forEach(function (b, i) {
+              b.classList.toggle('is-active', i === activeIdx);
+            });
+            stage.classList.remove('is-entering');
+            stage.classList.add('is-leaving');
+            setTimeout(function () {
+              renderEndingStage(items[activeIdx]);
+              stage.classList.remove('is-leaving');
+              void stage.offsetWidth;
+              stage.classList.add('is-entering');
+            }, 150);
+          });
+
+          stepBtns.push(btn);
+          stepper.appendChild(btn);
+        });
+
+        renderEndingStage(items[0]);
+        wrapper.appendChild(stepper);
+        wrapper.appendChild(stage);
+        target.appendChild(wrapper);
+        return;
+      }
+
+      if (block.type === 'concentric-loops') {
+        const nodes = block.nodes || [];
+        if (!nodes.length) return;
+
+        if (block.title) {
+          const header = document.createElement('div');
+          header.className = 'block-header';
+          header.innerHTML =
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '');
+          wrapper.appendChild(header);
+        }
+
+        const layout = document.createElement('div');
+        layout.className = 'loop-layout';
+
+        const stageBox = document.createElement('div');
+        stageBox.className = 'loop-stage-box';
+
+        const astrolabe = document.createElement('div');
+        astrolabe.className = 'loop-astrolabe';
+        astrolabe.innerHTML =
+          '<svg class="loop-svg" viewBox="0 0 360 360" fill="none" aria-hidden="true">' +
+          '<circle class="loop-ring-spin" cx="180" cy="180" r="146" stroke="rgba(255,226,154,0.22)" stroke-width="1" stroke-dasharray="6 8"/>' +
+          '<circle cx="180" cy="180" r="138" stroke="rgba(255,226,154,0.44)" stroke-width="1.5"/>' +
+          '<circle class="loop-ring-spin--rev" cx="180" cy="180" r="84" stroke="rgba(116,232,255,0.24)" stroke-width="1" stroke-dasharray="4 6"/>' +
+          '<circle cx="180" cy="180" r="76" stroke="rgba(116,232,255,0.48)" stroke-width="1.5"/>' +
+          '<path d="M180 22 V338 M22 180 H338" stroke="rgba(164,186,224,0.09)" stroke-width="1"/>' +
+          '</svg>' +
+          '<div class="loop-center-core" aria-hidden="true">' +
+          '<span class="lcc-inf">∞</span>' +
+          '<span class="lcc-sub">G.A.I.A</span>' +
+          '</div>';
+
+        const inspector = document.createElement('div');
+        inspector.className = 'loop-inspector';
+
+        let activeIdx = 0;
+
+        function buildLoopBody(node) {
+          let html = '<div class="loop-inspector-inner" id="loopInspectorInner">';
+          html += '<div class="li-head">';
+          html += '<div class="li-badges">';
+          html += '<span class="li-ring-tag">' + escapeHtml(node.ringLabel || '') + '</span>';
+          html += '<span class="li-step-count">' + escapeHtml(node.stepMeta || '') + '</span>';
+          html += '</div>';
+          html += '<h4 class="li-title">' + formatRichText(node.title) + '</h4>';
+          if (node.subtitle) html += '<p class="li-subtitle">' + formatRichText(node.subtitle) + '</p>';
+          html += '</div>';
+
+          html += '<div class="li-body">';
+          (node.sections || []).forEach(function (sec) {
+            if (sec.title) html += '<h5 class="modal-section-title">' + formatRichText(sec.title) + '</h5>';
+            if (Array.isArray(sec.paragraphs)) {
+              sec.paragraphs.forEach(function (p) {
+                html += '<p class="modal-p">' + formatRichText(p) + '</p>';
+              });
+            }
+            if (Array.isArray(sec.bullets)) {
+              html += '<ul class="modal-list">';
+              sec.bullets.forEach(function (b) {
+                html += '<li>' + formatRichText(b) + '</li>';
+              });
+              html += '</ul>';
+            }
+          });
+          html += '</div>';
+
+          html +=
+            '<div class="li-nav">' +
+            '<button type="button" class="li-nav-btn" id="btnLoopPrev">◂ Điểm trước</button>' +
+            '<button type="button" class="li-nav-btn" id="btnLoopNext">Đi tiếp vòng lặp ▸</button>' +
+            '</div>';
+          html += '</div>';
+          return html;
+        }
+
+        function updateLoopInspector(idx) {
+          const node = nodes[idx];
+          inspector.setAttribute('data-ring', node.ring || 'inner');
+          inspector.innerHTML = buildLoopBody(node);
+
+          const prevBtn = inspector.querySelector('#btnLoopPrev');
+          const nextBtn = inspector.querySelector('#btnLoopNext');
+          if (prevBtn) {
+            prevBtn.addEventListener('click', function () {
+              switchToNode((activeIdx - 1 + nodes.length) % nodes.length);
+            });
+          }
+          if (nextBtn) {
+            nextBtn.addEventListener('click', function () {
+              switchToNode((activeIdx + 1) % nodes.length);
+            });
+          }
+        }
+
+        const nodeBtns = [];
+        function switchToNode(nextIdx) {
+          if (nextIdx === activeIdx) return;
+          activeIdx = nextIdx;
+          nodeBtns.forEach(function (b, i) {
+            b.classList.toggle('is-active', i === activeIdx);
+          });
+          const inner = inspector.querySelector('#loopInspectorInner');
+          if (inner) {
+            inner.classList.remove('is-entering');
+            inner.classList.add('is-leaving');
+            setTimeout(function () {
+              updateLoopInspector(activeIdx);
+              const nextInner = inspector.querySelector('#loopInspectorInner');
+              if (nextInner) {
+                void nextInner.offsetWidth;
+                nextInner.classList.add('is-entering');
+              }
+            }, 150);
+          } else {
+            updateLoopInspector(activeIdx);
+          }
+        }
+
+        nodes.forEach(function (n, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'loop-node' + (idx === 0 ? ' is-active' : '');
+          btn.setAttribute('data-ring', n.ring || 'inner');
+          btn.setAttribute('data-tag-pos', n.tagPos || 'bottom');
+          btn.style.left = n.x + '%';
+          btn.style.top = n.y + '%';
+          btn.innerHTML =
+            '<span class="ln-code">' + escapeHtml(n.code) + '</span>' +
+            '<span class="ln-tag">' + escapeHtml(n.shortLabel) + '</span>';
+
+          btn.addEventListener('click', function () {
+            switchToNode(idx);
+          });
+
+          nodeBtns.push(btn);
+          astrolabe.appendChild(btn);
+        });
+
+        const legend = document.createElement('div');
+        legend.className = 'loop-legend';
+        legend.innerHTML =
+          '<span class="ll-item"><span class="ll-dot ll-dot--inner"></span>Vòng Trong: Nội Hoàn</span>' +
+          '<span class="ll-item"><span class="ll-dot ll-dot--outer"></span>Vòng Ngoài: Ngoại Hoàn</span>';
+
+        stageBox.appendChild(astrolabe);
+        stageBox.appendChild(legend);
+        updateLoopInspector(0);
+
+        layout.appendChild(stageBox);
+        layout.appendChild(inspector);
+        wrapper.appendChild(layout);
+        target.appendChild(wrapper);
+        return;
+      }
+
+      if (block.type === 'physics-lab') {
+        const items = block.items || [];
+        if (!items.length) return;
+
+        if (block.title) {
+          const header = document.createElement('div');
+          header.className = 'block-header';
+          header.innerHTML =
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '');
+          wrapper.appendChild(header);
+        }
+
+        const nav = document.createElement('div');
+        nav.className = 'phy-nav';
+
+        const stage = document.createElement('div');
+        stage.className = 'phy-stage';
+
+        let activeIdx = 0;
+
+        function renderTheoryStage(item) {
+          let html = '<div class="phy-head">';
+          html += '<div class="phy-head-top">';
+          html += '<span class="phy-hero-formula">' + escapeHtml(item.formula || '') + '</span>';
+          if (item.subtitle) html += '<span class="phy-subtitle">' + formatRichText(item.subtitle) + '</span>';
+          html += '</div>';
+          html += '<h4 class="phy-title">' + formatRichText(item.title) + '</h4>';
+          html += '</div>';
+
+          html += '<div class="phy-split">';
+
+          // Vế trái: Cơ sở lý thuyết
+          html += '<div class="phy-card phy-card--theory">';
+          html += '<span class="phy-card-label">⚛ ' + escapeHtml((item.theory && item.theory.label) || 'CƠ SỞ LÝ THUYẾT') + '</span>';
+          if (item.theory && item.theory.heading) {
+            html += '<h5 class="phy-card-heading">' + formatRichText(item.theory.heading) + '</h5>';
+          }
+          if (item.theory && Array.isArray(item.theory.paragraphs)) {
+            item.theory.paragraphs.forEach(function (p) {
+              html += '<p class="modal-p">' + formatRichText(p) + '</p>';
+            });
+          }
+          if (item.theory && Array.isArray(item.theory.bullets)) {
+            html += '<ul class="modal-list">';
+            item.theory.bullets.forEach(function (b) {
+              html += '<li>' + formatRichText(b) + '</li>';
+            });
+            html += '</ul>';
+          }
+          html += '</div>';
+
+          // Vế dưới: Ứng dụng cốt truyện (bấm để xổ xuống mượt mà)
+          html += '<div class="phy-app-card" id="phyAppCard">';
+          html += '<button type="button" class="phy-app-trigger" id="btnPhyAppToggle" aria-expanded="false">';
+          html += '<div class="phy-app-head">';
+          html += '<span class="phy-card-label">◈ ' + escapeHtml((item.application && item.application.label) || 'ỨNG DỤNG VÀO OUROBOROS') + '</span>';
+          if (item.application && item.application.heading) {
+            html += '<h5 class="phy-card-heading">' + formatRichText(item.application.heading) + '</h5>';
+          }
+          html += '</div>';
+          html += '<span class="phy-app-pill"><span class="pap-text">Xem phân tích</span><span class="phy-app-arrow" aria-hidden="true">▾</span></span>';
+          html += '</button>';
+
+          html += '<div class="phy-app-collapse"><div class="phy-app-inner"><div class="phy-app-body">';
+          if (item.application && Array.isArray(item.application.paragraphs)) {
+            item.application.paragraphs.forEach(function (p) {
+              html += '<p class="modal-p">' + formatRichText(p) + '</p>';
+            });
+          }
+          if (item.application && Array.isArray(item.application.bullets)) {
+            html += '<ul class="modal-list">';
+            item.application.bullets.forEach(function (b) {
+              html += '<li>' + formatRichText(b) + '</li>';
+            });
+            html += '</ul>';
+          }
+          html += '</div></div></div>';
+          html += '</div>';
+
+          html += '</div>';
+
+          // Dây chuyền 5 bước cho Lý thuyết 04
+          if (Array.isArray(item.steps) && item.steps.length) {
+            html += '<div class="phy-chain-wrap" id="phyChainWrap">';
+            html += '<div class="phy-chain-top">';
+            html += '<span class="phy-chain-title">' + escapeHtml(item.stepsTitle || 'CƠ CHẾ VẬN HÀNH') + '</span>';
+            html += '<button type="button" class="phy-chain-toggle" id="btnPhyShowAll">☰ Hiện cả 5 bước</button>';
+            html += '</div>';
+            html += '<div class="phy-chain-bar" id="phyChainBar">';
+            item.steps.forEach(function (st, sIdx) {
+              if (sIdx > 0) html += '<span class="phy-step-arrow" aria-hidden="true">▸</span>';
+              html +=
+                '<button type="button" class="phy-step-pill' + (sIdx === 0 ? ' is-active' : '') + '" data-step-idx="' + sIdx + '">' +
+                escapeHtml(st.pillLabel) +
+                '</button>';
+            });
+            html += '</div>';
+            html += '<div id="phyChainContent"></div>';
+            html += '</div>';
+          }
+
+          stage.innerHTML = html;
+
+          const appCard = stage.querySelector('#phyAppCard');
+          const appToggleBtn = stage.querySelector('#btnPhyAppToggle');
+          if (appCard && appToggleBtn) {
+            const pillText = appToggleBtn.querySelector('.pap-text');
+            appToggleBtn.addEventListener('click', function () {
+              const isOpen = appCard.classList.toggle('is-open');
+              appToggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+              if (pillText) {
+                pillText.textContent = isOpen ? 'Thu gọn' : 'Xem phân tích';
+              }
+            });
+          }
+
+          if (Array.isArray(item.steps) && item.steps.length) {
+            const chainBar = stage.querySelector('#phyChainBar');
+            const chainContent = stage.querySelector('#phyChainContent');
+            const toggleAllBtn = stage.querySelector('#btnPhyShowAll');
+            const stepBtns = stage.querySelectorAll('.phy-step-pill');
+            let activeStep = 0;
+            let showAll = false;
+
+            function renderSingleStep(sIdx) {
+              const st = item.steps[sIdx];
+              chainContent.innerHTML =
+                '<div class="phy-step-panel" id="phyStepPanel">' +
+                '<h5 class="phy-step-name">' + formatRichText(st.title) + '</h5>' +
+                '<p class="modal-p">' + formatRichText(st.text) + '</p>' +
+                '</div>';
+            }
+
+            function renderAllSteps() {
+              let allHtml = '<div class="phy-chain-all">';
+              item.steps.forEach(function (st) {
+                allHtml +=
+                  '<div class="phy-step-panel">' +
+                  '<h5 class="phy-step-name">' + formatRichText(st.title) + '</h5>' +
+                  '<p class="modal-p">' + formatRichText(st.text) + '</p>' +
+                  '</div>';
+              });
+              allHtml += '</div>';
+              chainContent.innerHTML = allHtml;
+            }
+
+            renderSingleStep(0);
+
+            stepBtns.forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                const nextStep = Number(btn.getAttribute('data-step-idx'));
+                if (nextStep === activeStep || showAll) return;
+                activeStep = nextStep;
+                stepBtns.forEach(function (b) {
+                  b.classList.toggle('is-active', Number(b.getAttribute('data-step-idx')) === activeStep);
+                });
+                const panel = chainContent.querySelector('#phyStepPanel');
+                if (panel) {
+                  panel.classList.remove('is-entering');
+                  panel.classList.add('is-leaving');
+                  setTimeout(function () {
+                    renderSingleStep(activeStep);
+                    const nextP = chainContent.querySelector('#phyStepPanel');
+                    if (nextP) {
+                      void nextP.offsetWidth;
+                      nextP.classList.add('is-entering');
+                    }
+                  }, 140);
+                } else {
+                  renderSingleStep(activeStep);
+                }
+              });
+            });
+
+            if (toggleAllBtn) {
+              toggleAllBtn.addEventListener('click', function () {
+                showAll = !showAll;
+                chainBar.hidden = showAll;
+                toggleAllBtn.textContent = showAll ? '◈ Thu gọn theo từng bước' : '☰ Hiện cả 5 bước';
+                if (showAll) {
+                  renderAllSteps();
+                } else {
+                  renderSingleStep(activeStep);
+                }
+              });
+            }
+          }
+        }
+
+        const navBtns = [];
+        items.forEach(function (item, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'phy-btn' + (idx === 0 ? ' is-active' : '');
+          btn.innerHTML =
+            '<span class="phy-formula">' + escapeHtml(item.formula || '') + '</span>' +
+            '<span class="phy-btn-title">' + escapeHtml(item.navLabel || item.title) + '</span>';
+
+          btn.addEventListener('click', function () {
+            if (idx === activeIdx) return;
+            activeIdx = idx;
+            navBtns.forEach(function (b, i) {
+              b.classList.toggle('is-active', i === activeIdx);
+            });
+            stage.classList.remove('is-entering');
+            stage.classList.add('is-leaving');
+            setTimeout(function () {
+              renderTheoryStage(items[activeIdx]);
+              stage.classList.remove('is-leaving');
+              void stage.offsetWidth;
+              stage.classList.add('is-entering');
+            }, 150);
+          });
+
+          navBtns.push(btn);
+          nav.appendChild(btn);
+        });
+
+        renderTheoryStage(items[0]);
+        wrapper.appendChild(nav);
+        wrapper.appendChild(stage);
+        target.appendChild(wrapper);
+        return;
+      }
+
       if (block.type === 'cards') {
         const items = block.items || [];
         const hasPopups = items.some(function (it) { return Boolean(it.popup); });

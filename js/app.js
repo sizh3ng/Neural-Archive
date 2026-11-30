@@ -349,8 +349,8 @@
                 });
               });
             });
-            } else if (block.type === 'evolution' || block.type === 'ledger' || block.type === 'flashcards' || block.type === 'pill-inspector' || block.type === 'network-hub') {
-            const itemsText = JSON.stringify(block.items || block.infraItems || '') + ' ' + JSON.stringify(block.thread || '');
+            } else if (block.type === 'evolution' || block.type === 'ledger' || block.type === 'flashcards' || block.type === 'pill-inspector' || block.type === 'network-hub' || block.type === 'endings-showcase' || block.type === 'concentric-loops' || block.type === 'physics-lab') {
+            const itemsText = JSON.stringify(block.items || block.infraItems || block.nodes || '') + ' ' + JSON.stringify(block.thread || '');
             entries.push({
               title: block.title || sub.label,
               meta: tabLabel + ' · ' + sub.label,

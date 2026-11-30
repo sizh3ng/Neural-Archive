@@ -44,7 +44,23 @@
       '  <div class="lock-emblem" aria-hidden="true">◈</div>' +
       '  <p class="lock-status">[ TRẠNG THÁI: ĐANG KHÓA BỞI GIAO THỨC NHÂN QUẢ ]</p>' +
       '  <h2 class="section-title">Cổng Lưu Trữ Tối Cao</h2>' +
-      '  <p class="lock-hint">✦ <strong>Gợi ý Mở Khóa (Hint):</strong> Giải mã đại kết cục.</p>' +
+      '  <div class="lock-spoiler">' +
+      '    Nơi đây chứa toàn bộ cốt truyện ẩn, nếu tình yêu muốn giải mã thì khoan vào nhé! (♡ˊ͈ ꒳ ˋ͈)' +
+      '  </div>' +
+      '  <div class="lock-hint-row">' +
+      '    <p class="lock-hint">✦ <strong>Gợi ý Mở Khóa (Hint):</strong> Giải mã đại kết cục.</p>' +
+      '    <button type="button" class="lock-more-btn" id="btnLockMoreHint">' +
+      '      <span class="lmb-text">⌕ Gợi ý thêm</span>' +
+      '      <span class="lmb-arrow" aria-hidden="true">▾</span>' +
+      '    </button>' +
+      '  </div>' +
+      '  <div class="lock-deep-collapse" id="lockDeepCollapse">' +
+      '    <div class="lock-deep-inner">' +
+      '      <div class="lock-deep-box">' +
+      '        Hiện tượng kinh điển trong lý thuyết hỗn loạn khi <em>"một cái đập cánh nhỏ tạo ra cơn bão lớn"</em>, nhưng được đặt trong hệ quy chiếu của <strong>vật lý lượng tử</strong> <span>(6 chữ — Cấu trúc mật mã: <code>Hiệu ứng ... ... ... ...</code>)</span>.' +
+      '      </div>' +
+      '    </div>' +
+      '  </div>' +
       '  <form class="lock-form" id="lockForm">' +
       '    <input type="text" class="lock-input" id="lockInput" placeholder="Nhập mật mã khởi nguyên..." autocomplete="off" />' +
       '    <button type="submit" class="lock-submit">Giải mã ▸</button>' +
@@ -56,8 +72,21 @@
     const form = document.getElementById('lockForm');
     const input = document.getElementById('lockInput');
     const feedback = document.getElementById('lockFeedback');
+    const btnMore = document.getElementById('btnLockMoreHint');
+    const deepCollapse = document.getElementById('lockDeepCollapse');
 
     if (input) input.focus();
+
+    if (btnMore && deepCollapse) {
+      const labelEl = btnMore.querySelector('.lmb-text');
+      btnMore.addEventListener('click', function () {
+        const isOpen = deepCollapse.classList.toggle('is-open');
+        btnMore.classList.toggle('is-open', isOpen);
+        if (labelEl) {
+          labelEl.textContent = isOpen ? 'Ẩn gợi ý' : '⌕ Gợi ý thêm';
+        }
+      });
+    }
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
