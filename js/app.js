@@ -498,26 +498,48 @@
   });
 
   window.addEventListener('DOMContentLoaded', function () {
+    let bootTriggered = false;
+
+    function startBootSequence() {
+      if (bootTriggered) return;
+      bootTriggered = true;
+
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          el.body.classList.remove('is-preboot');
+          el.body.classList.add('is-boot-anim');
+          el.viewport.classList.add('is-initial-enter');
+          applyThemeAndHeader(currentTab, true);
+          decodeActiveTitle(1850, 760);
+          setTimeout(function () {
+            el.body.classList.remove('is-boot-anim');
+          }, 2800);
+        });
+      });
+    }
+
     try {
       initParticles();
       currentWorld = getInitialWorld();
       currentTab = 'core';
       updateWorldUI();
       renderSidebar();
-      applyThemeAndHeader(currentTab, true);
       renderCurrentTab();
-      el.viewport.classList.add('is-initial-enter');
-    } finally {
-      requestAnimationFrame(function () {
-        setTimeout(function () {
-          el.body.classList.remove('is-preboot');
-          el.body.classList.add('is-boot-anim');
-          decodeActiveTitle(1850, 760);
-          setTimeout(function () {
-            el.body.classList.remove('is-boot-anim');
-          }, 2800);
-        }, 60);
-      });
+
+      const worldData = getWorldData(currentWorld);
+      const section = worldData[currentTab];
+      const def = TAB_DEFAULTS[currentTab];
+      el.body.setAttribute('data-theme', (section && section.theme) || def.theme);
+    } catch (err) {
+      startBootSequence();
+      return;
+    }
+
+    if (document.readyState === 'complete') {
+      startBootSequence();
+    } else {
+      window.addEventListener('load', startBootSequence, { once: true });
+      setTimeout(startBootSequence, 900);
     }
   });
 })();

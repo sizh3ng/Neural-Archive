@@ -235,26 +235,32 @@ body {
 /* Tìm kiếm */
 .search-box {
   position: relative;
-  width: min(260px, 100%);
+  width: min(195px, 100%);
   display: flex;
   align-items: center;
+  transition: width 0.25s var(--ease-lyric);
+}
+
+.search-box:focus-within {
+  width: min(240px, 100%);
 }
 
 .search-icon {
   position: absolute;
-  left: 0.78rem;
-  font-size: 0.85rem;
+  left: 0.7rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   pointer-events: none;
 }
 
 .search-input {
   width: 100%;
-  padding: 0.42rem 2rem 0.42rem 2rem;
+  padding: 0.34rem 1.75rem 0.34rem 1.8rem;
+  line-height: 1.25;
   border-radius: var(--radius-pill);
   border: 1px solid rgba(164, 186, 224, 0.16);
   background: rgba(11, 16, 29, 0.75);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   color: var(--text-primary);
   outline: none;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -5146,6 +5152,42 @@ body.is-boot-anim .vr-frame {
 }
 
 @media (max-width: 680px) {
+  /* Thanh vuốt ngang 1 hàng đồng bộ cho tất cả thanh tab chọn trên điện thoại */
+  .mi-spots-bar,
+  .subtabs-bar,
+  .pi-pills-bar,
+  .biome-nav,
+  .end-branches-bar,
+  .phy-chain-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    padding: 4px 2px;
+    scrollbar-width: none;
+  }
+
+  .mi-spots-bar::-webkit-scrollbar,
+  .subtabs-bar::-webkit-scrollbar,
+  .pi-pills-bar::-webkit-scrollbar,
+  .biome-nav::-webkit-scrollbar,
+  .end-branches-bar::-webkit-scrollbar,
+  .phy-chain-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .mi-spot-btn,
+  .subtab-btn,
+  .pi-pill,
+  .biome-btn,
+  .end-branch-btn,
+  .phy-step-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+    scroll-snap-align: start;
+  }
+  
     .iris-ring {
     border-width: 2px;
   }
@@ -5215,17 +5257,23 @@ body.is-boot-anim .vr-frame {
   }
 
   .search-box {
-    width: 100%;
+    width: min(168px, 100%);
     min-width: 0;
+    margin-left: auto;
+  }
+
+  .search-box:focus-within {
+    width: 100%;
   }
 
   .search-icon {
-    left: 0.65rem;
-    font-size: 0.8rem;
+    left: 0.62rem;
+    font-size: 0.78rem;
   }
 
   .search-input {
-    padding: 0.3rem 1.65rem 0.3rem 1.7rem;
+    padding: 0.26rem 1.55rem 0.26rem 1.62rem;
+    line-height: 1.2;
   }
 
   .search-results {
