@@ -378,7 +378,13 @@
             '</div>';
           html += '<div class="evo-stages">';
           (row.stages || []).forEach(function (st, sIdx) {
-            if (sIdx > 0) html += '<span class="evo-arrow" aria-hidden="true">▸</span>';
+            if (sIdx > 0) {
+              html +=
+                '<span class="evo-arrow" aria-hidden="true">' +
+                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+                '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>' +
+                '</svg></span>';
+            }
             html +=
               '<div class="evo-stage" data-era="' + escapeHtml(st.era || '') + '">' +
               '<span class="evo-stage-label">' + escapeHtml(st.label || '') + '</span>' +

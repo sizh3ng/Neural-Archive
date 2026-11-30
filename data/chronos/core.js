@@ -8,11 +8,6 @@ window.WORLDS.chronos.core = {
   title: 'Hệ Thống Thần Kinh Thực Tế Ảo "CHRONOS"',
   subtitle: 'Cẩm nang Thế giới & Hồ sơ Kỷ nguyên · Thế giới mở VR thuần túy',
   kaomoji: 'ദ്ദിˉ͈̀꒳ˉ͈́ )✧',
-  metaChips: [
-    { label: 'Kết nối', value: 'Full-Dive Neural Pod' },
-    { label: 'Luồng lịch sử', value: 'Tuyến tính 1.200 năm · Không khóa tuyến' },
-    { label: 'Phạm vi', value: 'Lưu vực đồng tâm bán kính 25km' }
-  ],
   bannerQuote:
     'Người chơi nằm trong Khoang Kết Nối Thần Kinh Toàn Phần đồng bộ 100% sóng não với siêu máy chủ lượng tử sinh học CHRONOS. Tự do chọn mốc ngày khởi đầu, sinh tồn và chuyển tiếp trực tiếp qua các kỷ nguyên lịch sử.',
   subTabs: [

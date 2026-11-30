@@ -8,11 +8,6 @@ window.WORLDS.ouroboros.core = {
   title: 'Hệ Thống Thần Kinh Thực Tế Ảo — Ouroboros',
   subtitle: 'Cẩm nang Thế giới & Hồ sơ Kỷ nguyên · Quy tắc vận hành cốt lõi',
   kaomoji: '( •̀ ω •́ )✧',
-  metaChips: [
-    { label: 'Thể thức', value: '1-Life Permadeath' },
-    { label: 'Giới hạn', value: 'Đồng hồ sinh tử 30 ngày' },
-    { label: 'Phạm vi', value: 'Lưu vực đồng tâm bán kính 25km' }
-  ],
   bannerQuote:
     'Thế giới mô phỏng vận hành với độ khắc nghiệt vật lý và sinh học 100% như đời thực. Đếm ngược 30 ngày trước thảm họa — thất bại hoặc tử vong sẽ khiến tuyến thời gian sụp đổ và bị khóa vĩnh viễn.',
   subTabs: [

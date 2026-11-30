@@ -509,12 +509,14 @@
       el.viewport.classList.add('is-initial-enter');
     } finally {
       requestAnimationFrame(function () {
-        el.body.classList.remove('is-preboot');
-        el.body.classList.add('is-boot-anim');
-       decodeActiveTitle(1850, 760);
         setTimeout(function () {
-          el.body.classList.remove('is-boot-anim');
-        }, 2800);
+          el.body.classList.remove('is-preboot');
+          el.body.classList.add('is-boot-anim');
+          decodeActiveTitle(1850, 760);
+          setTimeout(function () {
+            el.body.classList.remove('is-boot-anim');
+          }, 2800);
+        }, 60);
       });
     }
   });
