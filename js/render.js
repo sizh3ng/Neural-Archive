@@ -300,6 +300,101 @@
     return html;
   }
 
+  function mountPillInspector(targetNode, items) {
+    const pillsBar = document.createElement('div');
+    pillsBar.className = 'pi-pills-bar';
+
+    const panel = document.createElement('div');
+    panel.className = 'pi-panel';
+
+    let activeIdx = 0;
+
+    function fillPanel(item) {
+      if (item.accentColor) {
+        panel.style.setProperty('--pi-accent', item.accentColor);
+      } else {
+        panel.style.removeProperty('--pi-accent');
+      }
+
+      let pHtml = '<div class="pi-head">';
+      if (item.badge || item.tag) {
+        pHtml += '<div class="pi-badges">';
+        if (item.badge) pHtml += '<span class="pi-badge">' + escapeHtml(item.badge) + '</span>';
+        if (item.tag) pHtml += '<span class="pi-tag">' + escapeHtml(item.tag) + '</span>';
+        pHtml += '</div>';
+      }
+      pHtml += '<h4 class="pi-title">' + formatRichText(item.title) + '</h4>';
+      pHtml += '</div>';
+
+      if (Array.isArray(item.rows) && item.rows.length) {
+        pHtml += '<div class="pi-rows">';
+        item.rows.forEach(function (r) {
+          pHtml +=
+            '<div class="pi-row">' +
+            (r.label ? '<span class="pi-row-label">' + escapeHtml(r.label) + '</span>' : '') +
+            '<p class="pi-row-text">' + formatRichText(r.text) + '</p>' +
+            '</div>';
+        });
+        pHtml += '</div>';
+      }
+
+      if (Array.isArray(item.compare) && item.compare.length) {
+        pHtml += '<div class="pi-compare">';
+        item.compare.forEach(function (c) {
+          pHtml +=
+            '<div class="pi-compare-card" data-tone="' + escapeHtml(c.tone || 'safe') + '">' +
+            (c.badge ? '<span class="pi-cmp-badge">' + escapeHtml(c.badge) + '</span>' : '') +
+            '<h5 class="pi-cmp-title">' + formatRichText(c.title) + '</h5>' +
+            '<p class="pi-cmp-text">' + formatRichText(c.text) + '</p>' +
+            '</div>';
+        });
+        pHtml += '</div>';
+      }
+
+      if (item.callout) {
+        pHtml += renderCalloutHtml(item.callout);
+      }
+
+      panel.innerHTML = pHtml;
+    }
+
+    const pillBtns = [];
+    items.forEach(function (item, idx) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pi-pill' + (idx === 0 ? ' is-active' : '');
+      if (item.accentColor) {
+        btn.style.setProperty('--pi-accent', item.accentColor);
+      }
+      btn.innerHTML =
+        (item.dotColor ? '<span class="pi-dot" aria-hidden="true"></span>' : '') +
+        '<span>' + escapeHtml(item.pillLabel || item.title) + '</span>';
+
+      btn.addEventListener('click', function () {
+        if (idx === activeIdx) return;
+        activeIdx = idx;
+        pillBtns.forEach(function (b, i) {
+          b.classList.toggle('is-active', i === activeIdx);
+        });
+        panel.classList.remove('is-entering');
+        panel.classList.add('is-leaving');
+        setTimeout(function () {
+          fillPanel(items[activeIdx]);
+          panel.classList.remove('is-leaving');
+          void panel.offsetWidth;
+          panel.classList.add('is-entering');
+        }, 140);
+      });
+
+      pillBtns.push(btn);
+      pillsBar.appendChild(btn);
+    });
+
+    fillPanel(items[0]);
+    targetNode.appendChild(pillsBar);
+    targetNode.appendChild(panel);
+  }
+
   function renderBlocksInto(target, blocks, options) {
     target.innerHTML = '';
     if (!Array.isArray(blocks) || !blocks.length) {
@@ -602,6 +697,43 @@
         }
 
         const zoneBtns = [];
+
+        function switchZone(nextIdx, forcedDir) {
+          if (nextIdx === activeZoneIdx) return;
+          const dir = forcedDir || (nextIdx > activeZoneIdx ? 'next' : 'prev');
+          activeZoneIdx = nextIdx;
+          activeSpotIdx = 0;
+
+          zoneBtns.forEach(function (b, i) {
+            b.classList.toggle('is-active', i === activeZoneIdx);
+          });
+
+          const activeBtn = zoneBtns[activeZoneIdx];
+          if (activeBtn && window.innerWidth <= 880 && activeBtn.scrollIntoView) {
+            activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+          }
+
+          const wrap = inspector.querySelector('#miZoneWrap');
+          const isMobileRail = window.innerWidth <= 880;
+          const outClass = isMobileRail ? 'is-swing-out-' + dir : 'is-leaving';
+          const inClass = isMobileRail ? 'is-swing-in-' + dir : 'is-entering';
+
+          if (wrap) {
+            wrap.classList.remove('is-entering', 'is-swing-in-next', 'is-swing-in-prev');
+            wrap.classList.add(outClass);
+            setTimeout(function () {
+              renderZoneInspector(zones[activeZoneIdx], 0);
+              const newWrap = inspector.querySelector('#miZoneWrap');
+              if (newWrap) {
+                void newWrap.offsetWidth;
+                newWrap.classList.add(inClass);
+              }
+            }, 160);
+          } else {
+            renderZoneInspector(zones[activeZoneIdx], 0);
+          }
+        }
+
         zones.forEach(function (z, zIdx) {
           const btn = document.createElement('button');
           btn.type = 'button';
@@ -613,32 +745,34 @@
             (z.brief ? '<span class="mz-brief">' + formatRichText(z.brief) + '</span>' : '');
 
           btn.addEventListener('click', function () {
-            if (zIdx === activeZoneIdx) return;
-            activeZoneIdx = zIdx;
-            activeSpotIdx = 0;
-            zoneBtns.forEach(function (b, i) {
-              b.classList.toggle('is-active', i === activeZoneIdx);
-            });
-            const wrap = inspector.querySelector('#miZoneWrap');
-            if (wrap) {
-              wrap.classList.remove('is-entering');
-              wrap.classList.add('is-leaving');
-              setTimeout(function () {
-                renderZoneInspector(zones[activeZoneIdx], 0);
-                const newWrap = inspector.querySelector('#miZoneWrap');
-                if (newWrap) {
-                  void newWrap.offsetWidth;
-                  newWrap.classList.add('is-entering');
-                }
-              }, 160);
-            } else {
-              renderZoneInspector(zones[activeZoneIdx], 0);
-            }
+            switchZone(zIdx);
           });
 
           zoneBtns.push(btn);
           axis.appendChild(btn);
         });
+
+        let touchStartX = 0;
+        let touchStartY = 0;
+        inspector.addEventListener('touchstart', function (e) {
+          if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+          }
+        }, { passive: true });
+
+        inspector.addEventListener('touchend', function (e) {
+          if (window.innerWidth > 880 || !e.changedTouches || !e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            if (dx < 0) {
+              switchZone((activeZoneIdx + 1) % zones.length, 'next');
+            } else {
+              switchZone((activeZoneIdx - 1 + zones.length) % zones.length, 'prev');
+            }
+          }
+        }, { passive: true });
 
         renderZoneInspector(zones[activeZoneIdx], activeSpotIdx);
         explorer.appendChild(axis);
@@ -647,102 +781,6 @@
         target.appendChild(wrapper);
         return;
       }
-
-      function mountPillInspector(targetNode, items) {
-        const pillsBar = document.createElement('div');
-        pillsBar.className = 'pi-pills-bar';
-
-        const panel = document.createElement('div');
-        panel.className = 'pi-panel';
-
-        let activeIdx = 0;
-
-        function fillPanel(item) {
-          if (item.accentColor) {
-            panel.style.setProperty('--pi-accent', item.accentColor);
-          } else {
-            panel.style.removeProperty('--pi-accent');
-          }
-
-          let pHtml = '<div class="pi-head">';
-          if (item.badge || item.tag) {
-            pHtml += '<div class="pi-badges">';
-            if (item.badge) pHtml += '<span class="pi-badge">' + escapeHtml(item.badge) + '</span>';
-            if (item.tag) pHtml += '<span class="pi-tag">' + escapeHtml(item.tag) + '</span>';
-            pHtml += '</div>';
-          }
-          pHtml += '<h4 class="pi-title">' + formatRichText(item.title) + '</h4>';
-          pHtml += '</div>';
-
-          if (Array.isArray(item.rows) && item.rows.length) {
-            pHtml += '<div class="pi-rows">';
-            item.rows.forEach(function (r) {
-              pHtml +=
-                '<div class="pi-row">' +
-                (r.label ? '<span class="pi-row-label">' + escapeHtml(r.label) + '</span>' : '') +
-                '<p class="pi-row-text">' + formatRichText(r.text) + '</p>' +
-                '</div>';
-            });
-            pHtml += '</div>';
-          }
-
-          if (Array.isArray(item.compare) && item.compare.length) {
-            pHtml += '<div class="pi-compare">';
-            item.compare.forEach(function (c) {
-              pHtml +=
-                '<div class="pi-compare-card" data-tone="' + escapeHtml(c.tone || 'safe') + '">' +
-                (c.badge ? '<span class="pi-cmp-badge">' + escapeHtml(c.badge) + '</span>' : '') +
-                '<h5 class="pi-cmp-title">' + formatRichText(c.title) + '</h5>' +
-                '<p class="pi-cmp-text">' + formatRichText(c.text) + '</p>' +
-                '</div>';
-            });
-            pHtml += '</div>';
-          }
-
-          if (item.callout) {
-            pHtml += renderCalloutHtml(item.callout);
-          }
-
-          panel.innerHTML = pHtml;
-        }
-
-        const pillBtns = [];
-        items.forEach(function (item, idx) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'pi-pill' + (idx === 0 ? ' is-active' : '');
-          if (item.accentColor) {
-            btn.style.setProperty('--pi-accent', item.accentColor);
-          }
-          btn.innerHTML =
-            (item.dotColor ? '<span class="pi-dot" aria-hidden="true"></span>' : '') +
-            '<span>' + escapeHtml(item.pillLabel || item.title) + '</span>';
-
-          btn.addEventListener('click', function () {
-            if (idx === activeIdx) return;
-            activeIdx = idx;
-            pillBtns.forEach(function (b, i) {
-              b.classList.toggle('is-active', i === activeIdx);
-            });
-            panel.classList.remove('is-entering');
-            panel.classList.add('is-leaving');
-            setTimeout(function () {
-              fillPanel(items[activeIdx]);
-              panel.classList.remove('is-leaving');
-              void panel.offsetWidth;
-              panel.classList.add('is-entering');
-            }, 140);
-          });
-
-          pillBtns.push(btn);
-          pillsBar.appendChild(btn);
-        });
-
-        fillPanel(items[0]);
-        targetNode.appendChild(pillsBar);
-        targetNode.appendChild(panel);
-      }
-
       if (block.type === 'pill-inspector') {
         const items = block.items || [];
         if (!items.length) return;
@@ -1175,7 +1213,6 @@
 
           html += '<div class="phy-split">';
 
-          // Vế trái: Cơ sở lý thuyết
           html += '<div class="phy-card phy-card--theory">';
           html += '<span class="phy-card-label">⚛ ' + escapeHtml((item.theory && item.theory.label) || 'CƠ SỞ LÝ THUYẾT') + '</span>';
           if (item.theory && item.theory.heading) {
@@ -1195,7 +1232,6 @@
           }
           html += '</div>';
 
-          // Vế dưới: Ứng dụng cốt truyện (bấm để xổ xuống mượt mà)
           html += '<div class="phy-app-card" id="phyAppCard">';
           html += '<button type="button" class="phy-app-trigger" id="btnPhyAppToggle" aria-expanded="false">';
           html += '<div class="phy-app-head">';
@@ -1225,7 +1261,6 @@
 
           html += '</div>';
 
-          // Dây chuyền 5 bước cho Lý thuyết 04
           if (Array.isArray(item.steps) && item.steps.length) {
             html += '<div class="phy-chain-wrap" id="phyChainWrap">';
             html += '<div class="phy-chain-top">';
@@ -1562,7 +1597,6 @@
         target.appendChild(wrapper);
         return;
       }
-
       if (block.type === 'symbiosis-dossier') {
         const chapters = block.chapters || [];
         const branches = block.branches || [];
@@ -1782,6 +1816,188 @@
         return;
       }
 
+      if (block.type === 'branch-tree') {
+        const branches = block.branches || [];
+        if (branches.length < 2) return;
+
+        if (block.title) {
+          const header = document.createElement('div');
+          header.className = 'block-header';
+          header.innerHTML =
+            '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '');
+          wrapper.appendChild(header);
+        }
+
+        const treeWrap = document.createElement('div');
+        treeWrap.className = 'br-tree-wrap';
+
+        const diagram = document.createElement('div');
+        diagram.className = 'br-diagram';
+
+        const rootNode = document.createElement('div');
+        rootNode.className = 'br-root-node';
+        rootNode.innerHTML =
+          '<span class="br-root-tag">' + escapeHtml(block.rootTag || '') + '</span>' +
+          '<p class="br-root-title">' + formatRichText(block.rootTitle || '') + '</p>';
+        diagram.appendChild(rootNode);
+
+        const c0 = branches[0].color || '#ff8e99';
+        const c1 = branches[1].color || '#6ef3c5';
+        const svgWrap = document.createElement('div');
+        svgWrap.style.width = '100%';
+        svgWrap.innerHTML =
+          '<svg class="br-wires-svg" id="brWiresSvg" viewBox="0 0 600 64" fill="none" aria-hidden="true">' +
+          '<path class="br-wire-base" id="brBase0" d="M300 0 C300 34, 146 30, 146 64"/>' +
+          '<path class="br-wire-base" id="brBase1" d="M300 0 C300 34, 454 30, 454 64"/>' +
+          '<path class="br-wire-halo is-active" id="brHalo0" pathLength="100" style="--wire-color:' + escapeHtml(c0) + '" d="M300 0 C300 34, 146 30, 146 64"/>' +
+          '<path class="br-wire-halo" id="brHalo1" pathLength="100" style="--wire-color:' + escapeHtml(c1) + '" d="M300 0 C300 34, 454 30, 454 64"/>' +
+          '<path class="br-wire-glow is-active" id="brWire0" pathLength="100" style="--wire-color:' + escapeHtml(c0) + '" d="M300 0 C300 34, 146 30, 146 64"/>' +
+          '<path class="br-wire-glow" id="brWire1" pathLength="100" style="--wire-color:' + escapeHtml(c1) + '" d="M300 0 C300 34, 454 30, 454 64"/>' +
+          '</svg>';
+        diagram.appendChild(svgWrap);
+
+        const nodesRow = document.createElement('div');
+        nodesRow.className = 'br-nodes-row';
+
+        const stage = document.createElement('div');
+        stage.className = 'br-stage';
+
+        let activeIdx = 0;
+
+        function syncWireCoordinates() {
+          const svg = svgWrap.querySelector('#brWiresSvg');
+          if (!svg) return;
+          const w = Math.max(svgWrap.getBoundingClientRect().width, 260);
+          const h = window.innerWidth <= 640 ? 48 : 64;
+          const cx = w / 2;
+          const lx = w * 0.242;
+          const rx = w * 0.758;
+          const dLeft = 'M' + cx + ' 0 C' + cx + ' ' + (h * 0.52) + ', ' + lx + ' ' + (h * 0.48) + ', ' + lx + ' ' + h;
+          const dRight = 'M' + cx + ' 0 C' + cx + ' ' + (h * 0.52) + ', ' + rx + ' ' + (h * 0.48) + ', ' + rx + ' ' + h;
+
+          svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+          ['#brBase0', '#brHalo0', '#brWire0'].forEach(function (sel) {
+            const p = svg.querySelector(sel);
+            if (p) p.setAttribute('d', dLeft);
+          });
+          ['#brBase1', '#brHalo1', '#brWire1'].forEach(function (sel) {
+            const p = svg.querySelector(sel);
+            if (p) p.setAttribute('d', dRight);
+          });
+        }
+
+        function fillBranchStage(br) {
+          stage.style.setProperty('--br-color', br.color || '#7de5ff');
+          let html = '<div class="br-stage-head">';
+          if (br.badge) html += '<span class="br-stage-badge">' + escapeHtml(br.badge) + '</span>';
+          html += '<h4 class="br-stage-title">' + formatRichText(br.title) + '</h4>';
+          if (br.subtitle) html += '<p class="br-stage-sub">' + formatRichText(br.subtitle) + '</p>';
+          html += '</div>';
+
+          (br.sections || []).forEach(function (sec) {
+            if (sec.title) html += '<h5 class="modal-section-title">' + formatRichText(sec.title) + '</h5>';
+            if (Array.isArray(sec.paragraphs)) {
+              sec.paragraphs.forEach(function (p) {
+                html += '<p class="modal-p">' + formatRichText(p) + '</p>';
+              });
+            }
+            if (Array.isArray(sec.bullets)) {
+              html += '<ul class="modal-list">';
+              sec.bullets.forEach(function (b) {
+                html += '<li>' + formatRichText(b) + '</li>';
+              });
+              html += '</ul>';
+            }
+            if (Array.isArray(sec.subOutcomes)) {
+              html += '<div class="br-sub-grid">';
+              sec.subOutcomes.forEach(function (so) {
+                html +=
+                  '<div class="br-sub-card">' +
+                  '<span class="br-sub-label">' + escapeHtml(so.label) + '</span>' +
+                  '<p class="br-sub-text">' + formatRichText(so.text) + '</p>' +
+                  '</div>';
+              });
+              html += '</div>';
+            }
+          });
+
+          if (br.destination) {
+            html += '<div class="br-dest-bar">' + formatRichText(br.destination) + '</div>';
+          }
+          stage.innerHTML = html;
+        }
+
+        const wirePairs = [
+          [svgWrap.querySelector('#brHalo0'), svgWrap.querySelector('#brWire0')],
+          [svgWrap.querySelector('#brHalo1'), svgWrap.querySelector('#brWire1')]
+        ];
+        const branchBtns = [];
+
+        function activateBranch(idx) {
+          if (idx === activeIdx) return;
+          activeIdx = idx;
+
+          branchBtns.forEach(function (b, i) {
+            b.classList.toggle('is-active', i === activeIdx);
+          });
+
+          wirePairs.forEach(function (pair, i) {
+            pair.forEach(function (p) {
+              if (!p) return;
+              p.classList.remove('is-active');
+              if (i === activeIdx) {
+                void p.getBoundingClientRect();
+                p.classList.add('is-active');
+              }
+            });
+          });
+
+          stage.classList.remove('is-entering');
+          stage.classList.add('is-leaving');
+          setTimeout(function () {
+            fillBranchStage(branches[activeIdx]);
+            stage.classList.remove('is-leaving');
+            void stage.offsetWidth;
+            stage.classList.add('is-entering');
+          }, 160);
+        }
+
+        branches.forEach(function (br, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'br-node-btn' + (idx === 0 ? ' is-active' : '');
+          btn.style.setProperty('--br-color', br.color || '#7de5ff');
+          btn.style.setProperty('--br-glow', br.glow || 'rgba(125,229,255,0.2)');
+          btn.innerHTML =
+            '<span class="br-node-tag">' + escapeHtml(br.shortTag || '') + '</span>' +
+            '<span class="br-node-title">' + formatRichText(br.shortTitle || br.title) + '</span>' +
+            (br.shortSub ? '<span class="br-node-sub">' + formatRichText(br.shortSub) + '</span>' : '');
+
+          btn.addEventListener('click', function () {
+            activateBranch(idx);
+          });
+
+          branchBtns.push(btn);
+          nodesRow.appendChild(btn);
+        });
+
+        diagram.appendChild(nodesRow);
+        fillBranchStage(branches[0]);
+
+        treeWrap.appendChild(diagram);
+        treeWrap.appendChild(stage);
+        wrapper.appendChild(treeWrap);
+        target.appendChild(wrapper);
+
+        requestAnimationFrame(syncWireCoordinates);
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(syncWireCoordinates);
+          ro.observe(svgWrap);
+        }
+        return;
+      }
+      
       if (block.type === 'cards') {
         const items = block.items || [];
         const hasPopups = items.some(function (it) { return Boolean(it.popup); });

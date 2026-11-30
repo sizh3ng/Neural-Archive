@@ -601,56 +601,56 @@ window.WORLDS.chronos.timeline2 = {
       label: 'Ngã rẽ Tháp Thanh Tẩy',
       blocks: [
         {
-          type: 'callout',
-          tone: 'info',
+          type: 'branch-tree',
           title: 'Chuyển Tiếp Lịch Sử Tuyến Tính Khi Kích Hoạt Tháp Thanh Tẩy',
-          text: 'Khi đồng hồ chạm mốc `00:00:00` (hoặc khi người chơi lắp *Nguyên Hạch* kích hoạt **Tháp Thanh Tẩy** trên đỉnh tháp 600 mét), lịch sử phân nhánh thành hai kỷ nguyên hoàn toàn khác biệt tùy việc âm mưu tráo lõi của *Thượng Viện "Thiên Khải"* có bị ngăn chặn hay không.'
-        },
-        {
-          type: 'cards',
-          title: 'Hai Hướng Rẽ Năm Thứ 10',
-          hint: 'Nhấn vào từng hướng để đọc kết quả lịch sử ↗',
-          items: [
+          hint: 'Chọn từng ngã rẽ trên đỉnh tháp 600m để xem vận mệnh của 4 chủng loài',
+          rootTag: 'MỐC CHUYỂN TIẾP · ĐỘ CAO 600M',
+          rootTitle: 'Lắp Nguyên Hạch & Kích Hoạt Tháp Thanh Tẩy (00:00:00)',
+          branches: [
             {
               id: 'c2-path-a',
-              badge: 'HƯỚNG 2A · NGĂN CHẶN TRÁO LÕI',
+              color: '#8ce4ff',
+              glow: 'rgba(140, 228, 255, 0.26)',
+              shortTag: 'HƯỚNG 2A',
+              shortTitle: 'Sóng Thanh Tẩy Nguyên Bản',
+              shortSub: 'Homo Sapiens được cứu',
+              badge: 'HƯỚNG 2A · NGĂN CHẶN THƯỢNG VIỆN TRÁO LÕI',
               title: 'Kích Hoạt "SÓNG THANH TẨY NGUYÊN BẢN"',
-              summary:
-                'Mưa Bào Tử Đỏ chấm dứt, bầu trời xanh trở lại, xác sống vô tri gục ngã, Homo Sapiens được cứu và mở ra Kỷ Nguyên Tái Thiết.',
-              kaomoji: '٩(ˊᗜˋ )و',
-              popup: {
-                subtitle: 'Kỷ Nguyên Tái Thiết — Homo Sapiens Được Cứu',
-                sections: [
-                  {
-                    bullets: [
-                      'Luồng sóng ánh sáng trắng nguyên bản từ đỉnh tháp 600 mét quét qua toàn bộ lưu vực, trung hòa vĩnh viễn bào tử virus trong khí quyển. **Mưa Bào Tử Đỏ** chấm dứt, mây tro bụi tan dần để lộ bầu trời xanh và ánh nắng tự nhiên lần đầu tiên sau một thập kỷ.',
-                      'Toàn bộ xác sống vô tri (*Kẻ Trinh Sát, Thợ Gặt, Mẫu Thể* và *Đao Phủ* không có ý thức) bị sóng thanh tẩy làm rã mạch hạch và gục ngã.',
-                      '**Người thường (Homo Sapiens)** được cứu thoát khỏi họa diệt chủng; còn **Dị năng giả, Người biến dị** và **Zombie có ý thức / Nguyên Thể** bảo toàn sinh mạng với viên Tinh hạch được thanh lọc ổn định vĩnh viễn (chấm dứt hoàn toàn *"Ngáo Hạch"* và *Cuồng hóa*).',
-                      'Chế độ độc tài của *Thượng Viện "Thiên Khải"* trên *Pháo đài Tân Eden* sụp đổ, *Người biến dị* phá bỏ vòng cổ kích điện và thế giới bước vào **Kỷ Nguyên Tái Thiết** không giới hạn ngày tháng.'
-                    ]
-                  }
-                ]
-              }
+              subtitle: 'Kỷ Nguyên Tái Thiết — Homo Sapiens Được Cứu',
+              sections: [
+                {
+                  bullets: [
+                    'Luồng sóng ánh sáng trắng nguyên bản từ đỉnh tháp 600 mét quét qua toàn bộ lưu vực, trung hòa vĩnh viễn bào tử virus trong khí quyển. **Mưa Bào Tử Đỏ** chấm dứt, mây tro bụi tan dần để lộ bầu trời xanh và ánh nắng tự nhiên lần đầu tiên sau một thập kỷ.',
+                    'Toàn bộ xác sống vô tri (*Kẻ Trinh Sát, Thợ Gặt, Mẫu Thể* và *Đao Phủ* không có ý thức) bị sóng thanh tẩy làm rã mạch hạch và gục ngã.',
+                    'Trong khi đó, **Người thường (Homo Sapiens)** được cứu thoát khỏi họa diệt chủng, còn **Dị năng giả, Người biến dị** và **Zombie có ý thức / Nguyên Thể** bảo toàn được sinh mạng với viên Tinh hạch trong cơ thể được thanh lọc ổn định vĩnh viễn (chấm dứt hoàn toàn hiện tượng ảo giác *"Ngáo Hạch"* và *Cuồng hóa*).',
+                    'Chế độ độc tài của *Thượng Viện "Thiên Khải"* trên *Pháo đài Tân Eden* sụp đổ, *Người biến dị* phá bỏ vòng cổ kích điện.'
+                  ]
+                }
+              ],
+              destination:
+                '➔ **Kỷ Nguyên Tái Thiết:** Thế giới bước vào **Kỷ Nguyên Tái Thiết** không giới hạn ngày tháng.'
             },
             {
               id: 'c2-path-b',
+              color: '#c79eff',
+              glow: 'rgba(199, 158, 255, 0.25)',
+              shortTag: 'HƯỚNG 2B',
+              shortTitle: 'Sóng Dung Hợp Sinh Quyển',
+              shortSub: 'Cầu nối sang Tuyến 3',
               badge: 'HƯỚNG 2B · KHÔNG NGĂN ĐƯỢC TRÁO LÕI',
               title: 'Phát Tán "SÓNG DUNG HỢP SINH QUYỂN"',
-              summary:
-                'Dị năng giả & Người biến dị ổn định gen tiến hóa thành tổ tiên Homo Symbiosis, còn Homo Sapiens tuyệt chủng dần — nối liền sang Tuyến 3.',
-              kaomoji: '◈',
-              popup: {
-                subtitle: 'Kỷ Nguyên Đại Dung Hợp — Cầu Nối Sang Tuyến 3',
-                sections: [
-                  {
-                    bullets: [
-                      'Luồng sóng xanh tím từ lõi bị đánh tráo quét qua thế giới, thúc đẩy thực vật tại *Rừng Huyết Thực* và nấm dưới lòng đất đột biến tăng trưởng thần tốc thành các thảm thực vật phát quang phủ lên phế tích, biến đổi vĩnh viễn bầu khí quyển theo cấu trúc năng lượng Tinh hạch.',
-                      'Cơn điên loạn của xác sống lắng xuống, cấu trúc gen của **Dị năng giả** và **Người biến dị** được dung hợp ổn định để tiến hóa dần thành tổ tiên của **Chủng Cộng Sinh (Homo Symbiosis)** ở Tuyến 3.',
-                      'Ngược lại, vì cơ thể không có Tinh hạch và không thể thích nghi với bầu khí quyển mới, toàn bộ giống loài **Người thường (Homo Sapiens)** mắc phải **Hội chứng Suy Kiệt Sinh Quyển** — suy giảm hô hấp, mất hoàn toàn khả năng sinh sản và **tuyệt chủng dần dần** qua thế hệ cuối cùng, khép lại thời đại của loài người cũ để nối liền mạch lịch sử sang Tuyến 3.'
-                    ]
-                  }
-                ]
-              }
+              subtitle: 'Kỷ Nguyên Đại Dung Hợp & Sự Tuyệt Chủng Dần Của Homo Sapiens',
+              sections: [
+                {
+                  bullets: [
+                    'Luồng sóng xanh tím từ lõi bị đánh tráo quét qua thế giới, thúc đẩy thực vật tại *Rừng Huyết Thực* và nấm dưới lòng đất đột biến tăng trưởng thần tốc thành các thảm thực vật phát quang phủ lên các phế tích, biến đổi vĩnh viễn bầu khí quyển theo cấu trúc năng lượng Tinh hạch.',
+                    'Cơn điên loạn của xác sống lắng xuống, cấu trúc gen của **Dị năng giả** và **Người biến dị** được dung hợp ổn định để tiến hóa dần thành tổ tiên của **Chủng Cộng Sinh (Homo Symbiosis)** ở Tuyến 3.',
+                    'Ngược lại, vì cơ thể không có Tinh hạch và không thể thích nghi với bầu khí quyển mới, toàn bộ giống loài **Người thường (Homo Sapiens)** mắc phải **Hội chứng Suy Kiệt Sinh Quyển** — suy giảm hô hấp, mất hoàn toàn khả năng sinh sản và **tuyệt chủng dần dần** qua thế hệ cuối cùng.'
+                  ]
+                }
+              ],
+              destination:
+                '➔ **Cầu Nối Sang Tuyến 3:** Khép lại thời đại của loài người cũ để nối liền mạch lịch sử **1.200 năm sau (Tuyến 3)**.'
             }
           ]
         }

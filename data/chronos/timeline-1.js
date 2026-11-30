@@ -368,73 +368,79 @@ window.WORLDS.chronos.timeline1 = {
       label: 'Chuyển tiếp Ngày Số 0',
       blocks: [
         {
-          type: 'callout',
-          tone: 'info',
+          type: 'branch-tree',
           title: 'Chuyển Tiếp Lịch Sử Tuyến Tính Khi Chạm Mốc 00:00:00',
-          text: 'Trong CHRONOS, khi đồng hồ đếm ngược chạm mốc **Ngày Số 0**, thế giới không kết thúc mà rẽ trực tiếp sang một trong hai giai đoạn lịch sử tiếp theo dựa hoàn toàn trên kết quả hành động của người chơi.'
-        },
-        {
-          type: 'cards',
-          title: 'Hai Nhánh Nhân Quả Sau Ngày Số 0',
-          hint: 'Nhấn vào từng nhánh để đọc chi tiết quá trình chuyển tiếp ↗',
-          items: [
+          hint: 'Nhấn vào từng nhánh rẽ để xem ánh sáng dẫn tới kết quả tương lai',
+          rootTag: 'MỐC CHUYỂN TIẾP · 00:00:00',
+          rootTitle: 'Ngày Số 0 — Dự Án Nectar & Trạm Ổn Định Từ Trường',
+          branches: [
             {
               id: 'c1-branch-a',
-              badge: 'NHÁNH 1A · ĐẠI DỊCH BÙNG PHÁT',
-              title: 'Chuyển Tiếp Sang "Những Năm Đầu Tận Thế (Năm 1 – 10)"',
-              summary:
-                'Tháp Aeterna gãy đôi ở 600m, làn sóng Zombie Đời Đầu bùng phát và nhân vật tự động biến đổi theo Cơn Sốt Huyết Tinh mà không có bảng chọn lại chủng loài.',
-              kaomoji: '(｡•́︿•̀｡)',
-              popup: {
-                subtitle: 'Nối liền mạch lịch sử sang Tuyến 2 (Năm thứ 10)',
-                sections: [
-                  {
-                    title: 'Sự Sụp Đổ Cấu Trúc',
-                    paragraphs: [
-                      'Nếu dự án *Nectar* không được vô hiệu hóa an toàn, *Trạm Phát Sóng Ổn Định Từ Trường* dưới tầng Tartarus quá tải phát nổ. Vụ nổ dây chuyền làm **Tháp Aeterna (1.200m) gãy đôi ở độ cao 600 mét**, đập vỡ một mảng lớn mái vòm lọc khí của Thượng Đô Eden.',
-                      'Hàng ngàn quý tộc đã tiêm *Nectar* đồng loạt phát bệnh và biến dị ngay giữa các sảnh tiệc; trục thang máy *Thiên Thang* đứt cáp khóa chết. Lực lượng *Vệ Binh Tinh Tuyển* còn sống dựng tường thép phong tỏa nửa mái vòm còn nguyên (lập tiền thân của *Pháo đài Tân Eden*), trong khi dân tầng đáy *The Roots* rút xuống ga tàu điện ngầm (*Ga Đèn Đỏ* sơ khai) cố thủ trước làn sóng **Zombie Đời Đầu (Feral Infected)** — những xác sống còn máu thịt tươi, di chuyển cuồng loạn theo bầy và bắt đầu kết tinh những viên **Phôi Hạch (Cấp 1)** đầu tiên trong lồng ngực.'
-                    ]
-                  },
-                  {
-                    title: 'Cơn Sốt Huyết Tinh & Biến Đổi Cơ Thể Theo Nhân Quả',
-                    paragraphs: [
-                      'Hệ thống **không cung cấp bảng chọn lại chủng loài**. Dựa hoàn toàn vào mức độ phơi nhiễm, trang bị bảo hộ và hành động trước đó, nhân vật tự động chuyển hóa theo một trong bốn hướng:'
-                    ],
-                    bullets: [
-                      '**(1) Giữ nguyên là Người thường:** Nếu bảo hộ hô hấp kín kẽ, ở trong hầm lọc khí hoặc dùng *Ống Huyết Thanh Miễn Dịch* chuẩn.',
-                      '**(2) Dị năng giả Đời Đầu:** Trải qua **Cơn Sốt Huyết Tinh (24–48 giờ)** thức tỉnh dị năng (nếu từng tiếp xúc với *Nectar* tinh chế hoặc xung từ trường lõi).',
-                      '**(3) Người biến dị Đời Đầu:** Đột biến nếu phơi nhiễm *Nectar* thô, máu thú biến dị hoặc cấy nhiều *Bio-Mod dòng Chimera*.',
-                      '**(4) Zombie Có Ý Thức Đời Đầu:** Tỉnh lại nếu trúng độc chí mạng nhưng có ý chí sinh tồn cực hạn.'
-                    ]
-                  },
-                  {
-                    callout: {
-                      tone: 'lore',
-                      title: 'Dòng chảy thời gian tiếp diễn',
-                      text: 'Đồng hồ hệ thống chuyển sang đếm tiến qua các năm tận thế, nối liền mạch lịch sử tới Năm thứ 10 (Tuyến 2).'
+              color: '#ff8e99',
+              glow: 'rgba(255, 142, 153, 0.25)',
+              shortTag: 'NHÁNH 1A',
+              shortTitle: 'Đại Dịch Bùng Phát',
+              shortSub: 'Nối sang Tuyến 2 (Năm 1–10)',
+              badge: 'NHÁNH 1A · THẢM HỌA BÙNG NỔ',
+              title: 'Chuyển Tiếp Sang "Những Năm Đầu Tận Thế (Năm 1 – Năm 10)"',
+              subtitle: 'Nếu dự án Nectar không được vô hiệu hóa an toàn trước giờ G',
+              sections: [
+                {
+                  title: 'Sự Sụp Đổ Cấu Trúc',
+                  paragraphs: [
+                    'Nếu dự án *Nectar* không được vô hiệu hóa an toàn, *Trạm Phát Sóng Ổn Định Từ Trường* dưới tầng Tartarus quá tải phát nổ. Vụ nổ dây chuyền làm **Tháp Aeterna (1.200m) gãy đôi ở độ cao 600 mét**, đập vỡ một mảng lớn mái vòm lọc khí của Thượng Đô Eden.',
+                    'Hàng ngàn quý tộc đã tiêm *Nectar* đồng loạt phát bệnh và biến dị ngay giữa các sảnh tiệc; trục thang máy *Thiên Thang* đứt cáp khóa chết. Lực lượng *Vệ Binh Tinh Tuyển* còn sống sót dựng tường thép phong tỏa nửa mái vòm còn nguyên vẹn (lập nên tiền thân của *Pháo đài Tân Eden*), trong khi dân tầng đáy *The Roots* rút xuống các ga tàu điện ngầm (*Ga Đèn Đỏ* sơ khai) cố thủ trước làn sóng **Zombie Đời Đầu (Feral Infected)** — những xác sống còn máu thịt tươi, di chuyển cuồng loạn theo bầy và bắt đầu kết tinh những viên **Phôi Hạch (Cấp 1)** đầu tiên trong lồng ngực.'
+                  ]
+                },
+                {
+                  title: 'Cơn Sốt Huyết Tinh & Sự Biến Đổi Cơ Thể Theo Nhân Quả Hành Động',
+                  paragraphs: [
+                    'Hệ thống **không cung cấp bảng chọn lại chủng loài**. Dựa hoàn toàn vào mức độ phơi nhiễm, trang bị bảo hộ và hành động trước đó, nhân vật của người chơi sẽ tự động chuyển hóa theo một trong bốn hướng:'
+                  ],
+                  subOutcomes: [
+                    {
+                      label: '(1) GIỮ NGUYÊN LÀ NGƯỜI THƯỜNG',
+                      text: 'Nếu bảo hộ hô hấp kín kẽ, ở trong hầm lọc khí hoặc dùng *Ống Huyết Thanh Miễn Dịch* chuẩn.'
+                    },
+                    {
+                      label: '(2) DỊ NĂNG GIẢ ĐỜI ĐẦU',
+                      text: 'Trải qua **Cơn Sốt Huyết Tinh (24–48 giờ)** thức tỉnh thành Dị năng giả Đời Đầu (nếu từng tiếp xúc với *Nectar* tinh chế hoặc xung từ trường lõi).'
+                    },
+                    {
+                      label: '(3) NGƯỜI BIẾN DỊ ĐỜI ĐẦU',
+                      text: 'Đột biến thành Người biến dị Đời Đầu (nếu phơi nhiễm *Nectar* thô, máu thú biến dị hoặc cấy nhiều *Bio-Mod dòng Chimera*).'
+                    },
+                    {
+                      label: '(4) ZOMBIE CÓ Ý THỨC ĐỜI ĐẦU',
+                      text: 'Tỉnh lại thành Zombie Có Ý Thức Đời Đầu (nếu trúng độc chí mạng nhưng có ý chí sinh tồn cực hạn).'
                     }
-                  }
-                ]
-              }
+                  ]
+                }
+              ],
+              destination:
+                '➔ **Dòng chảy thời gian tiếp diễn:** Đồng hồ hệ thống chuyển sang đếm tiến qua các năm tận thế, nối liền mạch lịch sử tới **Năm thứ 10 (Tuyến 2)**.'
             },
             {
               id: 'c1-branch-b',
-              badge: 'NHÁNH 1B · NGĂN CHẶN THÀNH CÔNG',
+              color: '#6ef3c5',
+              glow: 'rgba(110, 243, 197, 0.24)',
+              shortTag: 'NHÁNH 1B',
+              shortTitle: 'Ngăn Chặn Thành Công',
+              shortSub: 'Hậu khủng hoảng vô hạn',
+              badge: 'NHÁNH 1B · NGĂN CHẶN ĐẠI DỊCH',
               title: 'Kỷ Nguyên Biopunk Hậu Khủng Hoảng',
-              summary:
-                'Triệt phá dự án Nectar & ổn định nguồn phát tán trước giờ G: Hội đồng Trường Sinh sụp đổ, mở ra kỷ nguyên chính trị mới không giới hạn ngày.',
-              kaomoji: '٩(ˊᗜˋ )و',
-              popup: {
-                subtitle: 'Thảm họa sinh học được ngăn chặn hoàn toàn',
-                sections: [
-                  {
-                    paragraphs: [
-                      'Nếu người chơi triệt phá thành công dự án *Nectar* và ổn định được nguồn phát tán trước giờ G, thảm họa sinh học được ngăn chặn.',
-                      '*Hội đồng Trường Sinh Aeterna* sụp đổ, đồng hồ hệ thống chuyển sang **chế độ đếm ngày mở rộng không giới hạn** để người chơi tiếp tục sống và định hình trật tự chính trị mới giữa Thượng Đô Eden và The Roots.'
-                    ]
-                  }
-                ]
-              }
+              subtitle: 'Triệt phá dự án Nectar & ổn định nguồn phát tán trước giờ G',
+              sections: [
+                {
+                  title: 'Trật Tự Chính Trị Mới',
+                  paragraphs: [
+                    'Nếu người chơi triệt phá thành công dự án *Nectar* và ổn định được nguồn phát tán trước giờ G, thảm họa sinh học được ngăn chặn.',
+                    '*Hội đồng Trường Sinh Aeterna* sụp đổ, đồng hồ hệ thống chuyển sang **chế độ đếm ngày mở rộng không giới hạn** để người chơi tiếp tục sống và định hình trật tự chính trị mới giữa Thượng Đô Eden và The Roots.'
+                  ]
+                }
+              ],
+              destination:
+                '➔ **Kỷ Nguyên Biopunk Hậu Khủng Hoảng:** Mở khóa thời gian tự do không giới hạn ngày.'
             }
           ]
         }

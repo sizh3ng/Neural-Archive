@@ -349,7 +349,7 @@
                 });
               });
             });
-            } else if (block.type === 'evolution' || block.type === 'ledger' || block.type === 'flashcards' || block.type === 'pill-inspector' || block.type === 'network-hub' || block.type === 'endings-showcase' || block.type === 'concentric-loops' || block.type === 'physics-lab' || block.type === 'species-codex' || block.type === 'symbiosis-dossier' || block.type === 'biome-layers') {
+            } else if (block.type === 'evolution' || block.type === 'ledger' || block.type === 'flashcards' || block.type === 'pill-inspector' || block.type === 'network-hub' || block.type === 'endings-showcase' || block.type === 'concentric-loops' || block.type === 'physics-lab' || block.type === 'species-codex' || block.type === 'symbiosis-dossier' || block.type === 'biome-layers' || block.type === 'branch-tree') {
             const itemsText = JSON.stringify(block.items || block.infraItems || block.nodes || '') + ' ' + JSON.stringify(block.thread || '') + ' ' + JSON.stringify(block.races || '') + ' ' + JSON.stringify(block.zombies || '') + ' ' + JSON.stringify(block.chapters || '') + ' ' + JSON.stringify(block.branches || '') + ' ' + JSON.stringify(block.layers || '');
             entries.push({
               title: block.title || sub.label,
@@ -516,7 +516,7 @@
           setTimeout(function () {
             el.body.classList.remove('is-boot-anim');
           }, 2800);
-        }, 60);
+        }, 200);
       });
     }
   });
