@@ -9,7 +9,7 @@ window.WORLDS.chronos.timeline1 = {
   subtitle: 'Kỷ Nguyên Tiền Tận Thế — Biopunk',
   metaChips: [
     { label: 'Mốc thời gian', value: 'Tự chọn số ngày đếm ngược trước Ngày Số 0' },
-    { label: 'Chủng loại khởi đầu', value: 'Homo Sapiens (Người thường)' }
+    { label: 'Chủng loài khởi đầu', value: 'Homo Sapiens (Người thường)' }
   ],
   bannerQuote:
     'Định hướng Trải nghiệm: Tự do sinh tồn giữa đô thị Biopunk, điều tra dự án "Thuốc Trường Sinh (Nectar)" tuyệt mật của Tập đoàn Sinh học Aeterna để ngăn chặn thảm họa hoặc chuẩn bị hành trang bước vào kỷ nguyên tận thế.',
@@ -462,7 +462,7 @@ window.WORLDS.chronos.timeline1 = {
         {
           type: 'branch-tree',
           title: 'Chuyển Tiếp Lịch Sử Tuyến Tính Khi Chạm Mốc 00:00:00',
-          hint: 'Nhấn vào từng nhánh rẽ để xem ánh sáng dẫn tới kết quả tương lai',
+          hint: 'Nhấn vào từng nhánh rẽ để xem kết quả tương lai',
           rootTag: 'MỐC CHUYỂN TIẾP · 00:00:00',
           rootTitle: 'Ngày Số 0 — Dự Án Nectar & Trạm Ổn Định Từ Trường',
           branches: [

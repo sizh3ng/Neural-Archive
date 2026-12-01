@@ -6,18 +6,17 @@ window.WORLDS.ouroboros.timeline2 = {
   icon: '✦',
   navTitle: 'Tuyến 2 · Hải Đăng',
   title: 'Ngọn Hải Đăng Giữa Trời Sao',
-  subtitle: 'Năm Thứ 10 Kỷ Nguyên Tận Thế — Apocalypse',
-  kaomoji: '(｡•́︿•̀｡)',
+  subtitle: 'Cuối Năm Thứ 10 Kỷ Nguyên Tận Thế — Apocalypse',
   metaChips: [
-    { label: 'Mốc thời gian', value: 'Cuối năm thứ 10 · 30 ngày trước kích hoạt Tháp Thanh Tẩy' },
-    { label: 'Chủng loại', value: '4 nhóm: Dị năng giả / Người biến dị / Người thường / Zombie có ý thức' }
+    { label: 'Mốc thời gian', value: '30 ngày trước khi kích hoạt Tháp Thanh Tẩy' },
+    { label: 'Chủng loài', value: 'Bốn nhóm' }
   ],
   bannerQuote:
     'Nhiệm Vụ Chính: Sinh tồn qua địa ngục trần gian, thu thập Nguyên Hạch (Tinh hạch Cấp 5) và tiến lên đỉnh Tàn tích Tháp Aeterna (độ cao 600 mét) để kích hoạt Tháp Thanh Tẩy, xóa sổ virus tận thế.',
   subTabs: [
     {
       id: 'species',
-      label: 'Chủng loài & Zombie',
+      label: 'Chủng loài',
       blocks: [
         {
           type: 'species-codex',
@@ -83,7 +82,7 @@ window.WORLDS.ouroboros.timeline2 = {
             {
               id: 't2-human',
               tone: 'human',
-              badge: 'CHỦNG LOẠI 03 · "THỊT SẠCH"',
+              badge: 'CHỦNG LOẠI 03',
               title: 'Người thường (Homo Sapiens)',
               summary:
                 'Không có dị năng cũng không có Tinh hạch, bị chà đạp dưới đáy xã hội và đứng bên bờ tuyệt chủng — được dân chợ đen gọi là "Thịt Sạch".',
@@ -100,7 +99,7 @@ window.WORLDS.ouroboros.timeline2 = {
             {
               id: 't2-zombie',
               tone: 'zombie',
-              badge: 'CHỦNG LOẠI 04 · ĐẶC BIỆT',
+              badge: 'CHỦNG LOẠI 04',
               title: 'Zombie có ý thức / Bán Nguyên Thể',
               summary:
                 'Đối với lũ Zombie tiến hóa sau 10 năm, máu thịt và Tinh hạch của Dị năng giả cùng Người biến dị là mồi ngon tuyệt đỉnh.',
@@ -177,13 +176,13 @@ window.WORLDS.ouroboros.timeline2 = {
             },
             {
               id: 'z-prime',
-              stepRole: '05 · BỘ NÃO CẤP 4–5',
+              stepRole: '05 · BỘ NÃO TỐI CAO',
               shortName: 'Nguyên Thể',
               badge: 'CHÚA TỂ ĐÊM TRƯỜNG',
-              title: '5. Nguyên Thể (Chúa Tể Đêm Trường — Cấp 4 & 5)',
+              title: '5. Nguyên Thể (Chúa Tể Đêm Trường)',
               subtitle: 'Đỉnh chuỗi thức ăn & Trí tuệ hoàn chỉnh',
               roleText:
-                '**Bộ não tối cao (Cấp 4 & Cấp 5), thống lĩnh mạng lưới sóng não toàn vùng và giăng bẫy chiến thuật.** Nguyên Thể nằm ở đỉnh chuỗi thức ăn, có khả năng điều khiển đồng bộ hàng ngàn cá thể từ *Kẻ Trinh Sát* đến *Đao Phủ* như một đạo quân chính quy, thậm chí biết lợi dụng lòng tham Tinh hạch của con người để dụ các đội thợ săn vào chỗ chết.',
+                '**Bộ não tối cao (có Tinh Hạch Cấp 4 - Cấp 5), thống lĩnh mạng lưới sóng não toàn vùng và giăng bẫy chiến thuật.** Nguyên Thể nằm ở đỉnh chuỗi thức ăn, có khả năng điều khiển đồng bộ hàng ngàn cá thể từ *Kẻ Trinh Sát* đến *Đao Phủ* như một đạo quân chính quy, thậm chí biết lợi dụng lòng tham Tinh hạch của con người để dụ các đội thợ săn vào chỗ chết.',
               anatomyText:
                 'Tiến hóa ngược về hình thái nguyên vẹn, đẹp ma mị như người thật không một vết lở loét. Làn da trắng bệch mịn màng như đá cẩm thạch lạnh, đôi mắt mang **đồng tử kép Ouroboros phát sáng đỏ thẫm hoặc tím nhạt**, dưới lớp da ngực trái thấp thoáng ánh sáng ấm áp của viên *Nhãn Hạch / Nguyên Hạch*. Chúng có trí tuệ hoàn chỉnh, biết giao tiếp và đôi khi vô thức lẩm bẩm những mảnh ký ức vụn vỡ từ vòng lặp trước.'
             }
@@ -193,12 +192,12 @@ window.WORLDS.ouroboros.timeline2 = {
     },
     {
       id: 'cores',
-      label: 'Tinh hạch & Đồng hóa',
+      label: 'Tinh hạch',
       blocks: [
         {
           type: 'flashcards',
-          title: '5 Cấp Độ Tinh Hạch & Thang Tỷ Giá Giao Dịch ("Đập Hộp")',
-          hint: 'Chạm thẻ để lật 3D ↻',
+          title: 'Cấp Độ Tinh Hạch & Thang Tỷ Giá Giao Dịch',
+          hint: 'Chạm thẻ để lật ↻',
           items: [
             {
               level: 'CẤP 1',
@@ -253,7 +252,7 @@ window.WORLDS.ouroboros.timeline2 = {
         {
           type: 'pill-inspector',
           title: 'Năm Phân Hệ Tinh Hạch (Từ Cấp 2 Trở Lên)',
-          hint: 'Chọn từng Phân Hệ để xem sắc thái & tiền thân Tuyến 3',
+          hint: 'Chọn từng Phân Hệ để xem sắc thái và tiền thân Tuyến 3',
           items: [
             {
               id: 'sys-carnal',
@@ -261,7 +260,7 @@ window.WORLDS.ouroboros.timeline2 = {
               dotColor: '#ff6b78',
               accentColor: '#ff6b78',
               badge: 'SẮC ĐỎ THẪM / HỔ PHÁCH MÁU',
-              title: 'Hệ Huyết Nhục & Cường Hóa (Carnal / Bio-Morph)',
+              title: 'Hệ Huyết Nhục / Cường Hóa (Carnal / Bio-Morph)',
               rows: [
                 {
                   label: 'PHỔ BIẾN Ở',
@@ -279,7 +278,7 @@ window.WORLDS.ouroboros.timeline2 = {
               dotColor: '#67cbff',
               accentColor: '#67cbff',
               badge: 'SẮC LAM ĐIỆN / CAM LỬA / TRẮNG BĂNG',
-              title: 'Hệ Nguyên Tố & Năng Lượng (Kinesis / Elemental)',
+              title: 'Hệ Nguyên Tố / Năng Lượng (Elemental / Kinesis)',
               rows: [
                 {
                   label: 'PHỔ BIẾN Ở',
@@ -298,7 +297,7 @@ window.WORLDS.ouroboros.timeline2 = {
               accentColor: '#c79eff',
               badge: 'SẮC TÍM SƯƠNG MÙ / CHÀM THẪM',
               tag: 'Tiền thân Nhánh Ký Ức ở Tuyến 3',
-              title: 'Hệ Thần Kinh & Tâm Linh (Psychic / Neural)',
+              title: 'Hệ Thần Kinh / Tâm Linh (Neural / Psychic)',
               rows: [
                 {
                   label: 'PHỔ BIẾN Ở',
@@ -312,12 +311,12 @@ window.WORLDS.ouroboros.timeline2 = {
             },
             {
               id: 'sys-spore',
-              pillLabel: 'Sinh Thái & Độc',
+              pillLabel: 'Sinh Thái',
               dotColor: '#6ef3c5',
               accentColor: '#6ef3c5',
               badge: 'SẮC LỤC BẢO ĐỤC / VÀNG LƯU HUỲNH',
               tag: 'Tiền thân Nhánh Nuôi Dưỡng ở Tuyến 3',
-              title: 'Hệ Sinh Thái & Độc Tố (Spore / Bio-Vital)',
+              title: 'Hệ Sinh Thái / Độc Tố (Bio-Vital / Spore)',
               rows: [
                 {
                   label: 'PHỔ BIẾN Ở',
@@ -334,9 +333,9 @@ window.WORLDS.ouroboros.timeline2 = {
               pillLabel: 'Lượng Tử (Hiếm)',
               dotColor: '#7de5ff',
               accentColor: '#7de5ff',
-              badge: 'SẮC BẠC ÁNH KIM / CYAN · CỰC HIẾM',
+              badge: 'SẮC BẠC ÁNH KIM / XANH LỤC LAM · CỰC HIẾM',
               tag: 'Tiền thân Nhánh Khúc Xạ ở Tuyến 3',
-              title: 'Hệ Lượng Tử & Khúc Xạ (Quantum / Spatial-Light)',
+              title: 'Hệ Lượng Tử / Khúc Xạ (Quantum / Spatial-Light)',
               rows: [
                 {
                   label: 'PHỔ BIẾN Ở',
@@ -352,15 +351,15 @@ window.WORLDS.ouroboros.timeline2 = {
         },
         {
           type: 'pill-inspector',
-          title: 'Cơ Chế Đồng Hóa Mạch Máu, Biến Dị Chéo & Bẫy Bức Xạ',
+          title: 'Các Loại Cơ Chế Tinh Hạch',
           hint: 'Chọn từng cơ chế để xem quy tắc sinh tồn',
           items: [
             {
               id: 'mech-assimilate',
-              pillLabel: '1. Ép Hạch & "Ngáo Hạch"',
+              pillLabel: '1. Hấp Thụ Tinh Hạch',
               accentColor: '#ff8e99',
               badge: 'CƠ CHẾ ĐỒNG HÓA',
-              title: 'Đồng Hóa Mạch Máu & Phản Phệ ("Ngáo Hạch")',
+              title: 'Đồng Hóa & Phản Phệ',
               rows: [
                 {
                   label: 'VỊ TRÍ ÉP HẠCH',
@@ -378,10 +377,10 @@ window.WORLDS.ouroboros.timeline2 = {
             },
             {
               id: 'mech-hybrid',
-              pillLabel: '2. Cùng Hệ vs. Biến Dị Chéo',
+              pillLabel: '2. Tương Thích',
               accentColor: '#c79eff',
               badge: 'TƯƠNG THÍCH PHÂN HỆ',
-              title: 'Đồng Hóa Cùng Hệ vs. Biến Dị Chéo',
+              title: 'Đồng Hóa Cùng Hệ vs. Khác Hệ',
               compare: [
                 {
                   tone: 'safe',
@@ -399,13 +398,13 @@ window.WORLDS.ouroboros.timeline2 = {
             },
             {
               id: 'mech-radar',
-              pillLabel: '3. Bẫy Bức Xạ 15–30m',
+              pillLabel: '3. Bẫy Bức Xạ',
               accentColor: '#f4be7e',
               badge: 'CẢNH BÁO DI CHUYỂN',
               title: 'Bán Kính Đánh Hơi Cự Ly Gần (15–30 Mét)',
               rows: [
                 {
-                  label: 'NGUY CƠ THU HÚT (15–30M)',
+                  label: 'NGUY CƠ THU HÚT',
                   text: 'Vì Tinh hạch thô vừa thu hoạch vẫn đập và phát tán hơi ấm bức xạ sinh học, nếu mang nhiều Tinh hạch thô trong ba lô, nhịp đập đó sẽ thu hút *Kẻ Trinh Sát*, bầy xác sống hoặc *Dây Leo Mạch Máu* khi chúng tiến vào bán kính **15–30 mét** xung quanh.'
                 },
                 {
@@ -420,11 +419,11 @@ window.WORLDS.ouroboros.timeline2 = {
     },
     {
       id: 'map',
-      label: 'Bản đồ 4 Khu vực',
+      label: 'Bản đồ',
       blocks: [
         {
           type: 'map-explorer',
-          title: 'Bản Đồ Lưu Vực 25km — Năm Thứ 10 Tận Thế',
+          title: 'Bản Đồ Lưu Vực 25km — Kỷ Nguyên Tận Thế',
           hint: 'Bản đồ của chế độ Ouroboros và Chronos có sự khác biệt nhất định',
           zones: [
             {
@@ -598,7 +597,7 @@ window.WORLDS.ouroboros.timeline2 = {
     },
     {
       id: 'network',
-      label: 'Đài & Sóng vô tuyến',
+      label: 'Hệ thống liên lạc',
       blocks: [
         {
           type: 'callout',
@@ -617,7 +616,7 @@ window.WORLDS.ouroboros.timeline2 = {
               dotColor: '#ff8e99',
               accentColor: '#ff8e99',
               badge: 'PHÁO ĐÀI TÂN EDEN',
-              title: 'Mạng Nội Bộ "ĐÀI THIÊN KHẢI (Apocalypse Net)"',
+              title: 'Mạng Nội Bộ "Đài Thiên Khải (Apocalypse Net)"',
               rows: [
                 {
                   label: 'CƠ CHẾ KẾT NỐI',
@@ -638,7 +637,7 @@ window.WORLDS.ouroboros.timeline2 = {
               dotColor: '#f4be7e',
               accentColor: '#f4be7e',
               badge: 'CHỢ ĐEN HỐ SÂU & VÙNG ĐẤT CHẾT',
-              title: 'Mạng Vô Tuyến Sóng Ngắn "TẦN SỐ RỈ SÉT (Rust-Wave)"',
+              title: 'Mạng Vô Tuyến Sóng Ngắn "Tần Số Rỉ Sét (Rust-Wave)"',
               rows: [
                 {
                   label: 'HẠ TẦNG SÓNG NGẮN',
@@ -660,7 +659,7 @@ window.WORLDS.ouroboros.timeline2 = {
               dotColor: '#c79eff',
               accentColor: '#c79eff',
               badge: 'SÓNG NÃO SINH HỌC',
-              title: 'Mạng Cộng Hưởng Sinh Học "MẠCH VỌNG ĐÊM TRƯỜNG (The Hive-Pulse)"',
+              title: 'Mạng Cộng Hưởng Sinh Học "Mạch Vọng Đêm Trường (The Hive-Pulse)"',
               rows: [
                 {
                   label: 'CƠ CHẾ TIẾP NHẬN',

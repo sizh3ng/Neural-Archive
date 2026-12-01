@@ -7,17 +7,16 @@ window.WORLDS.ouroboros.timeline3 = {
   navTitle: 'Tuyến 3 · Rạng Đông',
   title: 'Rạng Đông Nơi Phế Tích',
   subtitle: 'Kỷ Nguyên Hậu Tận Thế — Solarpunk',
-  kaomoji: '(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧',
   metaChips: [
-    { label: 'Mốc thời gian', value: '1.200 năm sau · 30 ngày trước Giếng Trời (Giai đoạn 2)' },
-    { label: 'Chủng loại', value: 'Chủng Cộng Sinh (Homo Symbiosis)' }
+    { label: 'Mốc thời gian', value: '30 ngày trước dự án Hồi Hương (Giai đoạn 2)' },
+    { label: 'Chủng loài', value: 'Homo Symbiosis (Chủng Cộng Sinh)' }
   ],
   bannerQuote:
     'Nhiệm Vụ Chính: Trải nghiệm nền văn minh tái sinh và hỗ trợ Dự án "Hồi Hương" (Giai đoạn 2) nạp đầy năng lượng lượng tử cho Giếng Trời, nối lại liên lạc với Đội Tiên Phong và đưa đoàn tình nguyện viên trở về quá khứ giải cứu tổ tiên Homo Sapiens.',
   subTabs: [
     {
       id: 'society',
-      label: 'Homo Symbiosis & 3 Nhánh',
+      label: 'Kết cấu xã hội',
       blocks: [
         {
           type: 'callout',
@@ -27,13 +26,13 @@ window.WORLDS.ouroboros.timeline3 = {
         },
         {
           type: 'symbiosis-dossier',
-          storyTitle: 'Hồ Sơ Sinh Học & Văn Hóa Homo Symbiosis',
+          storyTitle: 'Hồ Sơ Sinh Học và Văn Hóa',
           branchesTitle: 'Cấu Trúc Ba Nhánh Xã Hội (Điều Hành Qua Điện Cộng Hưởng)',
           chapters: [
             {
-              num: 'CHƯƠNG I · SINH HỌC',
-              tabLabel: 'Diện mạo & Dấu ấn',
-              title: 'Đặc điểm Sinh học, Văn hóa & Dấu ấn Cộng sinh',
+              num: 'CHƯƠNG I · ĐẶC ĐIỂM',
+              tabLabel: 'Sinh học và Văn hóa',
+              title: 'Đặc điểm Sinh học, Văn hóa, Dấu ấn Cộng sinh',
               subtitle: 'Tuổi thọ 200–300 năm · Máu tự chữa lành',
               paragraphs: [
                 'Cư dân *Homo Symbiosis* mang vẻ đẹp thanh thoát, thuần khiết, trên cơ thể giữ lại **1–2 Dấu ấn Cộng sinh tinh tế** (đôi tai thú mềm mại, cặp sừng nhỏ trong suốt như nhánh san hô, cánh bướm phát quang, đồng tử hổ phách, hoặc đường vân phát sáng dưới da như mạch lá).',
@@ -43,8 +42,8 @@ window.WORLDS.ouroboros.timeline3 = {
             },
             {
               num: 'CHƯƠNG II · TINH HẠCH',
-              tabLabel: 'Trái tim & Hòa Nhịp',
-              title: 'Sự Tiến Hóa Của Tinh Hạch Cộng Sinh & Nghi Thức "Hòa Nhịp"',
+              tabLabel: 'Tinh Hạch Cộng Sinh',
+              title: 'Sự Tiến Hóa Của Tinh Hạch Cộng Sinh và Nghi Thức "Hòa Nhịp"',
               subtitle: 'Tiêu biến hoàn toàn 5 cấp bậc sát phạt',
               paragraphs: [
                 'Sau một thiên niên kỷ hòa bình, Tinh hạch của *Homo Symbiosis* đã tiêu biến hoàn toàn sự phân chia 5 cấp bậc và 5 phân hệ sát phạt cũng như hình thái nhộng máu dữ dội của Tuyến 2. Mỗi cá thể sinh ra đều mang một viên **Tinh hạch Cộng Sinh** duy nhất nằm ngay giữa lồng ngực, hòa làm một với trái tim và tỏa ánh sáng sinh học dịu nhẹ ẩn dưới làn da ngực trái (kết tinh thành hình hài thanh khiết như nụ hoa, giọt sương, cánh bướm hoặc nhánh san hô mềm mại).',
@@ -54,9 +53,9 @@ window.WORLDS.ouroboros.timeline3 = {
             },
             {
               num: 'CHƯƠNG III · THẤU CẢM',
-              tabLabel: 'Tiếng Vọng Cổ Đại',
-              title: 'Sóng Thấu Cảm Sinh Học & Hội Chứng "Tiếng Vọng Cổ Đại"',
-              subtitle: 'Xã hội không lời nói dối & Ký ức 1.200 năm',
+              tabLabel: 'Sóng Thấu Cảm Sinh Học',
+              title: 'Sóng Thấu Cảm Sinh Học và Hội Chứng "Tiếng Vọng Cổ Đại"',
+              subtitle: 'Xã hội không lời nói dối',
               paragraphs: [
                 'Vì Tinh hạch nơi lồng ngực phản chiếu trực tiếp cảm xúc thật qua **Sóng Thấu Cảm Sinh Học**, trong xã hội của họ **không tồn tại khái niệm nói dối hay phản bội** (nếu tiếp xúc với một người mang sát khí hoặc nỗi đau bi thương bất thường, họ sẽ cảm nhận được ngay luồng sóng xáo trộn lạnh lẽo đó và tìm cách dùng âm nhạc cộng hưởng cùng nghi thức *Hòa Nhịp Tinh Hạch* để xoa dịu).',
                 'Tuy nhiên, sâu trong chuỗi DNA của họ vẫn ngủ vùi ký ức di truyền từ thời tận thế 1.200 năm trước, khiến họ thỉnh thoảng thức giấc trong nước mắt giữa những **Đêm Cực Quang Xanh Ngọc** (khi *Giếng Trời* nạp năng lượng) bởi những cơn ác mộng đẫm máu của **Hội chứng "Tiếng Vọng Cổ Đại"**.'
@@ -88,7 +87,7 @@ window.WORLDS.ouroboros.timeline3 = {
               tone: 'refraction',
               badge: 'LƯỢNG TỬ · QUANG NĂNG · GIẾNG TRỜI',
               title: 'Nhánh Khúc Xạ',
-              colors: 'Xanh cyan · Bạc ánh kim · Cầu vồng',
+              colors: 'Xanh lục lam · Bạc ánh kim · Cầu vồng',
               powerText:
                 'Tinh hạch mang sắc **xanh ngọc bích phát quang (cyan), bạc ánh kim hoặc cầu vồng khúc xạ ánh sáng**, bên trong kết tinh thành những đường vân hình học đối xứng tinh xảo như bông tuyết hoặc quỹ đạo lượng tử. Nhịp hạch trong trẻo như tiếng chuông pha lê, chuyên điều hướng luồng quang năng, bẻ cong ánh sáng, duy trì *Luồng Tuyến Quang Học* và vận hành vòng gia tốc **Giếng Trời**.',
               stanceText:
@@ -100,7 +99,7 @@ window.WORLDS.ouroboros.timeline3 = {
     },
     {
       id: 'ecosystem',
-      label: 'Hệ sinh thái & Linh thú',
+      label: 'Hệ sinh thái',
       blocks: [
         {
           type: 'callout',
@@ -223,7 +222,7 @@ window.WORLDS.ouroboros.timeline3 = {
     },
     {
       id: 'map',
-      label: 'Bản đồ 4 Khu vực',
+      label: 'Bản đồ',
       blocks: [
         {
           type: 'map-explorer',

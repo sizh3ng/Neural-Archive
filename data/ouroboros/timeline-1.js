@@ -9,7 +9,7 @@ window.WORLDS.ouroboros.timeline1 = {
   subtitle: 'Kỷ Nguyên Tiền Tận Thế — Biopunk',
   metaChips: [
     { label: 'Mốc thời gian', value: '30 ngày trước Ngày Số 0 (đại dịch bùng phát)' },
-    { label: 'Chủng loại', value: 'Homo Sapiens (Người thường)' }
+    { label: 'Chủng loài', value: 'Homo Sapiens (Người thường)' }
   ],
   bannerQuote:
     'Nhiệm Vụ Chính: Điều tra dự án "Thuốc Trường Sinh" tuyệt mật của Tập đoàn Sinh học Aeterna và ngăn chặn thảm họa phát tán virus.',

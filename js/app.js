@@ -2,13 +2,13 @@
   const WORLD_META = {
     ouroboros: {
       title: 'Ouroboros',
-      desc: 'Giải mã cốt truyện ẩn · Vòng lặp 30 ngày sinh tử',
+      desc: 'Giải mã cốt truyện ẩn',
       mood: '(ㅅ´˘`) loop-sync',
       tabs: ['core', 'timeline1', 'timeline2', 'timeline3', 'classified']
     },
     chronos: {
       title: 'Chronos',
-      desc: 'Thế giới mở sandbox · Trục tuyến tính 1.200 năm',
+      desc: 'Thế giới mở sandbox',
       mood: 'ദ്ദിˉ͈̀꒳ˉ͈́ )✧ sandbox',
       tabs: ['core', 'timeline1', 'timeline2', 'timeline3']
     }
@@ -247,9 +247,22 @@
 
   function switchWorld(nextWorld) {
     if (nextWorld === currentWorld) return;
+    const prevTab = currentTab;
+    const prevSubTab = currentSubTabMap[prevTab];
+
     currentWorld = nextWorld;
-    currentTab = 'core';
+    const allowedTabs = WORLD_META[currentWorld].tabs;
+    currentTab = allowedTabs.indexOf(prevTab) >= 0 ? prevTab : 'core';
+
     currentSubTabMap = {};
+    if (currentTab === prevTab && prevSubTab) {
+      const targetSec = getWorldData(currentWorld)[currentTab];
+      const hasSub = targetSec && Array.isArray(targetSec.subTabs) &&
+        targetSec.subTabs.some(function (s) { return s.id === prevSubTab; });
+      if (hasSub) {
+        currentSubTabMap[currentTab] = prevSubTab;
+      }
+    }
 
     const url = new URL(window.location.href);
     url.searchParams.set('world', currentWorld);
@@ -264,7 +277,7 @@
     applyThemeAndHeader(currentTab);
 
     transitionViewport(function () {
-      renderCurrentTab();
+      renderCurrentTab(currentSubTabMap[currentTab]);
     });
   }
 

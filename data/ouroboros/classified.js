@@ -5,15 +5,10 @@ window.WORLDS.ouroboros.classified = {
   theme: 'classified',
   icon: '◈',
   navTitle: 'Lưu Trữ Tối Cao',
-  title: 'Hồ Sơ Giải Mã Toàn Diện: Cấu Trúc "OUROBOROS"',
-  subtitle: 'Cơ sở Vật lý Lượng tử, Hai Vòng Lặp Đồng Tâm & Hệ thống Đa Kết Cục',
-  kaomoji: '(✧ω✧)',
-  metaChips: [
-    { label: 'Mật mã khởi nguyên', value: 'Hiệu ứng cánh bướm lượng tử' },
-    { label: 'Cấu trúc thời gian', value: 'Một vũ trụ duy nhất (Single-Universe) · 1.210 năm' }
-  ],
+  title: 'Hồ Sơ Giải Mã Toàn Diện: Cấu Trúc "Ouroboros"',
+  subtitle: 'Cơ sở Vật lý Lượng tử, Hai Vòng Lặp Đồng Tâm, Hệ thống Đa Kết Cục',
   bannerQuote:
-    'LƯU Ý & TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM: Toàn bộ bối cảnh, nhân vật, tổ chức, sự kiện lịch sử và hệ thống thế giới trong hồ sơ này hoàn toàn là sản phẩm hư cấu, được xây dựng duy nhất cho mục đích giải trí. Các khái niệm được nhắc đến trong tác phẩm chỉ là sự tìm hiểu khái quát ở bề nổi và được biến tấu để phục vụ cốt truyện giả tưởng. Nội dung tại đây hoàn toàn không mang tính học thuật hay chính xác về mặt khoa học thực tế, vui lòng không tham khảo.',
+    '**DISCLAIMER**: Toàn bộ bối cảnh, nhân vật, tổ chức, sự kiện lịch sử và hệ thống thế giới trong hồ sơ này hoàn toàn là sản phẩm hư cấu, được xây dựng duy nhất cho mục đích giải trí. Các khái niệm được nhắc đến trong tác phẩm chỉ là sự tìm hiểu khái quát ở bề nổi và được biến tấu để phục vụ cốt truyện giả tưởng. Nội dung tại đây hoàn toàn không mang tính học thuật hay chính xác về mặt khoa học thực tế, vui lòng không tham khảo.',
   subTabs: [
     {
       id: 'loops',
@@ -375,7 +370,7 @@ window.WORLDS.ouroboros.classified = {
         {
           type: 'endings-showcase',
           title: 'Hệ Thống Phân Nhánh Kết Cục (Endings Archive)',
-          hint: 'Chọn từng nấc kết cục để xem điều kiện & hệ quả lịch sử',
+          hint: 'Chọn từng nấc kết cục để xem điều kiện và hệ quả lịch sử',
           items: [
             {
               id: 'end-bad',

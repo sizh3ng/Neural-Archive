@@ -650,6 +650,23 @@ body {
   line-height: 1.6;
 }
 
+/* Làm nổi bật riêng khung Disclaimer của Cổng Lưu Trữ Tối Cao */
+body[data-theme="classified"] .banner-quote {
+  padding: 0.95rem 1.2rem;
+  border: 1px solid rgba(255, 218, 130, 0.52);
+  border-left: 4px solid #ffe094;
+  background: linear-gradient(120deg, rgba(255, 218, 130, 0.13), rgba(246, 169, 207, 0.07) 65%, rgba(15, 14, 28, 0.88));
+  color: #f9efda;
+  font-weight: 400;
+  box-shadow: 0 10px 30px rgba(255, 218, 130, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+body[data-theme="classified"] .banner-quote strong {
+  color: #ffe29a;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
 /* Sub-tab Pills */
 .subtabs-bar {
   display: flex;

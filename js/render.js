@@ -381,6 +381,19 @@
         pHtml += '</div>';
       }
 
+      if (Array.isArray(item.compare) && item.compare.length) {
+        pHtml += '<div class="pi-compare">';
+        item.compare.forEach(function (c) {
+          pHtml +=
+            '<div class="pi-compare-card" data-tone="' + escapeHtml(c.tone || 'safe') + '">' +
+            (c.badge ? '<span class="pi-cmp-badge">' + escapeHtml(c.badge) + '</span>' : '') +
+            '<h5 class="pi-cmp-title">' + formatRichText(c.title) + '</h5>' +
+            '<p class="pi-cmp-text">' + formatRichText(c.text) + '</p>' +
+            '</div>';
+        });
+        pHtml += '</div>';
+      }
+
       if (item.callout) {
         pHtml += renderCalloutHtml(item.callout);
       }
@@ -783,28 +796,6 @@
           zoneBtns.push(btn);
           axis.appendChild(btn);
         });
-
-        let touchStartX = 0;
-        let touchStartY = 0;
-        inspector.addEventListener('touchstart', function (e) {
-          if (e.touches && e.touches.length === 1) {
-            touchStartX = e.touches[0].clientX;
-            touchStartY = e.touches[0].clientY;
-          }
-        }, { passive: true });
-
-        inspector.addEventListener('touchend', function (e) {
-          if (window.innerWidth > 880 || !e.changedTouches || !e.changedTouches.length) return;
-          const dx = e.changedTouches[0].clientX - touchStartX;
-          const dy = e.changedTouches[0].clientY - touchStartY;
-          if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-            if (dx < 0) {
-              switchZone((activeZoneIdx + 1) % zones.length, 'next');
-            } else {
-              switchZone((activeZoneIdx - 1 + zones.length) % zones.length, 'prev');
-            }
-          }
-        }, { passive: true });
 
         renderZoneInspector(zones[activeZoneIdx], activeSpotIdx);
         explorer.appendChild(axis);
@@ -1455,7 +1446,7 @@
         modeBar.className = 'sc-mode-bar';
         modeBar.innerHTML =
           '<button type="button" class="sc-mode-btn is-active" data-sc-mode="races">✦ Bốn Nhóm Sinh Tồn</button>' +
-          '<button type="button" class="sc-mode-btn" data-sc-mode="zombies">◈ Bầy Đàn Zombie (5 Chủng)</button>';
+          '<button type="button" class="sc-mode-btn" data-sc-mode="zombies">◈ Bầy Đàn Zombie</button>';
         wrapper.appendChild(modeBar);
 
         const stage = document.createElement('div');
