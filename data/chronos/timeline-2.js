@@ -758,7 +758,7 @@ window.WORLDS.chronos.timeline2 = {
               shortTitle: 'Sóng Dung Hợp Sinh Quyển',
               shortSub: 'Cầu nối sang Tuyến 3',
               badge: 'HƯỚNG 2B · KHÔNG NGĂN ĐƯỢC TRÁO LÕI',
-              title: 'Phát Tán "SÓNG DUNG HỢP SINH QUYỂN"',
+              title: 'Phát Tán "Sóng Dung Hợp Sinh Quyển"',
               subtitle: 'Kỷ Nguyên Đại Dung Hợp & Sự Tuyệt Chủng Dần Của Homo Sapiens',
               sections: [
                 {

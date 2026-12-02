@@ -2,24 +2,25 @@
   const WORLD_META = {
     ouroboros: {
       title: 'Ouroboros',
-      desc: 'Giải mã cốt truyện ẩn',
+      desc: 'Giải mã cốt truyện ẩn · Vòng lặp 30 ngày sinh tử',
       mood: '(ㅅ´˘`) loop-sync',
-      tabs: ['core', 'timeline1', 'timeline2', 'timeline3', 'classified']
+      tabs: ['core', 'timeline1', 'timeline2', 'timeline3', 'calendar', 'classified']
     },
     chronos: {
       title: 'Chronos',
-      desc: 'Thế giới mở sandbox',
+      desc: 'Thế giới mở sandbox · Trục tuyến tính 1.200 năm',
       mood: 'ദ്ദിˉ͈̀꒳ˉ͈́ )✧ sandbox',
-      tabs: ['core', 'timeline1', 'timeline2', 'timeline3']
+      tabs: ['core', 'timeline1', 'timeline2', 'timeline3', 'calendar']
     }
   };
 
   const TAB_DEFAULTS = {
-    core: { icon: '❖', navTitle: 'Quy Tắc Cốt Lõi', theme: 'core', tag: '✧ SYSTEM CORE' },
-    timeline1: { icon: '☽', navTitle: 'Tuyến 1 · Địa Đàng', theme: 'biopunk', tag: '☽ BIOPUNK ERA' },
-    timeline2: { icon: '✦', navTitle: 'Tuyến 2 · Hải Đăng', theme: 'apocalypse', tag: '✦ APOCALYPSE ERA' },
-    timeline3: { icon: '☼', navTitle: 'Tuyến 3 · Rạng Đông', theme: 'solarpunk', tag: '☼ SOLARPUNK ERA' },
-    classified: { icon: '◈', navTitle: 'Lưu Trữ Tối Cao', theme: 'classified', tag: '◈ CLASSIFIED ARCHIVE' }
+    core: { icon: '❖', navTitle: 'I. Quy Tắc Cốt Lõi', theme: 'core', tag: '✧ SYSTEM CORE' },
+    timeline1: { icon: '☽', navTitle: 'II. Tuyến 1 · Địa Đàng', theme: 'biopunk', tag: '☽ BIOPUNK ERA' },
+    timeline2: { icon: '✦', navTitle: 'III. Tuyến 2 · Hải Đăng', theme: 'apocalypse', tag: '✦ APOCALYPSE ERA' },
+    timeline3: { icon: '☼', navTitle: 'IV. Tuyến 3 · Rạng Đông', theme: 'solarpunk', tag: '☼ SOLARPUNK ERA' },
+    calendar: { icon: '◷', navTitle: 'Hệ thống niên đại', theme: 'calendar', tag: '◷ CHRONOLOGY ARCHIVE' },
+    classified: { icon: '◈', navTitle: 'V. Lưu Trữ Tối Cao', theme: 'classified', tag: '◈ CLASSIFIED ARCHIVE' }
   };
 
   const el = {
@@ -361,6 +362,19 @@
                   cardId: 'map:' + z.id + ':' + sp.id
                 });
               });
+            });
+            } else if (block.type === 'calendar-almanac') {
+            const erasText = (block.eras || []).map(function (er) {
+              const safeDawn = (!er.requireUnlock || unlocked) ? (er.dawnCard || '') : '';
+              return JSON.stringify(er.navTitle) + ' ' + JSON.stringify(er.seasons || '') + ' ' + JSON.stringify(er.cards || '') + ' ' + JSON.stringify(safeDawn);
+            }).join(' ');
+            entries.push({
+              title: block.title || sub.label,
+              meta: tabLabel,
+              text: (block.title || '') + ' ' + erasText,
+              tabKey: tabKey,
+              subTabId: sub.id,
+              cardId: null
             });
             } else if (block.type === 'evolution' || block.type === 'ledger' || block.type === 'flashcards' || block.type === 'pill-inspector' || block.type === 'network-hub' || block.type === 'endings-showcase' || block.type === 'concentric-loops' || block.type === 'physics-lab' || block.type === 'species-codex' || block.type === 'symbiosis-dossier' || block.type === 'biome-layers' || block.type === 'branch-tree') {
             const itemsText = JSON.stringify(block.items || block.infraItems || block.nodes || '') + ' ' + JSON.stringify(block.thread || '') + ' ' + JSON.stringify(block.races || '') + ' ' + JSON.stringify(block.zombies || '') + ' ' + JSON.stringify(block.chapters || '') + ' ' + JSON.stringify(block.branches || '') + ' ' + JSON.stringify(block.layers || '');

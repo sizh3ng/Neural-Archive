@@ -86,6 +86,17 @@ body[data-theme="classified"] {
   --ambient-two: rgba(246, 169, 207, 0.18);
 }
 
+/* Hệ thống niên đại (Xanh lơ thiên văn + Vàng đồng thời gian) */
+body[data-theme="calendar"] {
+  --theme-accent: #9ee8ff;
+  --theme-accent-2: #f5d08a;
+  --theme-soft: rgba(158, 232, 255, 0.11);
+  --theme-border: rgba(158, 232, 255, 0.34);
+  --theme-glow: rgba(158, 232, 255, 0.22);
+  --ambient-one: rgba(158, 232, 255, 0.18);
+  --ambient-two: rgba(245, 208, 138, 0.15);
+}
+
 .ambient-glow {
   transition: background 0.8s var(--ease-lyric);
 }
