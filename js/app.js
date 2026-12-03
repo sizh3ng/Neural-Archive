@@ -480,7 +480,8 @@
 
         ctx.beginPath();
         ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(160, 226, 255, ' + d.a + ')';
+        const isLight = window.NeuralTheme && window.NeuralTheme.isLight();
+        ctx.fillStyle = (isLight ? 'rgba(62, 86, 126, ' : 'rgba(160, 226, 255, ') + d.a + ')';
         ctx.fill();
       }
       requestAnimationFrame(draw);
