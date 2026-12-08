@@ -5,7 +5,7 @@ window.WORLDS.chronos.calendar = {
   theme: 'calendar',
   icon: '◷',
   navTitle: 'Hệ thống niên đại',
-  title: 'Hệ Thống Lịch Pháp & Niên Đại Lịch Sử',
+  title: 'Hệ Thống Lịch Pháp × Niên Đại Lịch Sử',
   subtitle: 'Trục thời gian tuyến tính 1.200 năm được đánh dấu bằng ba hệ thống lịch pháp qua ba kỷ nguyên',
   bannerQuote:
     'Từ dương lịch chuẩn xác trên vòng tay Bio-Link thời tiền tận thế, tới hai mùa khí quyển khắc nghiệt thời Thiên Khải, và nhịp 4 mùa sinh thái vô hạn của nền văn minh Cộng Sinh.',
@@ -164,14 +164,14 @@ window.WORLDS.chronos.calendar = {
               sheetSub: '12 Tháng × 30 Ngày · Nhịp điệu thiên nhiên',
               initialIndex: 0,
               footerNote:
-                'Tính Năm 01 từ thời điểm *Sóng Dung Hợp Sinh Quyển* lắng xuống và mầm *Cây Thế Giới* đầu tiên đâm chồi. Thay vì gọi tên tháng bằng những con số khô khan của người cổ đại, **Chủng Cộng Sinh (Homo Symbiosis)** chia một năm thành **4 Mùa Sinh Thái (12 Tháng × 30 ngày/tháng)** gắn liền với nhịp điệu của thiên nhiên.',
+                'Tính Năm 01 từ thời điểm *Sóng Dung Hợp Sinh Quyển* lắng xuống và mầm *Cây Thế Giới* đầu tiên đâm chồi. Cư dân chia một năm thành **4 Mùa Sinh Thái (12 Tháng × 30 ngày/tháng)** gắn liền với nhịp điệu của thiên nhiên.',
               milestones: [
                 {
                   code: '01',
                   shortTag: 'Xuân',
                   dateLabel: 'MÙA NẢY MẦM (XUÂN)',
                   tone: 'mint',
-                  badge: 'MÙA SINH THÁI I · 3 THÁNG × 30 NGÀY',
+                  badge: 'MÙA SINH THÁI I',
                   title: 'Mùa Nảy Mầm — Ba Tháng Đầu Xuân',
                   months: ['Tháng Chồi Non (T1)', 'Tháng Sương Mai (T2)', 'Tháng Hoa Chuông (T3)'],
                   paragraphs: [
@@ -183,7 +183,7 @@ window.WORLDS.chronos.calendar = {
                   shortTag: 'Hạ',
                   dateLabel: 'MÙA QUANG HỢP (HẠ)',
                   tone: 'amber',
-                  badge: 'MÙA SINH THÁI II · 3 THÁNG × 30 NGÀY',
+                  badge: 'MÙA SINH THÁI II',
                   title: 'Mùa Quang Hợp — Ba Tháng Mùa Hạ',
                   months: ['Tháng Nắng Trong (T4)', 'Tháng Vòm Sao (T5)', 'Tháng Mật Hoa (T6)'],
                   paragraphs: [
@@ -195,7 +195,7 @@ window.WORLDS.chronos.calendar = {
                   shortTag: 'Thu',
                   dateLabel: 'MÙA KẾT HẠT (THU)',
                   tone: 'coral',
-                  badge: 'MÙA SINH THÁI III · 3 THÁNG × 30 NGÀY',
+                  badge: 'MÙA SINH THÁI III',
                   title: 'Mùa Kết Hạt — Ba Tháng Mùa Thu',
                   months: ['Tháng Gió Pha Lê (T7)', 'Tháng Quả Lưu Ly (T8)', 'Tháng Hổ Phách (T9)'],
                   paragraphs: [
@@ -207,7 +207,7 @@ window.WORLDS.chronos.calendar = {
                   shortTag: 'Đông',
                   dateLabel: 'MÙA TĨNH DƯỠNG (ĐÔNG)',
                   tone: 'cyan',
-                  badge: 'MÙA SINH THÁI IV · 3 THÁNG × 30 NGÀY',
+                  badge: 'MÙA SINH THÁI IV',
                   title: 'Mùa Tĩnh Dưỡng — Ba Tháng Cuối Năm',
                   months: ['Tháng Mưa Ngọc (T10)', 'Tháng Tuyết Trắng (T11)', 'Tháng Rễ Sâu (T12)'],
                   paragraphs: [

@@ -2,13 +2,13 @@
   const WORLD_META = {
     ouroboros: {
       title: 'Ouroboros',
-      desc: 'Giải mã cốt truyện ẩn · Vòng lặp 30 ngày sinh tử',
+      desc: 'Giải mã cốt truyện ẩn',
       mood: '(ㅅ´˘`) loop-sync',
       tabs: ['core', 'timeline1', 'timeline2', 'timeline3', 'calendar', 'classified']
     },
     chronos: {
       title: 'Chronos',
-      desc: 'Thế giới mở sandbox · Trục tuyến tính 1.200 năm',
+      desc: 'Thế giới mở sandbox',
       mood: 'ദ്ദിˉ͈̀꒳ˉ͈́ )✧ sandbox',
       tabs: ['core', 'timeline1', 'timeline2', 'timeline3', 'calendar']
     }

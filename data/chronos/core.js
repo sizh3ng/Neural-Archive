@@ -6,7 +6,7 @@ window.WORLDS.chronos.core = {
   icon: '❖',
   navTitle: 'Quy Tắc Cốt Lõi',
   title: 'Hệ Thống Thần Kinh Thực Tế Ảo — Chronos',
-  subtitle: 'Cẩm nang Thế giới × Hồ sơ Kỷ nguyên · Thế giới mở VR thuần túy',
+  subtitle: 'Cẩm nang Thế giới × Hồ sơ Kỷ nguyên · Thế giới mở thuần túy',
   kaomoji: 'ദ്ദിˉ͈̀꒳ˉ͈́ )✧',
   bannerQuote:
     'Người chơi nằm trong Khoang Kết Nối Thần Kinh Toàn Phần đồng bộ 100% sóng não với siêu máy chủ lượng tử sinh học CHRONOS. Tự do chọn mốc ngày khởi đầu, sinh tồn và chuyển tiếp trực tiếp qua các kỷ nguyên lịch sử.',
