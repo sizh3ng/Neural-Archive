@@ -5101,7 +5101,7 @@ body.is-boot-anim .vr-frame {
   padding-bottom: 4px;
 }
 
-/* --- Hệ Thống Niên Đại: Giao Diện Tờ Lịch Kỷ Nguyên --- */
+/* --- Hệ Thống Niên Đại: Đĩa Thời Gian Xoay WOVE (1 Khung Gọn Thoáng) --- */
 .cal-era-nav {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -5109,82 +5109,37 @@ body.is-boot-anim .vr-frame {
   margin-bottom: 1.05rem;
 }
 
-.cal-era-btn {
-  text-align: left;
-  padding: 0.78rem 0.95rem;
-  border-radius: 14px;
-  border: 1px solid rgba(164, 186, 224, 0.16);
-  background: rgba(255, 255, 255, 0.022);
-  display: flex;
-  flex-direction: column;
-  gap: 0.22rem;
-  transition: all 0.24s ease;
-}
-
-.cal-era-btn:hover {
-  border-color: var(--theme-border);
-  background: rgba(255, 255, 255, 0.045);
-}
-
-.cal-era-btn.is-active {
-  border-color: var(--theme-border);
-  background: var(--theme-soft);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), 0 0 18px var(--theme-glow);
-}
-
-.ceb-year {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  color: var(--theme-accent);
-}
-
-.ceb-name {
-  font-family: var(--font-display);
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-.cal-era-btn.is-active .ceb-name {
-  color: #ffffff;
-}
-
-.cal-stage {
+.cal-dial-card {
   border-radius: 18px;
-  border: 1px solid rgba(164, 186, 224, 0.18);
-  background: rgba(9, 13, 25, 0.88);
-  padding: 1.2rem 1.3rem;
+  border: 1px solid rgba(164, 186, 224, 0.16);
+  background: rgba(8, 12, 24, 0.72);
+  padding: 1.05rem 1.3rem 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.35rem;
+  overflow: hidden;
+  --dial-accent: var(--theme-accent);
+  --dial-soft: var(--theme-soft);
+  --dial-glow: var(--theme-glow);
 }
 
-.cal-stage.is-leaving {
+.cal-dial-card[data-dial-tone="cyan"]   { --dial-accent: #8ce4ff; --dial-soft: rgba(140, 228, 255, 0.14); --dial-glow: rgba(140, 228, 255, 0.38); }
+.cal-dial-card[data-dial-tone="amber"]  { --dial-accent: #f4be7e; --dial-soft: rgba(244, 190, 126, 0.14); --dial-glow: rgba(244, 190, 126, 0.38); }
+.cal-dial-card[data-dial-tone="danger"] { --dial-accent: #ff8e99; --dial-soft: rgba(255, 142, 153, 0.15); --dial-glow: rgba(255, 142, 153, 0.4); }
+.cal-dial-card[data-dial-tone="frost"]  { --dial-accent: #b8cde6; --dial-soft: rgba(184, 205, 230, 0.14); --dial-glow: rgba(184, 205, 230, 0.35); }
+.cal-dial-card[data-dial-tone="mint"]   { --dial-accent: #6ef3c5; --dial-soft: rgba(110, 243, 197, 0.14); --dial-glow: rgba(110, 243, 197, 0.38); }
+.cal-dial-card[data-dial-tone="coral"]  { --dial-accent: #ffa88a; --dial-soft: rgba(255, 168, 138, 0.14); --dial-glow: rgba(255, 168, 138, 0.38); }
+.cal-dial-card[data-dial-tone="gold"]   { --dial-accent: #ffe29a; --dial-soft: rgba(255, 226, 154, 0.15); --dial-glow: rgba(255, 226, 154, 0.42); }
+.cal-dial-card[data-dial-tone="sealed"] { --dial-accent: #94a3b8; --dial-soft: rgba(148, 163, 184, 0.12); --dial-glow: rgba(148, 163, 184, 0.28); }
+
+.cal-dial-card.is-leaving {
   opacity: 0;
   transform: translateY(6px);
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.cal-stage.is-entering {
+.cal-dial-card.is-entering {
   animation: viewSlideIn 0.36s var(--ease-lyric) both;
-}
-
-/* Xếp dọc từ trên xuống dưới như các tab khác */
-.cal-split {
-  display: flex;
-  flex-direction: column;
-  gap: 1.05rem;
-}
-
-.cal-sheet {
-  border-radius: 15px;
-  border: 1px solid rgba(164, 186, 224, 0.18);
-  background: rgba(6, 9, 19, 0.78);
-  padding: 1.05rem 1.15rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
 }
 
 .cal-sheet-head {
@@ -5193,395 +5148,436 @@ body.is-boot-anim .vr-frame {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.45rem;
-  padding-bottom: 0.55rem;
-  border-bottom: 1px solid rgba(164, 186, 224, 0.12);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(164, 186, 224, 0.1);
 }
 
 .cal-sheet-title {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   letter-spacing: 0.08em;
   color: var(--theme-accent);
 }
 
 .cal-sheet-sub {
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   color: var(--text-muted);
 }
 
-/* Thanh chuyển Năm & Tháng cho Lịch Aeterna đa năm (Chronos) */
-.cal-controls {
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.cal-year-pills,
-.cal-month-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.cal-ctrl-btn {
-  padding: 0.28rem 0.72rem;
-  border-radius: 999px;
-  border: 1px solid rgba(164, 186, 224, 0.18);
-  background: rgba(255, 255, 255, 0.025);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-secondary);
-  transition: all 0.2s ease;
-}
-
-.cal-ctrl-btn:hover {
-  color: #ffffff;
-  border-color: var(--theme-border);
-}
-
-.cal-ctrl-btn.is-active {
-  color: #07101f;
-  background: var(--theme-accent);
-  border-color: transparent;
-  font-weight: 500;
-}
-
-/* Lịch Aeterna 2147 */
-.cal-aeterna-pair {
+/* Sân khấu mở không lồng thêm hộp hay vách ngăn */
+.cal-dial-stage {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.85rem;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 0.9rem;
+  align-items: stretch;
 }
 
-.cal-month-mini {
-  border-radius: 12px;
-  border: 1px solid rgba(164, 186, 224, 0.14);
-  background: rgba(255, 255, 255, 0.02);
-  padding: 0.75rem;
+.cal-dial-wheel {
+  position: relative;
+  height: 332px;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 13%, #000 87%, transparent 100%);
 }
 
-.cmm-name {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-primary);
-  text-align: center;
-  margin-bottom: 0.5rem;
+.cal-dial-wheel.is-dragging {
+  cursor: grabbing;
 }
 
-.cmm-grid {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 4px;
-  text-align: center;
+.cal-dial-aura {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, var(--dial-soft) 0%, transparent 68%);
+  pointer-events: none;
+  opacity: 0.9;
+  transition: background 0.4s ease, transform 0.3s ease, opacity 0.3s ease;
 }
 
-.cmm-dow {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  color: var(--text-muted);
-  padding-bottom: 4px;
+.cal-dial-wheel.is-dragging .cal-dial-aura {
+  transform: translate(-50%, -50%) scale(1.16);
+  opacity: 1;
 }
 
-.cmm-day {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-secondary);
-  padding: 5px 0;
-  border-radius: 7px;
-  border: 1px solid transparent;
-  transition: all 0.18s ease;
-}
-
-button.cmm-day:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-
-.cmm-day.is-empty {
-  visibility: hidden;
+.cal-dial-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
 
-.cmm-day.is-mark-start {
-  background: rgba(158, 232, 255, 0.18);
-  color: #ffffff;
-  border-color: rgba(158, 232, 255, 0.58);
-  font-weight: 500;
+.cds-track {
+  fill: none;
+  stroke: rgba(164, 186, 224, 0.22);
+  stroke-width: 1.2;
 }
 
-.cmm-day.is-mark-zero {
-  background: rgba(255, 107, 120, 0.25);
-  color: #ffe4e6;
-  border-color: rgba(255, 107, 120, 0.78);
-  box-shadow: 0 0 10px rgba(255, 107, 120, 0.3);
-  font-weight: 600;
+.cds-dash {
+  fill: none;
+  stroke: rgba(164, 186, 224, 0.16);
+  stroke-width: 1;
+  stroke-dasharray: 2 8;
+  animation: dialOrbitDrift 3.6s linear infinite;
 }
 
-.cmm-day.is-window {
-  background: rgba(158, 232, 255, 0.07);
-  color: #cfefff;
+.cds-tick {
+  stroke: rgba(164, 186, 224, 0.24);
+  stroke-width: 1;
+  stroke-linecap: round;
 }
 
-.cmm-day.is-selected {
-  outline: 1.5px solid #ffffff;
-  background: rgba(158, 232, 255, 0.28);
-  color: #ffffff;
+.cds-tick.is-major {
+  stroke: rgba(164, 186, 224, 0.56);
+  stroke-width: 1.35;
 }
 
-/* Lịch Thiên Khải Năm 10: Bảng 12 tháng bấm chọn được */
-.cal-year-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.55rem;
+.cds-focal-arc {
+  fill: none;
+  stroke: var(--dial-accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  opacity: 0.78;
+  filter: drop-shadow(0 0 6px var(--dial-glow));
+  transition: stroke 0.3s ease;
 }
 
-.cal-month-tile {
-  text-align: left;
-  padding: 0.62rem 0.65rem;
-  border-radius: 10px;
-  border: 1px solid rgba(164, 186, 224, 0.14);
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  transition: all 0.2s ease;
+/* Tâm ngắm tiêu điểm HUD + kim chỉ */
+.cal-dial-focal {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--dial-accent);
+  box-shadow: 0 0 14px var(--dial-glow);
+  pointer-events: none;
+  z-index: 3;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.25s var(--ease-lyric);
 }
 
-.cal-month-tile:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.35);
+.cal-dial-focal::before {
+  content: '';
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  border: 1.25px solid var(--dial-accent);
+  opacity: 0.65;
+  animation: dialFocalPulse 2.6s ease-in-out infinite;
 }
 
-.cal-month-tile[data-season="storm"] {
-  background: rgba(255, 110, 125, 0.08);
-  border-color: rgba(255, 110, 125, 0.26);
+.cal-dial-wheel.is-dragging .cal-dial-focal {
+  transform: translate(-50%, -50%) scale(1.22);
 }
 
-.cal-month-tile[data-season="frost"] {
-  background: rgba(148, 163, 184, 0.08);
-  border-color: rgba(148, 163, 184, 0.24);
+.cal-dial-needle {
+  position: absolute;
+  left: calc(100% + 5px);
+  top: 50%;
+  width: 13px;
+  height: 1.5px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, var(--dial-accent), transparent);
+  opacity: 0.88;
 }
 
-.cal-month-tile.is-highlight {
-  border-color: #f4be7e;
-  box-shadow: 0 0 14px rgba(244, 190, 126, 0.18);
+.cal-dial-nodes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
 
-.cal-month-tile.is-selected {
-  outline: 1.5px solid #ffffff;
-  box-shadow: 0 0 18px rgba(158, 232, 255, 0.28);
+.cal-dial-node {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+  will-change: transform, opacity;
 }
 
-.cmt-num {
+.cdn-dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(164, 186, 224, 0.55);
+  border: 1px solid rgba(11, 16, 29, 0.9);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.cal-dial-node.is-active .cdn-dot {
+  opacity: 0;
+}
+
+.cdn-label {
+  position: absolute;
+  left: 24px;
+  top: 0;
+  transform-origin: left center;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.48rem;
+  white-space: nowrap;
+  padding: 0.35rem 0.45rem;
+}
+
+.cdn-num {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 1.15rem;
   font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  transition: color 0.25s ease, font-size 0.25s ease, text-shadow 0.25s ease;
+}
+
+.cdn-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  opacity: 0.72;
+  max-width: 96px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.25s ease, opacity 0.25s ease;
+}
+
+.cal-dial-node:hover .cdn-num {
   color: var(--text-primary);
 }
 
-.cmt-tag {
-  font-size: 0.68rem;
-  color: var(--text-muted);
+.cal-dial-node.is-active .cdn-num {
+  font-size: 1.46rem;
+  font-weight: 600;
+  color: var(--dial-accent);
+  text-shadow: 0 0 18px var(--dial-glow);
 }
 
-.cal-month-tile[data-season="storm"] .cmt-tag { color: #ff9ca6; }
-.cal-month-tile[data-season="frost"] .cmt-tag { color: #bae6fd; }
-.cal-month-tile.is-highlight .cmt-tag { color: #ffe29a; }
-
-/* Lịch Cộng Sinh Năm 1.200: 4 Mùa bấm chọn 12 tháng + Lưới 30 ngày tương tác */
-.cal-seasons-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.65rem;
+.cal-dial-node.is-active .cdn-tag {
+  color: var(--text-primary);
+  opacity: 0.95;
 }
 
-.cal-season-box {
-  padding: 0.75rem 0.85rem;
-  border-radius: 12px;
-  border: 1px solid rgba(164, 186, 224, 0.14);
-  border-top: 2px solid var(--cs-color, #7df5ce);
-  background: rgba(255, 255, 255, 0.02);
+/* Cột thông tin bên phải */
+.cal-dial-info {
+  padding: 1.1rem 0.35rem 0.95rem 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  justify-content: center;
+  min-width: 0;
 }
 
-.csb-name {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--cs-color, #7df5ce);
-}
-
-.csb-month-pills {
+.cdi-inner {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
+  flex-direction: column;
+  gap: 0.85rem;
 }
 
-.csb-month-btn {
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  border: 1px solid rgba(164, 186, 224, 0.18);
-  background: rgba(255, 255, 255, 0.025);
-  font-size: 0.74rem;
-  color: var(--text-secondary);
-  transition: all 0.2s ease;
+.cdi-inner.is-switching {
+  animation: viewSlideIn 0.28s var(--ease-lyric) both;
 }
 
-.csb-month-btn:hover {
-  color: #ffffff;
-  border-color: var(--cs-color, #7df5ce);
-}
-
-.csb-month-btn.is-active {
-  color: #07101f;
-  background: var(--cs-color, #7df5ce);
-  border-color: transparent;
-  font-weight: 500;
-}
-
-.cal-30days {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 5px;
-}
-
-.c30-day {
-  text-align: center;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  padding: 0.42rem 0;
-  border-radius: 8px;
-  border: 1px solid rgba(164, 186, 224, 0.12);
-  background: rgba(255, 255, 255, 0.02);
-  color: var(--text-secondary);
-  transition: all 0.18s ease;
-}
-
-.c30-day:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-}
-
-.c30-day.is-start {
-  border-color: rgba(125, 245, 206, 0.65);
-  background: rgba(125, 245, 206, 0.16);
-  color: #ffffff;
-}
-
-.c30-day.is-dawn-week {
-  border-color: rgba(255, 226, 154, 0.68);
-  background: linear-gradient(135deg, rgba(255, 226, 154, 0.22), rgba(125, 245, 206, 0.18));
-  color: #fff8e6;
-  font-weight: 500;
-  box-shadow: 0 0 10px rgba(255, 226, 154, 0.18);
-}
-
-.c30-day.is-selected {
-  outline: 1.5px solid #ffffff;
-  box-shadow: 0 0 14px rgba(125, 245, 206, 0.35);
-}
-
-/* Thanh hiển thị trạng thái ngày/tháng vừa bấm */
-.cal-status-bar {
-  padding: 0.68rem 0.9rem;
-  border-radius: 11px;
-  border-left: 2.5px solid var(--theme-accent);
-  background: rgba(158, 232, 255, 0.07);
-  font-size: 0.82rem;
-  color: #e6f2ff;
-  line-height: 1.55;
-}
-
-.cal-legend {
+.cdi-hero {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  font-size: 0.72rem;
-  color: var(--text-muted);
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(164, 186, 224, 0.11);
 }
 
-.cal-legend-item {
-  display: inline-flex;
+.cdi-hero-num {
+  font-family: var(--font-mono);
+  font-size: clamp(2.15rem, 3.8vw, 2.75rem);
+  font-weight: 600;
+  line-height: 0.95;
+  color: var(--dial-accent);
+  text-shadow: 0 0 24px var(--dial-glow);
+  flex-shrink: 0;
+}
+
+.cdi-hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+  min-width: 0;
+}
+
+.cdi-badges {
+  display: flex;
   align-items: center;
-  gap: 0.35rem;
+  flex-wrap: wrap;
+  gap: 0.42rem;
 }
 
-.cli-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 3px;
-}
-
-.cal-details {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-}
-
-.cal-detail-card {
-  padding: 0.85rem 0.98rem;
-  border-radius: 14px;
-  border: 1px solid rgba(164, 186, 224, 0.14);
-  background: rgba(255, 255, 255, 0.024);
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.cal-detail-card.is-dawn-card {
-  border-color: rgba(255, 226, 154, 0.55);
-  background: linear-gradient(135deg, rgba(255, 226, 154, 0.12), rgba(125, 245, 206, 0.08));
-}
-
-.cal-detail-card.is-sealed-card {
-  border-style: dashed;
-  border-color: rgba(164, 186, 224, 0.24);
-  background: rgba(255, 255, 255, 0.015);
-}
-
-.cdc-label {
+.cdi-date-pill,
+.cdi-badge {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   letter-spacing: 0.06em;
-  color: var(--theme-accent);
+  padding: 0.16rem 0.56rem;
+  border-radius: 999px;
 }
 
-.cal-detail-card.is-dawn-card .cdc-label {
-  color: #ffe29a;
+.cdi-date-pill {
+  color: var(--dial-accent);
+  background: var(--dial-soft);
+  border: 1px solid var(--dial-accent);
 }
 
-.cdc-title {
-  font-family: var(--font-display);
-  font-size: 0.96rem;
-  font-weight: 500;
-  color: #ffffff;
-}
-
-.cdc-text {
-  font-size: 0.83rem;
+.cdi-badge {
   color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(164, 186, 224, 0.18);
+}
+
+.cdi-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.cdi-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+}
+
+.cdi-months {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+  margin-bottom: 0.18rem;
+}
+
+.cdi-month-chip {
+  font-size: 0.76rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: 999px;
+  border: 1px solid var(--dial-accent);
+  background: var(--dial-soft);
+  color: var(--text-primary);
+}
+
+.cdi-text {
+  font-size: 0.87rem;
+  color: var(--text-secondary);
+  line-height: 1.66;
+}
+
+.cdi-drag-hint {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  opacity: 0.78;
+  margin-top: 0.12rem;
+}
+
+/* Ghi chú nền kỷ nguyên tích hợp gọn ở đáy thẻ */
+.cal-dial-foot {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(164, 186, 224, 0.1);
+}
+
+.cdf-dot {
+  color: var(--theme-accent);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.cdf-text {
+  font-size: 0.82rem;
+  color: var(--text-muted);
   line-height: 1.58;
 }
 
-@media (max-width: 860px) {
-  .cal-era-nav {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .cal-split {
-    grid-template-columns: minmax(0, 1fr);
-  }
+@keyframes dialOrbitDrift {
+  to { stroke-dashoffset: -40; }
 }
 
-@media (max-width: 560px) {
-  .cal-aeterna-pair,
-  .cal-seasons-grid {
+@keyframes dialFocalPulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.42; }
+  50% { transform: scale(1.25); opacity: 0.88; }
+}
+
+@media (max-width: 760px) {
+  .cal-dial-card {
+    padding: 0.95rem 0.95rem 1rem;
+  }
+
+  .cal-dial-stage {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
   }
-  .cal-year-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  .cal-dial-wheel {
+    height: 118px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
   }
-  .cal-stage {
-    padding: 0.95rem;
+
+  .cal-dial-needle {
+    left: 50%;
+    top: auto;
+    bottom: calc(100% + 5px);
+    width: 1.5px;
+    height: 11px;
+    transform: translateX(-50%);
+    background: linear-gradient(0deg, var(--dial-accent), transparent);
+  }
+
+  .cdn-label {
+    left: 28px;
+    top: 0;
+    transform-origin: center center;
+    padding: 0.25rem;
+  }
+
+  .cdn-tag {
+    display: none;
+  }
+
+  .cdn-num {
+    font-size: 1.08rem;
+  }
+
+  .cal-dial-node.is-active .cdn-num {
+    font-size: 1.38rem;
+  }
+
+  .cal-dial-info {
+    padding: 0.6rem 0.1rem 0.45rem;
+  }
+
+  .cdi-hero {
+    gap: 0.72rem;
+  }
+
+  .cdi-hero-num {
+    font-size: 2rem;
+  }
+
+  .cdi-title {
+    font-size: 1.02rem;
   }
 }
 

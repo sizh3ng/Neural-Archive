@@ -365,12 +365,14 @@
             });
             } else if (block.type === 'calendar-almanac') {
             const erasText = (block.eras || []).map(function (er) {
-              const safeDawn = (!er.requireUnlock || unlocked) ? (er.dawnCard || '') : '';
-              return JSON.stringify(er.navTitle) + ' ' + JSON.stringify(er.seasons || '') + ' ' + JSON.stringify(er.cards || '') + ' ' + JSON.stringify(safeDawn);
+              const safeMs = (er.milestones || []).filter(function (m) {
+                return !m.requireUnlock || unlocked;
+              });
+              return JSON.stringify(er.navTitle) + ' ' + JSON.stringify(er.footerNote || '') + ' ' + JSON.stringify(safeMs);
             }).join(' ');
             entries.push({
               title: block.title || sub.label,
-              meta: tabLabel,
+              meta: tabLabel + ' · ' + sub.label,
               text: (block.title || '') + ' ' + erasText,
               tabKey: tabKey,
               subTabId: sub.id,

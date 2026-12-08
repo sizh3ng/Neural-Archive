@@ -2041,420 +2041,397 @@
         eraNav.className = 'cal-era-nav';
 
         const stage = document.createElement('div');
-        stage.className = 'cal-stage';
+        stage.className = 'cal-dial-card';
 
         let activeEra = 0;
 
-        function pad2(n) {
-          return n < 10 ? '0' + n : String(n);
-        }
-
-        function buildGregorianMonthHtml(year, monthIdx, titleText, markStart, markZero, showWindow, selYear, selMonth, selDay) {
-          const daysCount = new Date(year, monthIdx + 1, 0).getDate();
-          const firstDay = new Date(year, monthIdx, 1).getDay();
-          const offset = firstDay === 0 ? 6 : firstDay - 1;
-          const dows = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-
-          let mHtml = '<div class="cal-month-mini">';
-          mHtml += '<p class="cmm-name">' + escapeHtml(titleText) + '</p>';
-          mHtml += '<div class="cmm-grid">';
-          dows.forEach(function (d) {
-            mHtml += '<span class="cmm-dow">' + d + '</span>';
-          });
-          for (let e = 0; e < offset; e += 1) {
-            mHtml += '<span class="cmm-day is-empty">0</span>';
-          }
-          for (let day = 1; day <= daysCount; day += 1) {
-            let cls = 'cmm-day';
-            if (markStart && day === markStart) cls += ' is-mark-start';
-            else if (markZero && day === markZero) cls += ' is-mark-zero';
-            else if (showWindow) cls += ' is-window';
-            if (year === selYear && monthIdx === selMonth && day === selDay) cls += ' is-selected';
-
-            mHtml +=
-              '<button type="button" class="' + cls + '" data-cal-y="' + year + '" data-cal-m="' + monthIdx + '" data-cal-d="' + day + '">' +
-              pad2(day) +
-              '</button>';
-          }
-          mHtml += '</div></div>';
-          return mHtml;
-        }
-
         function fillEraStage(era) {
           const unlocked = options && options.isClassifiedUnlocked;
-          let html = '<div class="cal-split">';
+          const milestones = era.milestones || [];
+          if (!milestones.length) return;
 
-          // Khung tờ lịch ở trên
-          html += '<div class="cal-sheet" id="calSheetWrap"></div>';
+          const maxIdx = milestones.length - 1;
+          let virtualIdx = Math.min(Math.max(era.initialIndex || 0, 0), maxIdx);
+          let activeIdx = Math.round(virtualIdx);
 
-          // Các thẻ thông tin xếp gọn bên dưới từ trên xuống
-          html += '<div class="cal-details">';
-          (era.cards || []).forEach(function (c) {
-            html += '<div class="cal-detail-card">';
-            if (c.label) html += '<span class="cdc-label">' + escapeHtml(c.label) + '</span>';
-            html += '<h4 class="cdc-title">' + formatRichText(c.title) + '</h4>';
-            if (Array.isArray(c.paragraphs)) {
-              c.paragraphs.forEach(function (p) {
-                html += '<p class="cdc-text">' + formatRichText(p) + '</p>';
-              });
-            }
-            if (Array.isArray(c.bullets)) {
-              html += '<ul class="modal-list" style="margin-top:0.3rem">';
-              c.bullets.forEach(function (b) {
-                html += '<li>' + formatRichText(b) + '</li>';
-              });
-              html += '</ul>';
-            }
-            html += '</div>';
+          let html = '<div class="cal-sheet-head">';
+          html += '<span class="cal-sheet-title">' + escapeHtml(era.sheetTitle || '') + '</span>';
+          if (era.sheetSub) html += '<span class="cal-sheet-sub">' + escapeHtml(era.sheetSub) + '</span>';
+          html += '</div>';
+
+          html += '<div class="cal-dial-stage">';
+          html += '<div class="cal-dial-wheel" id="calDialWheel" aria-label="Đĩa thời gian kéo xoay">';
+          html += '<span class="cal-dial-aura" id="calDialAura" aria-hidden="true"></span>';
+          html += '<svg class="cal-dial-svg" id="calDialSvg" aria-hidden="true"></svg>';
+          html += '<span class="cal-dial-focal" id="calDialFocal" aria-hidden="true"><span class="cal-dial-needle"></span></span>';
+          html += '<div class="cal-dial-nodes" id="calDialNodes"></div>';
+          html += '</div>';
+
+          html += '<div class="cal-dial-info" id="calDialInfo"></div>';
+          html += '</div>';
+
+          if (era.footerNote) {
+            html +=
+              '<div class="cal-dial-foot">' +
+              '<span class="cdf-dot" aria-hidden="true">◈</span>' +
+              '<p class="cdf-text">' + formatRichText(era.footerNote) + '</p>' +
+              '</div>';
+          }
+
+          stage.innerHTML = html;
+
+          const wheelEl = stage.querySelector('#calDialWheel');
+          const auraEl = stage.querySelector('#calDialAura');
+          const svgEl = stage.querySelector('#calDialSvg');
+          const focalEl = stage.querySelector('#calDialFocal');
+          const nodesWrap = stage.querySelector('#calDialNodes');
+          const infoEl = stage.querySelector('#calDialInfo');
+          if (!wheelEl || !svgEl || !focalEl || !nodesWrap || !infoEl) return;
+
+          const nodeItems = [];
+          milestones.forEach(function (ms, idx) {
+            const isSealed = Boolean(ms.requireUnlock && !unlocked);
+            const node = document.createElement('button');
+            node.type = 'button';
+            node.className = 'cal-dial-node';
+            node.setAttribute('data-idx', String(idx));
+            node.setAttribute('data-tone', isSealed ? 'sealed' : (ms.tone || 'cyan'));
+            node.innerHTML =
+              '<span class="cdn-dot" aria-hidden="true"></span>' +
+              '<span class="cdn-label">' +
+              '<span class="cdn-num">' + escapeHtml(ms.code || '') + '</span>' +
+              '<span class="cdn-tag">' + escapeHtml(isSealed ? (ms.lockedTag || 'Niêm phong') : (ms.shortTag || '')) + '</span>' +
+              '</span>';
+            nodesWrap.appendChild(node);
+            nodeItems.push(node);
           });
 
-          if (era.dawnCard) {
-            if (era.requireUnlock && !unlocked) {
-              html +=
-                '<div class="cal-detail-card is-sealed-card">' +
-                '<span class="cdc-label">◈ NIÊM PHONG THEO GIAO THỨC NHÂN QUẢ</span>' +
-                '<h4 class="cdc-title">Mốc Chuyển Giao Sau Ngày 30 Tháng Rễ Sâu</h4>' +
-                '<p class="cdc-text">Nội dung mốc chuyển giao đặc biệt này sẽ tự động hiển thị sau khi bạn giải mã xong mục <strong>Lưu Trữ Tối Cao</strong>.</p>' +
-                '</div>';
+          function renderInfoPanel(idx, animate) {
+            const ms = milestones[idx];
+            if (!ms) return;
+            const isSealed = Boolean(ms.requireUnlock && !unlocked);
+            const tone = isSealed ? 'sealed' : (ms.tone || 'cyan');
+
+            infoEl.setAttribute('data-tone', tone);
+            stage.setAttribute('data-dial-tone', tone);
+
+            let iHtml = '<div class="cdi-inner">';
+            iHtml += '<div class="cdi-hero">';
+            iHtml += '<span class="cdi-hero-num">' + escapeHtml(ms.code || '') + '</span>';
+            iHtml += '<div class="cdi-hero-meta">';
+            iHtml += '<div class="cdi-badges">';
+            if (isSealed) {
+              iHtml += '<span class="cdi-date-pill">◈ NIÊM PHONG</span>';
             } else {
-              html += '<div class="cal-detail-card is-dawn-card">';
-              if (era.dawnCard.label) html += '<span class="cdc-label">' + escapeHtml(era.dawnCard.label) + '</span>';
-              html += '<h4 class="cdc-title">' + formatRichText(era.dawnCard.title) + '</h4>';
-              (era.dawnCard.paragraphs || []).forEach(function (p) {
-                html += '<p class="cdc-text">' + formatRichText(p) + '</p>';
-              });
-              html += '</div>';
+              if (ms.dateLabel) iHtml += '<span class="cdi-date-pill">' + escapeHtml(ms.dateLabel) + '</span>';
+              if (ms.badge) iHtml += '<span class="cdi-badge">' + escapeHtml(ms.badge) + '</span>';
+            }
+            iHtml += '</div>';
+            iHtml += '<h4 class="cdi-title">' + formatRichText(isSealed ? (ms.sealedTitle || ms.title) : ms.title) + '</h4>';
+            iHtml += '</div></div>';
+
+            iHtml += '<div class="cdi-body">';
+            if (isSealed) {
+              iHtml += '<p class="cdi-text">' + formatRichText(ms.sealedText || '') + '</p>';
+            } else {
+              if (Array.isArray(ms.months) && ms.months.length) {
+                iHtml += '<div class="cdi-months">';
+                ms.months.forEach(function (mo) {
+                  iHtml += '<span class="cdi-month-chip">' + escapeHtml(mo) + '</span>';
+                });
+                iHtml += '</div>';
+              }
+              if (Array.isArray(ms.paragraphs)) {
+                ms.paragraphs.forEach(function (p) {
+                  iHtml += '<p class="cdi-text">' + formatRichText(p) + '</p>';
+                });
+              }
+              if (Array.isArray(ms.bullets)) {
+                iHtml += '<ul class="modal-list">';
+                ms.bullets.forEach(function (b) {
+                  iHtml += '<li>' + formatRichText(b) + '</li>';
+                });
+                iHtml += '</ul>';
+              }
+            }
+            iHtml += '</div>';
+            iHtml += '<p class="cdi-drag-hint">⇄ Kéo xoay đĩa tròn hoặc chạm trực tiếp vào số mốc</p>';
+            iHtml += '</div>';
+
+            infoEl.innerHTML = iHtml;
+            if (animate) {
+              const inner = infoEl.querySelector('.cdi-inner');
+              if (inner) inner.classList.add('is-switching');
             }
           }
 
-          html += '</div></div>';
-          stage.innerHTML = html;
+          let geom = { isMobile: false, cx: -138, cy: 165, r: 212, stepDeg: 18 };
+          let tickGroupEl = null;
 
-          const sheetWrap = stage.querySelector('#calSheetWrap');
-          if (!sheetWrap) return;
+          function buildTicksSvg(cx, cy, r) {
+            let tHtml = '<g id="calDialTickGroup">';
+            for (let k = 0; k < 80; k += 1) {
+              const rad = (k * 4.5 * Math.PI) / 180;
+              const isMajor = k % 4 === 0;
+              const rIn = isMajor ? r - 8 : r - 4;
+              const rOut = r;
+              const x1 = (cx + rIn * Math.cos(rad)).toFixed(2);
+              const y1 = (cy + rIn * Math.sin(rad)).toFixed(2);
+              const x2 = (cx + rOut * Math.cos(rad)).toFixed(2);
+              const y2 = (cy + rOut * Math.sin(rad)).toFixed(2);
+              tHtml +=
+                '<line class="cds-tick' + (isMajor ? ' is-major' : '') +
+                '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+            }
+            tHtml += '</g>';
+            return tHtml;
+          }
 
-          if (era.kind === 'aeterna') {
-            if (era.allowMultiYear) {
-              // Chronos: Chọn đa năm (2145..2148+) & 12 tháng
-              let selYear = 2147;
-              let selMonth = 10; // Tháng 11 (0-based)
-              let selDay = 1;
+          function buildFocalArcPath(cx, cy, r, startDeg, endDeg) {
+            const a1 = (startDeg * Math.PI) / 180;
+            const a2 = (endDeg * Math.PI) / 180;
+            const x1 = (cx + r * Math.cos(a1)).toFixed(2);
+            const y1 = (cy + r * Math.sin(a1)).toFixed(2);
+            const x2 = (cx + r * Math.cos(a2)).toFixed(2);
+            const y2 = (cy + r * Math.sin(a2)).toFixed(2);
+            return 'M' + x1 + ' ' + y1 + ' A' + r + ' ' + r + ' 0 0 1 ' + x2 + ' ' + y2;
+          }
 
-              function getChronosDayStatus(y, m, d) {
-                if (y >= 2148) {
-                  return 'CHRONOS // ' + pad2(d) + '/' + pad2(m + 1) + '/' + y + ' (Nhánh 1B · Hậu Khủng Hoảng) — Đại dịch đã bị ngăn chặn, thời gian tiếp diễn tự do.';
-                }
-                const zeroMs = new Date(2147, 11, 1).getTime();
-                const pickMs = new Date(y, m, d).getTime();
-                const diff = Math.round((zeroMs - pickMs) / 86400000);
-                if (diff > 0) {
-                  return 'CHRONOS // ' + pad2(d) + '/' + pad2(m + 1) + '/' + y + ' — Giả lập đếm ngược còn ' + diff + ' ngày trước Ngày Số 0 (01/12/2147).';
-                }
-                if (diff === 0) {
-                  return 'CHRONOS // 01/12/2147 — MỐC 00:00:00 · NGÀY SỐ 0 (Rẽ sang Nhánh 1A Đại dịch hoặc Nhánh 1B Ngăn chặn).';
-                }
-                return 'CHRONOS // ' + pad2(d) + '/' + pad2(m + 1) + '/2147 — Hậu 01/12/2147 (đã chuyển tiếp sang Năm 1 Thiên Khải hoặc Hậu Khủng Hoảng).';
+          function computeGeometry() {
+            const rect = wheelEl.getBoundingClientRect();
+            const w = Math.max(rect.width, 220);
+            const h = Math.max(rect.height, 110);
+            const isMobile = window.innerWidth <= 760;
+
+            if (isMobile) {
+              const r = 235;
+              const cx = w / 2;
+              const cy = r + 76;
+              geom = { isMobile: true, cx: cx, cy: cy, r: r, stepDeg: 18 };
+              svgEl.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+              svgEl.innerHTML =
+                '<circle class="cds-dash" cx="' + cx + '" cy="' + cy + '" r="' + (r + 13) + '"/>' +
+                '<circle class="cds-track" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' +
+                buildTicksSvg(cx, cy, r) +
+                '<path class="cds-focal-arc" d="' + buildFocalArcPath(cx, cy, r, -116, -64) + '"/>';
+              focalEl.style.left = cx + 'px';
+              focalEl.style.top = (cy - r) + 'px';
+              if (auraEl) {
+                auraEl.style.left = cx + 'px';
+                auraEl.style.top = (cy - r) + 'px';
               }
-
-              function renderChronosAeterna() {
-                const years = [2145, 2146, 2147, 2148];
-                let sHtml = '<div class="cal-sheet-head">';
-                sHtml += '<span class="cal-sheet-title">' + escapeHtml(era.sheetTitle || '') + '</span>';
-                sHtml += '<span class="cal-sheet-sub">' + (selYear >= 2148 ? 'Nhánh 1B (2148+)' : 'Năm ' + selYear) + '</span>';
-                sHtml += '</div>';
-
-                sHtml += '<div class="cal-controls">';
-                sHtml += '<div class="cal-year-pills">';
-                years.forEach(function (yr) {
-                  const act = yr === selYear ? ' is-active' : '';
-                  sHtml += '<button type="button" class="cal-ctrl-btn' + act + '" data-yr="' + yr + '">' + (yr === 2148 ? '2148+' : yr) + '</button>';
-                });
-                sHtml += '</div>';
-                sHtml += '<div class="cal-month-pills">';
-                for (let m = 0; m < 12; m += 1) {
-                  const actM = m === selMonth ? ' is-active' : '';
-                  sHtml += '<button type="button" class="cal-ctrl-btn' + actM + '" data-mo="' + m + '">T' + (m + 1) + '</button>';
-                }
-                sHtml += '</div></div>';
-
-                const isNov2147 = selYear === 2147 && selMonth === 10;
-                const isDec2147 = selYear === 2147 && selMonth === 11;
-                const titleM = 'THÁNG ' + (selMonth + 1) + ' / ' + (selYear === 2148 ? '2148+' : selYear);
-                sHtml += buildGregorianMonthHtml(
-                  selYear,
-                  selMonth,
-                  titleM,
-                  isNov2147 ? 1 : 0,
-                  isDec2147 ? 1 : 0,
-                  false,
-                  selYear,
-                  selMonth,
-                  selDay
-                );
-
-                sHtml += '<div class="cal-status-bar" id="calStatusBar">' + escapeHtml(getChronosDayStatus(selYear, selMonth, selDay)) + '</div>';
-                sHtml +=
-                  '<div class="cal-legend">' +
-                  '<span class="cal-legend-item"><span class="cli-dot" style="background:#9ee8ff"></span>01/11/2147 · Ví dụ mốc 30 ngày</span>' +
-                  '<span class="cal-legend-item"><span class="cli-dot" style="background:#ff6b78"></span>01/12/2147 · Ngày Số 0</span>' +
-                  '</div>';
-
-                sheetWrap.innerHTML = sHtml;
-
-                sheetWrap.querySelectorAll('[data-yr]').forEach(function (b) {
-                  b.addEventListener('click', function () {
-                    selYear = Number(b.getAttribute('data-yr'));
-                    const maxD = new Date(selYear, selMonth + 1, 0).getDate();
-                    if (selDay > maxD) selDay = maxD;
-                    renderChronosAeterna();
-                  });
-                });
-                sheetWrap.querySelectorAll('[data-mo]').forEach(function (b) {
-                  b.addEventListener('click', function () {
-                    selMonth = Number(b.getAttribute('data-mo'));
-                    const maxD = new Date(selYear, selMonth + 1, 0).getDate();
-                    if (selDay > maxD) selDay = maxD;
-                    renderChronosAeterna();
-                  });
-                });
-                sheetWrap.querySelectorAll('[data-cal-d]').forEach(function (b) {
-                  b.addEventListener('click', function () {
-                    selDay = Number(b.getAttribute('data-cal-d'));
-                    renderChronosAeterna();
-                  });
-                });
-              }
-
-              renderChronosAeterna();
             } else {
-              // Ouroboros: Cố định 2147 (Tháng 11 & 12)
-              let selM = 10;
-              let selD = 1;
-
-              function getOuroDayStatus(m, d) {
-                if (m === 10) {
-                  const left = 31 - d;
-                  if (d === 1) return 'Bio-Link Sync: 01/11/2147 — Còn 30 ngày · Khởi đầu đếm ngược, cuối thu mưa axit ở The Roots.';
-                  return 'Bio-Link Sync: ' + pad2(d) + '/11/2147 — Còn ' + left + ' ngày trước Ngày Số 0 (01/12/2147).';
-                }
-                if (d === 1) return 'Bio-Link Sync: 01/12/2147 — MỐC 00:00:00 · NGÀY SỐ 0 (Đại dịch bùng phát toàn cầu)!';
-                return 'Bio-Link Sync: ' + pad2(d) + '/12/2147 — Hậu Ngày Số 0 (Tuyến 1 sụp đổ hoặc chuyển tiếp).';
+              const r = 212;
+              const cx = -138;
+              const cy = h / 2;
+              geom = { isMobile: false, cx: cx, cy: cy, r: r, stepDeg: 18 };
+              svgEl.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+              svgEl.innerHTML =
+                '<circle class="cds-dash" cx="' + cx + '" cy="' + cy + '" r="' + (r + 13) + '"/>' +
+                '<circle class="cds-track" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' +
+                buildTicksSvg(cx, cy, r) +
+                '<path class="cds-focal-arc" d="' + buildFocalArcPath(cx, cy, r, -26, 26) + '"/>';
+              focalEl.style.left = (cx + r) + 'px';
+              focalEl.style.top = cy + 'px';
+              if (auraEl) {
+                auraEl.style.left = (cx + r) + 'px';
+                auraEl.style.top = cy + 'px';
               }
-
-              function renderOuroAeterna() {
-                let sHtml = '<div class="cal-sheet-head">';
-                sHtml += '<span class="cal-sheet-title">' + escapeHtml(era.sheetTitle || '') + '</span>';
-                if (era.sheetSub) sHtml += '<span class="cal-sheet-sub">' + escapeHtml(era.sheetSub) + '</span>';
-                sHtml += '</div>';
-
-                sHtml += '<div class="cal-aeterna-pair">';
-                sHtml += buildGregorianMonthHtml(2147, 10, 'THÁNG 11 / 2147', 1, 0, true, 2147, selM, selD);
-                sHtml += buildGregorianMonthHtml(2147, 11, 'THÁNG 12 / 2147', 0, 1, false, 2147, selM, selD);
-                sHtml += '</div>';
-
-                sHtml += '<div class="cal-status-bar">' + escapeHtml(getOuroDayStatus(selM, selD)) + '</div>';
-                sHtml +=
-                  '<div class="cal-legend">' +
-                  '<span class="cal-legend-item"><span class="cli-dot" style="background:#9ee8ff"></span>' + escapeHtml(era.startLegend || '01/11/2147') + '</span>' +
-                  '<span class="cal-legend-item"><span class="cli-dot" style="background:#ff6b78"></span>01/12/2147 · Ngày Số 0</span>' +
-                  '</div>';
-
-                sheetWrap.innerHTML = sHtml;
-                sheetWrap.querySelectorAll('[data-cal-d]').forEach(function (b) {
-                  b.addEventListener('click', function () {
-                    selM = Number(b.getAttribute('data-cal-m'));
-                    selD = Number(b.getAttribute('data-cal-d'));
-                    renderOuroAeterna();
-                  });
-                });
-              }
-
-              renderOuroAeterna();
-            }
-          } else if (era.kind === 'apocalypse') {
-            let selM = 12;
-
-            function getApocMonthStatus(m) {
-              if (m === 12) return 'Tháng 12 · Mùa Tro Lạnh — Ngày 01/12, Năm Thứ 10 Thiên Khải: Kích hoạt Tháp Thanh Tẩy trên đỉnh 600m!';
-              if (m === 11) {
-                return era.markMonth11
-                  ? 'Tháng 11 · Mùa Tro Lạnh — Ngày 01/11 bắt đầu mốc 30 ngày cuối cùng trước kích hoạt Tháp Thanh Tẩy.'
-                  : 'Tháng 11 · Mùa Tro Lạnh — Còn 1 tháng trước mốc 01/12 (ví dụ khởi đầu đếm ngược 30 ngày).';
-              }
-              if (m >= 3 && m <= 9) {
-                return 'Tháng ' + m + ' · Mùa Bão Đỏ — Mẫu Thể sinh sản mạnh nhất, Mưa Bào Tử Đỏ trút xuống dày đặc, Rừng Huyết Thực hung hãn.';
-              }
-              return 'Tháng ' + m + ' · Mùa Tro Lạnh — Mùa đông băng giá, mây tro che mặt trời và đêm Cực Quang Đỏ kéo dài 16h/ngày.';
             }
 
-            function renderApocCal() {
-              let sHtml = '<div class="cal-sheet-head">';
-              sHtml += '<span class="cal-sheet-title">' + escapeHtml(era.sheetTitle || '') + '</span>';
-              if (era.sheetSub) sHtml += '<span class="cal-sheet-sub">' + escapeHtml(era.sheetSub) + '</span>';
-              sHtml += '</div>';
+            tickGroupEl = svgEl.querySelector('#calDialTickGroup');
+            updateWheelTransforms();
+          }
 
-              sHtml += '<div class="cal-year-grid">';
-              for (let m = 1; m <= 12; m += 1) {
-                const isStorm = m >= 3 && m <= 9;
-                const season = isStorm ? 'storm' : 'frost';
-                let tag = isStorm ? 'Mùa Bão Đỏ' : 'Mùa Tro Lạnh';
-                let cls = 'cal-month-tile';
-                if (m === 11 && era.markMonth11) {
-                  cls += ' is-highlight';
-                  tag = '01/11 · 30 ngày cuối';
-                }
-                if (m === 12) {
-                  cls += ' is-highlight';
-                  tag = '01/12 · Tháp Thanh Tẩy';
-                }
-                if (m === selM) cls += ' is-selected';
-                sHtml +=
-                  '<button type="button" class="' + cls + '" data-season="' + season + '" data-apoc-m="' + m + '">' +
-                  '<span class="cmt-num">Tháng ' + m + '</span>' +
-                  '<span class="cmt-tag">' + escapeHtml(tag) + '</span>' +
-                  '</button>';
-              }
-              sHtml += '</div>';
-
-              sHtml += '<div class="cal-status-bar">' + escapeHtml(getApocMonthStatus(selM)) + '</div>';
-              sHtml +=
-                '<div class="cal-legend">' +
-                '<span class="cal-legend-item"><span class="cli-dot" style="background:#ff8e99"></span>Mùa Bão Đỏ (T3–T9)</span>' +
-                '<span class="cal-legend-item"><span class="cli-dot" style="background:#94a3b8"></span>Mùa Tro Lạnh (T10–T2)</span>' +
-                '<span class="cal-legend-item"><span class="cli-dot" style="background:#f4be7e"></span>Mốc Tháp Thanh Tẩy</span>' +
-                '</div>';
-
-              sheetWrap.innerHTML = sHtml;
-              sheetWrap.querySelectorAll('[data-apoc-m]').forEach(function (b) {
-                b.addEventListener('click', function () {
-                  selM = Number(b.getAttribute('data-apoc-m'));
-                  renderApocCal();
-                });
-              });
+          function updateWheelTransforms() {
+            const nearest = Math.min(Math.max(Math.round(virtualIdx), 0), maxIdx);
+            if (tickGroupEl) {
+              const tickAngle = -virtualIdx * geom.stepDeg;
+              tickGroupEl.setAttribute(
+                'transform',
+                'rotate(' + tickAngle.toFixed(2) + ' ' + geom.cx + ' ' + geom.cy + ')'
+              );
             }
 
-            renderApocCal();
-          } else if (era.kind === 'symbiosis') {
-            const seasons = era.seasons || [];
-            const allMonths = [];
-            seasons.forEach(function (sn) {
-              (sn.months || []).forEach(function (mo) {
-                allMonths.push({ m: mo.m, name: mo.name, seasonName: sn.name });
-              });
+            nodeItems.forEach(function (node, i) {
+              const diff = i - virtualIdx;
+              const deg = diff * geom.stepDeg;
+              const rot = geom.isMobile ? (deg - 90) : deg;
+              const absDist = Math.abs(diff);
+              const opacity = Math.max(0, 1 - absDist * 0.31);
+              const scale = Math.max(0.76, 1 - absDist * 0.1);
+
+              node.style.transform =
+                'translate3d(' + geom.cx + 'px, ' + geom.cy + 'px, 0) ' +
+                'rotate(' + rot.toFixed(2) + 'deg) ' +
+                'translateX(' + geom.r + 'px)';
+              node.style.opacity = opacity.toFixed(3);
+              node.style.pointerEvents = opacity < 0.08 ? 'none' : 'auto';
+              node.classList.toggle('is-active', i === nearest);
+
+              const label = node.querySelector('.cdn-label');
+              if (label) {
+                label.style.transform = geom.isMobile
+                  ? 'translate(-50%, -50%) rotate(90deg) scale(' + scale.toFixed(3) + ')'
+                  : 'translateY(-50%) scale(' + scale.toFixed(3) + ')';
+              }
             });
+          }
 
-            let selM = 12;
-            let selD = 26;
+          let animRaf = null;
 
-            function getSymDayStatus(m, d) {
-              const mObj = allMonths.find(function (x) { return x.m === m; }) || { name: 'Tháng ' + m, seasonName: '' };
-              if (m === 12 && d >= 26) {
-                return 'Ngày ' + pad2(d) + ' ' + mObj.name + ' — Tuần Lễ Bình Minh: Cực quang Giếng Trời rực rỡ, thả thuyền hoa trên Hồ Gương Tinh Thể & hòa nhạc Điện Cộng Hưởng.';
-              }
-              if (m === 12 && d === 1 && era.markDay1) {
-                return 'Ngày 01 ' + mObj.name + ', Năm 1.200 — Khởi đầu đếm ngược 30 ngày của Tuyến 3 trước Tuần Lễ Bình Minh.';
-              }
-              if (m === 1 && d === 1 && era.requireUnlock && unlocked) {
-                return 'Ngày 01 ' + mObj.name + ', Năm 01 Kỷ Nguyên Bình Minh — Bình minh đầu xuân đón sinh mệnh tái sinh bước ra thực tại (Tuyến: Hậu Ouroboros)!';
-              }
-              return 'Ngày ' + pad2(d) + ' ' + mObj.name + ' · Năm 1.200 Lịch Cộng Sinh — Thuộc ' + mObj.seasonName + '.';
+          function animateToIndex(targetIdx) {
+            if (animRaf) cancelAnimationFrame(animRaf);
+            const clampedTarget = Math.min(Math.max(targetIdx, 0), maxIdx);
+            if (clampedTarget !== activeIdx) {
+              activeIdx = clampedTarget;
+              renderInfoPanel(activeIdx, true);
             }
 
-            function renderSymCal() {
-              const curM = allMonths.find(function (x) { return x.m === selM; }) || { name: 'Tháng Rễ Sâu (T12)', seasonName: 'MÙA TĨNH DƯỠNG' };
-              let sHtml = '<div class="cal-sheet-head">';
-              sHtml += '<span class="cal-sheet-title">' + escapeHtml(era.sheetTitle || '') + '</span>';
-              if (era.sheetSub) sHtml += '<span class="cal-sheet-sub">' + escapeHtml(era.sheetSub) + '</span>';
-              sHtml += '</div>';
-
-              sHtml += '<div class="cal-seasons-grid">';
-              seasons.forEach(function (sn) {
-                sHtml += '<div class="cal-season-box" style="--cs-color:' + escapeHtml(sn.color || '#7df5ce') + '">';
-                sHtml += '<span class="csb-name">' + escapeHtml(sn.name) + '</span>';
-                sHtml += '<div class="csb-month-pills">';
-                (sn.months || []).forEach(function (mo) {
-                  const act = mo.m === selM ? ' is-active' : '';
-                  sHtml +=
-                    '<button type="button" class="csb-month-btn' + act + '" data-sym-m="' + mo.m + '">' +
-                    escapeHtml(mo.name) +
-                    '</button>';
-                });
-                sHtml += '</div></div>';
-              });
-              sHtml += '</div>';
-
-              sHtml += '<div class="cal-sheet-head" style="margin-top:0.2rem">';
-              sHtml += '<span class="cal-sheet-title">' + escapeHtml(curM.name.toUpperCase()) + ' (30 NGÀY)</span>';
-              sHtml += '<span class="cal-sheet-sub">' + escapeHtml(curM.seasonName) + '</span>';
-              sHtml += '</div>';
-
-              sHtml += '<div class="cal-30days">';
-              for (let d = 1; d <= 30; d += 1) {
-                let dCls = 'c30-day';
-                if (selM === 12 && d === 1 && era.markDay1) dCls += ' is-start';
-                if (selM === 12 && d >= 26) dCls += ' is-dawn-week';
-                if (selM === 1 && d === 1 && era.requireUnlock && unlocked) dCls += ' is-dawn-week';
-                if (d === selD) dCls += ' is-selected';
-                sHtml += '<button type="button" class="' + dCls + '" data-sym-d="' + d + '">' + pad2(d) + '</button>';
-              }
-              sHtml += '</div>';
-
-              sHtml += '<div class="cal-status-bar">' + escapeHtml(getSymDayStatus(selM, selD)) + '</div>';
-              sHtml +=
-                '<div class="cal-legend">' +
-                (era.markDay1 ? '<span class="cal-legend-item"><span class="cli-dot" style="background:#7df5ce"></span>01 Tháng Rễ Sâu · Mốc 30 ngày</span>' : '') +
-                '<span class="cal-legend-item"><span class="cli-dot" style="background:#ffe29a"></span>26–30 Tháng Rễ Sâu · Tuần Lễ Bình Minh</span>' +
-                '</div>';
-
-              sheetWrap.innerHTML = sHtml;
-              sheetWrap.querySelectorAll('[data-sym-m]').forEach(function (b) {
-                b.addEventListener('click', function () {
-                  selM = Number(b.getAttribute('data-sym-m'));
-                  selD = selM === 12 ? 26 : 1;
-                  renderSymCal();
-                });
-              });
-              sheetWrap.querySelectorAll('[data-sym-d]').forEach(function (b) {
-                b.addEventListener('click', function () {
-                  selD = Number(b.getAttribute('data-sym-d'));
-                  renderSymCal();
-                });
-              });
+            const startVal = virtualIdx;
+            const delta = clampedTarget - startVal;
+            if (Math.abs(delta) < 0.001) {
+              virtualIdx = clampedTarget;
+              updateWheelTransforms();
+              return;
             }
 
-            renderSymCal();
+            const duration = 340;
+            const startTime = performance.now();
+
+            function step(now) {
+              if (!wheelEl.isConnected) return;
+              const t = Math.min((now - startTime) / duration, 1);
+              const eased = 1 - Math.pow(1 - t, 3);
+              virtualIdx = startVal + delta * eased;
+              updateWheelTransforms();
+              if (t < 1) {
+                animRaf = requestAnimationFrame(step);
+              } else {
+                virtualIdx = clampedTarget;
+                updateWheelTransforms();
+                animRaf = null;
+              }
+            }
+
+            animRaf = requestAnimationFrame(step);
+          }
+
+          let isDragging = false;
+          let startPos = 0;
+          let startVirtual = 0;
+          let lastPos = 0;
+          let lastTime = 0;
+          let velocity = 0;
+          let totalDist = 0;
+          let pressedNode = null;
+
+          wheelEl.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            if (animRaf) {
+              cancelAnimationFrame(animRaf);
+              animRaf = null;
+            }
+            pressedNode = e.target && e.target.closest ? e.target.closest('.cal-dial-node') : null;
+            isDragging = true;
+            wheelEl.classList.add('is-dragging');
+            startPos = geom.isMobile ? e.clientX : e.clientY;
+            lastPos = startPos;
+            lastTime = performance.now();
+            velocity = 0;
+            totalDist = 0;
+            startVirtual = virtualIdx;
+            try { wheelEl.setPointerCapture(e.pointerId); } catch (_) {}
+          });
+
+          wheelEl.addEventListener('pointermove', function (e) {
+            if (!isDragging) return;
+            const pos = geom.isMobile ? e.clientX : e.clientY;
+            const now = performance.now();
+            const dt = Math.max(now - lastTime, 1);
+            velocity = (pos - lastPos) / dt;
+            totalDist += Math.abs(pos - lastPos);
+            lastPos = pos;
+            lastTime = now;
+
+            const pxPerStep = geom.isMobile ? 74 : 70;
+            let raw = startVirtual - (pos - startPos) / pxPerStep;
+            if (raw < 0) raw = Math.max(raw * 0.28, -0.38);
+            if (raw > maxIdx) raw = Math.min(maxIdx + (raw - maxIdx) * 0.28, maxIdx + 0.38);
+
+            virtualIdx = raw;
+            updateWheelTransforms();
+
+            const nearest = Math.min(Math.max(Math.round(virtualIdx), 0), maxIdx);
+            if (nearest !== activeIdx) {
+              activeIdx = nearest;
+              renderInfoPanel(activeIdx, true);
+            }
+          });
+
+          function finishDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            wheelEl.classList.remove('is-dragging');
+
+            if (totalDist < 7 && pressedNode) {
+              const target = Number(pressedNode.getAttribute('data-idx'));
+              pressedNode = null;
+              animateToIndex(target);
+              return;
+            }
+
+            pressedNode = null;
+            const pxPerStep = geom.isMobile ? 74 : 70;
+            const projected = virtualIdx - (velocity * 110) / pxPerStep;
+            const target = Math.min(Math.max(Math.round(projected), 0), maxIdx);
+            animateToIndex(target);
+          }
+
+          wheelEl.addEventListener('pointerup', finishDrag);
+          wheelEl.addEventListener('pointercancel', finishDrag);
+
+          renderInfoPanel(activeIdx, false);
+          computeGeometry();
+          requestAnimationFrame(computeGeometry);
+
+          if (typeof ResizeObserver !== 'undefined') {
+            const ro = new ResizeObserver(computeGeometry);
+            ro.observe(wheelEl);
           }
         }
 
-        const eraBtns = [];
-        eras.forEach(function (er, idx) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'cal-era-btn' + (idx === 0 ? ' is-active' : '');
-          btn.innerHTML =
-            '<span class="ceb-year">' + escapeHtml(er.yearTag || '') + '</span>' +
-            '<span class="ceb-name">' + escapeHtml(er.navTitle || '') + '</span>';
+        if (eras.length > 1) {
+          const eraBtns = [];
+          eras.forEach(function (er, idx) {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'cal-era-btn' + (idx === 0 ? ' is-active' : '');
+            btn.innerHTML =
+              '<span class="ceb-year">' + escapeHtml(er.yearTag || '') + '</span>' +
+              '<span class="ceb-name">' + escapeHtml(er.navTitle || '') + '</span>';
 
-          btn.addEventListener('click', function () {
-            if (idx === activeEra) return;
-            activeEra = idx;
-            eraBtns.forEach(function (b, i) { b.classList.toggle('is-active', i === activeEra); });
-            stage.classList.remove('is-entering');
-            stage.classList.add('is-leaving');
-            setTimeout(function () {
-              fillEraStage(eras[activeEra]);
-              stage.classList.remove('is-leaving');
-              void stage.offsetWidth;
-              stage.classList.add('is-entering');
-            }, 150);
+            btn.addEventListener('click', function () {
+              if (idx === activeEra) return;
+              activeEra = idx;
+              eraBtns.forEach(function (b, i) { b.classList.toggle('is-active', i === activeEra); });
+              stage.classList.remove('is-entering');
+              stage.classList.add('is-leaving');
+              setTimeout(function () {
+                fillEraStage(eras[activeEra]);
+                stage.classList.remove('is-leaving');
+                void stage.offsetWidth;
+                stage.classList.add('is-entering');
+              }, 150);
+            });
+
+            eraBtns.push(btn);
+            eraNav.appendChild(btn);
           });
-
-          eraBtns.push(btn);
-          eraNav.appendChild(btn);
-        });
+          wrapper.appendChild(eraNav);
+        }
 
         fillEraStage(eras[0]);
-        wrapper.appendChild(eraNav);
         wrapper.appendChild(stage);
         target.appendChild(wrapper);
         return;
