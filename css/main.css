@@ -557,15 +557,28 @@ body {
   animation: viewSlideIn 0.45s var(--ease-lyric) both;
 }
 
+.subtab-panel {
+  transition: opacity 0.22s var(--ease-smooth), transform 0.22s var(--ease-lyric);
+}
+
 .subtab-panel.is-leaving {
   opacity: 0;
-  transform: translateY(6px);
-  filter: blur(4px);
-  transition: opacity 0.18s ease, transform 0.18s ease, filter 0.18s ease;
+  transform: translateY(8px);
 }
 
 .subtab-panel.is-entering {
-  animation: viewSlideIn 0.38s var(--ease-lyric) both;
+  animation: subtabSlideIn 0.48s var(--ease-lyric) both;
+}
+
+@keyframes subtabSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Phần đầu từng Tab */
@@ -5575,6 +5588,23 @@ body.is-boot-anim .vr-frame {
   .cdi-title {
     font-size: 1.02rem;
   }
+}
+
+/* Nhịp chuyển subtab mượt mà 60fps không blur lag */
+.subtab-panel.is-entering .block-section {
+  animation: cascadeUpLite 0.52s var(--ease-lyric) calc(0.03s + var(--block-i, 0) * 90ms) both;
+}
+
+.subtab-panel.is-entering .cal-dial-card .cdi-hero {
+  animation: cascadeUpLite 0.48s var(--ease-lyric) 0.08s both;
+}
+
+.subtab-panel.is-entering .cal-dial-card .cdi-body {
+  animation: cascadeUpLite 0.5s var(--ease-lyric) 0.14s both;
+}
+
+.subtab-panel.is-entering .cal-dial-card .cal-dial-foot {
+  animation: cascadeUpLite 0.52s var(--ease-lyric) 0.2s both;
 }
 
 /* --- Responsive Tablet & Điện thoại --- */

@@ -2279,7 +2279,7 @@
 
           let animRaf = null;
 
-          function animateToIndex(targetIdx) {
+          function animateToIndex(targetIdx, customDuration) {
             if (animRaf) cancelAnimationFrame(animRaf);
             const clampedTarget = Math.min(Math.max(targetIdx, 0), maxIdx);
             if (clampedTarget !== activeIdx) {
@@ -2295,7 +2295,7 @@
               return;
             }
 
-            const duration = 340;
+            const duration = customDuration || 340;
             const startTime = performance.now();
 
             function step(now) {
@@ -2390,9 +2390,20 @@
           wheelEl.addEventListener('pointerup', finishDrag);
           wheelEl.addEventListener('pointercancel', finishDrag);
 
+          const targetStart = activeIdx;
           renderInfoPanel(activeIdx, false);
           computeGeometry();
-          requestAnimationFrame(computeGeometry);
+
+          if (maxIdx > 0) {
+            virtualIdx = targetStart - 0.45;
+            updateWheelTransforms();
+            requestAnimationFrame(function () {
+              computeGeometry();
+              animateToIndex(targetStart, 520);
+            });
+          } else {
+            requestAnimationFrame(computeGeometry);
+          }
 
           if (typeof ResizeObserver !== 'undefined') {
             const ro = new ResizeObserver(computeGeometry);
@@ -2708,6 +2719,8 @@
 
     attachSwipeTrack(container.querySelector('.subtabs-bar'));
     const tabBtns = container.querySelectorAll('.subtab-btn');
+    let subTabTimer = null;
+
     tabBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         const nextId = btn.getAttribute('data-subtab');
@@ -2720,9 +2733,12 @@
           b.classList.toggle('is-active', b.getAttribute('data-subtab') === nextId);
         });
 
+        clearTimeout(subTabTimer);
         panel.classList.remove('is-entering');
+        void panel.offsetWidth;
         panel.classList.add('is-leaving');
-        setTimeout(function () {
+
+        subTabTimer = setTimeout(function () {
           renderBlocksInto(panel, nextSub.blocks || [], options);
           panel.classList.remove('is-leaving');
           void panel.offsetWidth;
@@ -2730,7 +2746,7 @@
           if (typeof options.onSubTabChange === 'function') {
             options.onSubTabChange(nextId);
           }
-        }, 180);
+        }, 220);
       });
     });
   }
