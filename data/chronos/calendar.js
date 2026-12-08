@@ -182,7 +182,7 @@ window.WORLDS.chronos.calendar = {
                   code: '02',
                   shortTag: 'Hạ',
                   dateLabel: 'MÙA QUANG HỢP (HẠ)',
-                  tone: 'gold',
+                  tone: 'amber',
                   badge: 'MÙA SINH THÁI II · 3 THÁNG × 30 NGÀY',
                   title: 'Mùa Quang Hợp — Ba Tháng Mùa Hạ',
                   months: ['Tháng Nắng Trong (T4)', 'Tháng Vòm Sao (T5)', 'Tháng Mật Hoa (T6)'],
@@ -218,7 +218,7 @@ window.WORLDS.chronos.calendar = {
                   code: '05',
                   shortTag: 'Rạng Đông',
                   dateLabel: '26–30 THÁNG RỄ SÂU',
-                  tone: 'gold',
+                  tone: 'aurora',
                   badge: '✦ LỄ HỘI THƯỜNG NIÊN · 5 NGÀY CUỐI NĂM',
                   title: 'Tuần Lễ Bình Minh & Đại Lễ Cộng Hưởng "Rạng Đông"',
                   paragraphs: [

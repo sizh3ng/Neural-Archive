@@ -2073,7 +2073,6 @@
           if (era.footerNote) {
             html +=
               '<div class="cal-dial-foot">' +
-              '<span class="cdf-dot" aria-hidden="true">◈</span>' +
               '<p class="cdf-text">' + formatRichText(era.footerNote) + '</p>' +
               '</div>';
           }

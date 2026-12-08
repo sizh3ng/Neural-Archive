@@ -5124,14 +5124,15 @@ body.is-boot-anim .vr-frame {
 }
 
 .cal-dial-card[data-dial-tone="cyan"]   { --dial-accent: #8ce4ff; --dial-soft: rgba(140, 228, 255, 0.14); --dial-glow: rgba(140, 228, 255, 0.38); }
-.cal-dial-card[data-dial-tone="amber"]  { --dial-accent: #f4be7e; --dial-soft: rgba(244, 190, 126, 0.14); --dial-glow: rgba(244, 190, 126, 0.38); }
+.cal-dial-card[data-dial-tone="amber"]  { --dial-accent: #ffd86b; --dial-soft: rgba(255, 216, 107, 0.14); --dial-glow: rgba(255, 216, 107, 0.38); }
 .cal-dial-card[data-dial-tone="danger"] { --dial-accent: #ff8e99; --dial-soft: rgba(255, 142, 153, 0.15); --dial-glow: rgba(255, 142, 153, 0.4); }
 .cal-dial-card[data-dial-tone="frost"]  { --dial-accent: #b8cde6; --dial-soft: rgba(184, 205, 230, 0.14); --dial-glow: rgba(184, 205, 230, 0.35); }
 .cal-dial-card[data-dial-tone="mint"]   { --dial-accent: #6ef3c5; --dial-soft: rgba(110, 243, 197, 0.14); --dial-glow: rgba(110, 243, 197, 0.38); }
-.cal-dial-card[data-dial-tone="coral"]  { --dial-accent: #ffa88a; --dial-soft: rgba(255, 168, 138, 0.14); --dial-glow: rgba(255, 168, 138, 0.38); }
+.cal-dial-card[data-dial-tone="coral"]  { --dial-accent: #ff8370; --dial-soft: rgba(255, 131, 112, 0.14); --dial-glow: rgba(255, 131, 112, 0.38); }
+.cal-dial-card[data-dial-tone="aurora"] { --dial-accent: #c59eff; --dial-soft: rgba(197, 158, 255, 0.15); --dial-glow: rgba(197, 158, 255, 0.4); }
+.cal-dial-card[data-dial-tone="dawn"]   { --dial-accent: #f6a9cf; --dial-soft: rgba(246, 169, 207, 0.15); --dial-glow: rgba(246, 169, 207, 0.42); }
 .cal-dial-card[data-dial-tone="gold"]   { --dial-accent: #ffe29a; --dial-soft: rgba(255, 226, 154, 0.15); --dial-glow: rgba(255, 226, 154, 0.42); }
 .cal-dial-card[data-dial-tone="sealed"] { --dial-accent: #94a3b8; --dial-soft: rgba(148, 163, 184, 0.12); --dial-glow: rgba(148, 163, 184, 0.28); }
-
 .cal-dial-card.is-leaving {
   opacity: 0;
   transform: translateY(6px);
@@ -5224,7 +5225,6 @@ body.is-boot-anim .vr-frame {
   stroke: rgba(164, 186, 224, 0.16);
   stroke-width: 1;
   stroke-dasharray: 2 8;
-  animation: dialOrbitDrift 3.6s linear infinite;
 }
 
 .cds-tick {
@@ -5244,7 +5244,6 @@ body.is-boot-anim .vr-frame {
   stroke-width: 2.2;
   stroke-linecap: round;
   opacity: 0.78;
-  filter: drop-shadow(0 0 6px var(--dial-glow));
   transition: stroke 0.3s ease;
 }
 
@@ -5269,7 +5268,6 @@ body.is-boot-anim .vr-frame {
   border-radius: 50%;
   border: 1.25px solid var(--dial-accent);
   opacity: 0.65;
-  animation: dialFocalPulse 2.6s ease-in-out infinite;
 }
 
 .cal-dial-wheel.is-dragging .cal-dial-focal {
@@ -5363,7 +5361,6 @@ body.is-boot-anim .vr-frame {
   font-size: 1.46rem;
   font-weight: 600;
   color: var(--dial-accent);
-  text-shadow: 0 0 18px var(--dial-glow);
 }
 
 .cal-dial-node.is-active .cdn-tag {
@@ -5404,7 +5401,6 @@ body.is-boot-anim .vr-frame {
   font-weight: 600;
   line-height: 0.95;
   color: var(--dial-accent);
-  text-shadow: 0 0 24px var(--dial-glow);
   flex-shrink: 0;
 }
 

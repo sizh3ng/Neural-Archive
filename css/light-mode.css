@@ -978,11 +978,13 @@ html[data-color-mode="light"] .cal-dial-card {
 }
 
 html[data-color-mode="light"] .cal-dial-card[data-dial-tone="cyan"]   { --dial-accent: #0b618a; --dial-soft: rgba(11, 97, 138, 0.12); --dial-glow: rgba(11, 97, 138, 0.26); }
-html[data-color-mode="light"] .cal-dial-card[data-dial-tone="amber"]  { --dial-accent: #9c560d; --dial-soft: rgba(156, 86, 13, 0.12); --dial-glow: rgba(156, 86, 13, 0.26); }
+html[data-color-mode="light"] .cal-dial-card[data-dial-tone="amber"]  { --dial-accent: #a86a00; --dial-soft: rgba(168, 106, 0, 0.12); --dial-glow: rgba(168, 106, 0, 0.26); }
 html[data-color-mode="light"] .cal-dial-card[data-dial-tone="danger"] { --dial-accent: #a62a3d; --dial-soft: rgba(166, 42, 61, 0.12); --dial-glow: rgba(166, 42, 61, 0.26); }
 html[data-color-mode="light"] .cal-dial-card[data-dial-tone="frost"]  { --dial-accent: #3b5575; --dial-soft: rgba(59, 85, 117, 0.12); --dial-glow: rgba(59, 85, 117, 0.24); }
 html[data-color-mode="light"] .cal-dial-card[data-dial-tone="mint"]   { --dial-accent: #087051; --dial-soft: rgba(8, 112, 81, 0.12); --dial-glow: rgba(8, 112, 81, 0.26); }
-html[data-color-mode="light"] .cal-dial-card[data-dial-tone="coral"]  { --dial-accent: #a34124; --dial-soft: rgba(163, 65, 36, 0.12); --dial-glow: rgba(163, 65, 36, 0.26); }
+html[data-color-mode="light"] .cal-dial-card[data-dial-tone="coral"]  { --dial-accent: #b83724; --dial-soft: rgba(184, 55, 36, 0.12); --dial-glow: rgba(184, 55, 36, 0.26); }
+html[data-color-mode="light"] .cal-dial-card[data-dial-tone="aurora"] { --dial-accent: #5b38a8; --dial-soft: rgba(91, 56, 168, 0.12); --dial-glow: rgba(91, 56, 168, 0.26); }
+html[data-color-mode="light"] .cal-dial-card[data-dial-tone="dawn"]   { --dial-accent: #992f63; --dial-soft: rgba(153, 47, 99, 0.13); --dial-glow: rgba(153, 47, 99, 0.26); }
 html[data-color-mode="light"] .cal-dial-card[data-dial-tone="gold"]   { --dial-accent: #85550a; --dial-soft: rgba(133, 85, 10, 0.13); --dial-glow: rgba(133, 85, 10, 0.26); }
 html[data-color-mode="light"] .cal-dial-card[data-dial-tone="sealed"] { --dial-accent: #64748b; --dial-soft: rgba(100, 116, 139, 0.12); --dial-glow: rgba(100, 116, 139, 0.2); }
 
@@ -1105,6 +1107,23 @@ html[data-color-mode="light"] .cdi-month-chip {
 }
 
 html[data-color-mode="light"] .cal-dial-foot {
-  background: rgba(24, 38, 66, 0.045);
   border-color: rgba(24, 38, 66, 0.12);
+}
+
+/* Xóa triệt để khung/nền phụ bên trong .cal-dial-card ở chế độ sáng */
+html[data-color-mode="light"] .cal-dial-stage,
+html[data-color-mode="light"] .cal-dial-wheel,
+html[data-color-mode="light"] .cal-dial-info,
+html[data-color-mode="light"] .cdi-inner,
+html[data-color-mode="light"] .cdf-text {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+html[data-color-mode="light"] .cal-dial-foot {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(24, 38, 66, 0.11) !important;
+  box-shadow: none !important;
 }
