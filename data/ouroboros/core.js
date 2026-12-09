@@ -89,7 +89,7 @@ window.WORLDS.ouroboros.core = {
         {
           type: 'evolution',
           title: 'Bốn Tọa Độ Trọng Yếu Qua Ba Kỷ Nguyên',
-          hint: 'Cùng một lưu vực bán kính 25km biến đổi qua thời gian',
+          hint: 'Xoay kim đồng hồ để xem các biến đổi của bản đồ qua từng kỷ nguyên',
           items: [
             {
               coord: 'Trục Trung Tâm',

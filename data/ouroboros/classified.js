@@ -17,8 +17,7 @@ window.WORLDS.ouroboros.classified = {
         {
           type: 'concentric-loops',
           title: 'Cấu Trúc Hai Vòng Lặp Đồng Tâm (Nội Hoàn & Ngoại Hoàn)',
-          hint: 'Bấm vào từng điểm sáng trên 2 vòng quỹ đạo hoặc nhấn "Đi tiếp vòng lặp" để theo dõi dòng nhân quả 1.210 năm',
-          nodes: [
+          hint: 'Kéo xoay mặt đồng hồ xoắn ốc, chạm số La Mã hoặc nhấn "Đi tiếp vòng lặp" để theo dõi dòng nhân quả 1.210 năm',          nodes: [
             {
               id: 'loop-extinction',
               ring: 'inner',
@@ -31,14 +30,16 @@ window.WORLDS.ouroboros.classified = {
               tagPos: 'top',
               title: 'Sự Tuyệt Chủng Của Homo Sapiens',
               subtitle: 'Sự thật tầng thứ nhất dưới độ sâu 300 mét tại Trục Trung Tâm',
-              sections: [
+              subTabs: [
                 {
+                  tabLabel: 'Dấu vết 300m',
                   title: 'Lần theo dấu vết xuống độ sâu 300 mét',
                   paragraphs: [
                     'Khi người chơi từ bỏ *Nhiệm Vụ Chính* và lần theo các dấu vết ngầm xuống tầng hầm sâu 300 mét dưới chân Trục Trung Tâm (*Bunker Số 0* ở Tuyến 1, *Đáy Hầm Sập Kín* ở Tuyến 2, hoặc *Tầng Hầm Phong Ấn Cổ Đại* ở Tuyến 3), sự thật tầng thứ nhất sẽ lộ diện.'
                   ]
                 },
                 {
+                  tabLabel: 'Tháp Thanh Tẩy (T2)',
                   title: 'Sự phản bội tại đỉnh Tháp Thanh Tẩy (Tuyến 2)',
                   paragraphs: [
                     'Loài người cũ đã tuyệt chủng hoàn toàn từ **1.200 năm trước**. Vào cuối năm thứ 10 của kỷ nguyên tận thế (Tuyến 2), nhân loại xây dựng **Tháp Thanh Tẩy** trên đỉnh Tàn tích Tháp Aeterna nhằm phát sóng tiêu diệt virus, đưa tất cả trở lại làm Người thường. Tuy nhiên, vào phút chót, phe **Dị năng giả thống trị (Thượng Viện "Thiên Khải")** vì sợ mất đi siêu năng lực và địa vị độc tôn đã phản bội, lén tráo đổi lõi điều khiển để biến sóng diệt virus thành **Sóng Dung Hợp Sinh Quyển**.',
@@ -59,8 +60,9 @@ window.WORLDS.ouroboros.classified = {
               tagPos: 'bottom',
               title: 'Sự Ra Đời Của G.A.I.A & Sự Cố 0,03% Pin',
               subtitle: 'Genetic Ark & Intelligence Archive · Mô phỏng Ouroboros',
-              sections: [
+              subTabs: [
                 {
+                  tabLabel: 'Hai phân khu G.A.I.A',
                   title: 'Hai phân khu của G.A.I.A',
                   paragraphs: [
                     'Ngay từ đầu thời kỳ tận thế, liên minh các nhà khoa học thiện lương và những nhà bảo trợ quý tộc có lương tri (**Hội Người Gác Đêm**) đã âm thầm gom toàn bộ tri thức, lịch sử, văn hóa, những câu chuyện của nhân loại cùng các mẫu phôi/DNA gốc để xây dựng siêu AI **G.A.I.A** (*Genetic Ark & Intelligence Archive*) dưới tầng hầm sâu nhất của Tháp Aeterna.'
@@ -71,6 +73,7 @@ window.WORLDS.ouroboros.classified = {
                   ]
                 },
                 {
+                  tabLabel: 'Sự cố 0,03% Pin',
                   title: 'Sự cố 0,03% Pin & Trò chơi Mô phỏng "Ouroboros"',
                   paragraphs: [
                     'Khi người *Homo Sapiens* cuối cùng ngã xuống, G.A.I.A đóng cửa hầm bước vào chế độ ngủ đông. Suốt hơn 1.000 năm, G.A.I.A đã đốt sạch **99,97% năng lượng** để giữ lạnh cho Khoang Sinh Sản. Khi pin cạn xuống mức **0,03%**, dòng điện yếu ớt không còn đủ chạy máy làm lạnh; **Khoang Sinh Sản** sập nguồn và cửa khoang bị khóa chết cứng không thể mở ra được (khiến sau này ai cũng đinh ninh mẫu gen bên trong đã phân hủy hoàn toàn).',
@@ -91,8 +94,9 @@ window.WORLDS.ouroboros.classified = {
               tagPos: 'bottom',
               title: 'Dư Âm 10 Năm (T1⇄T2) & Bản Chiếu 1:1 (T3)',
               subtitle: 'Cross-Route NPC Memory Continuity & Real-Time Quantum Projection',
-              sections: [
+              subTabs: [
                 {
+                  tabLabel: 'Dư âm 10 năm (T1⇄T2)',
                   title: 'Dư âm nhân quả 10 năm giữa Tuyến 1 & Tuyến 2',
                   paragraphs: [
                     'Vì một vòng lặp chỉ thiết lập lại từ đầu khi cả 3 Tuyến đều thất bại, nên việc người chơi tử vong ở Tuyến 1 rồi chuyển sang Tuyến 2 diễn ra trên **cùng một trục lịch sử liên tục cách nhau đúng 10 năm**:'
@@ -103,6 +107,7 @@ window.WORLDS.ouroboros.classified = {
                   ]
                 },
                 {
+                  tabLabel: 'Bản Chiếu 1:1 (T3)',
                   title: 'Bản chất cư dân Homo Symbiosis trong Tuyến 3 (Bản Chiếu 1:1)',
                   paragraphs: [
                     'Khác với NPC ở Tuyến 1 và Tuyến 2 (vốn là dữ liệu tái hiện những người cổ đại đã khuất từ 1.200 năm trước), mỗi cư dân *Homo Symbiosis* mà người chơi gặp trong **Tuyến 3** đều có **một nguyên bản bằng xương bằng thịt đang sống thật ngay bên ngoài lớp vỏ tinh thể của G.A.I.A ở thực tại Năm 1.200**.',

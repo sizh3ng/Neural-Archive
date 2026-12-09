@@ -499,42 +499,1164 @@
       }
 
       if (block.type === 'evolution') {
-        let html = '';
+        const items = block.items || [];
+        if (!items.length) return;
+
         if (block.title) {
-          html +=
-            '<div class="block-header">' +
+          const header = document.createElement('div');
+          header.className = 'block-header';
+          header.innerHTML =
             '<h3 class="block-title">' + formatRichText(block.title) + '</h3>' +
-            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '') +
-            '</div>';
+            (block.hint ? '<span class="block-hint">' + escapeHtml(block.hint) + '</span>' : '');
+          wrapper.appendChild(header);
         }
-        html += '<div class="evo-list">';
-        (block.items || []).forEach(function (row) {
-          html += '<div class="evo-strip">';
-          html +=
-            '<div class="evo-head">' +
-            '<span class="evo-coord">' + formatRichText(row.coord) + '</span>' +
-            '<span class="evo-pos">' + escapeHtml(row.position || '') + '</span>' +
-            '</div>';
-          html += '<div class="evo-stages">';
-          (row.stages || []).forEach(function (st, sIdx) {
-            if (sIdx > 0) {
-              html +=
-                '<span class="evo-arrow" aria-hidden="true">' +
-                '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-                '<path d="M5 12h14"/><path d="M13 6l6 6-6 6"/>' +
-                '</svg></span>';
-            }
-            html +=
-              '<div class="evo-stage" data-era="' + escapeHtml(st.era || '') + '">' +
-              '<span class="evo-stage-label">' + escapeHtml(st.label || '') + '</span>' +
-              '<p class="evo-stage-text">' + formatRichText(st.text) + '</p>' +
-              '</div>';
-          });
-          html += '</div></div>';
-        });
-        html += '</div>';
-        wrapper.innerHTML = html;
+
+        const container = document.createElement('div');
+        container.className = 'pw-section-wrap';
+        container.innerHTML =
+          '<div class="pw3d-stage">' +
+          '<canvas class="pw3d-canvas" id="pw3dCanvas" aria-label="Đồng hồ quả quýt 3D cánh bướm"></canvas>' +
+          '<p class="pw3d-fallback" id="pw3dFallback" hidden>Không tải được thư viện 3D (Three.js). Vui lòng kiểm tra kết nối mạng.</p>' +
+          '</div>' +
+          '<p class="pw-lid-prompt" id="pwLidPrompt">✦ Chạm vào đồng hồ để mở nắp</p>' +
+          '<div class="pw-below-deck" id="pwBelowDeck" hidden>' +
+          '<nav class="pw-index-bar" id="pwIndexBar" role="tablist" aria-label="Bốn tọa độ trọng yếu"></nav>' +
+          '<div class="pw-loc-plaque" id="pwLocPanel"></div>' +
+          '</div>' +
+          '<div class="pw3d-controls">' +
+          '<button type="button" class="pw3d-btn" id="btnPwZoom">🔍 Ngắm 360°</button>' +
+          '<button type="button" class="pw3d-btn" id="btnPwLid" hidden>✕ Đóng nắp</button>' +
+          '<button type="button" class="pw3d-btn" id="btnPwPause" hidden>⏸ Dừng kim</button>' +
+          '</div>';
+
+        wrapper.appendChild(container);
         target.appendChild(wrapper);
+
+        const canvasEl = container.querySelector('#pw3dCanvas');
+        const fallbackEl = container.querySelector('#pw3dFallback');
+        const lidPromptEl = container.querySelector('#pwLidPrompt');
+        const belowDeckEl = container.querySelector('#pwBelowDeck');
+        const indexBar = container.querySelector('#pwIndexBar');
+        const locPanel = container.querySelector('#pwLocPanel');
+        const btnZoom = container.querySelector('#btnPwZoom');
+        const btnLid = container.querySelector('#btnPwLid');
+        const btnPause = container.querySelector('#btnPwPause');
+
+        const ROMAN_IDX = ['I', 'II', 'III', 'IV'];
+        const CENTER_HEIGHTS = ['Độ cao 1.200 mét', 'Độ cao 600 mét', 'Độ cao 650 mét'];
+
+        const indexBtns = [];
+        items.forEach(function (row, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'pw-index-item' + (idx === 0 ? ' is-active' : '');
+          btn.setAttribute('data-coord-idx', String(idx));
+          btn.innerHTML =
+            '<span class="pwi-roman">' + (ROMAN_IDX[idx] || (idx + 1)) + '.</span>' +
+            '<span class="pwi-name">' + escapeHtml(row.coord) + '</span>' +
+            '<span class="pwi-line" aria-hidden="true"><span class="pwi-seg"></span><span class="pwi-gem">◈</span><span class="pwi-seg"></span></span>';
+          indexBar.appendChild(btn);
+          indexBtns.push(btn);
+        });
+
+        let selectedCoordIdx = 0;
+        let activeEraIdx = 0;
+
+        function renderLocationDetail(coordIdx, eraIdx, animate) {
+          const row = items[coordIdx];
+          if (!row) return;
+          const eraKeys = ['t1', 't2', 't3'];
+          const eraLabels = [
+            '☽ TUYẾN 1 · 2147',
+            '✦ TUYẾN 2 · 2157',
+            '☼ TUYẾN 3 · NĂM 1.200'
+          ];
+          const key = eraKeys[eraIdx] || 't1';
+          const st = (row.stages || []).find(function (s) { return s.era === key; }) || (row.stages || [])[eraIdx] || {};
+          const posText = coordIdx === 0 ? (CENTER_HEIGHTS[eraIdx] || row.position || '') : (row.position || '');
+
+          belowDeckEl.setAttribute('data-pw-era', key);
+          locPanel.setAttribute('data-pw-era', key);
+          locPanel.innerHTML =
+            '<span class="pw-plaque-rule" aria-hidden="true"></span>' +
+            '<div class="plp-inner' + (animate ? ' is-switching' : '') + '">' +
+            '<p class="plp-meta">' +
+            '<span class="plp-era-txt">' + eraLabels[eraIdx] + '</span>' +
+            '<span class="plp-sep" aria-hidden="true">—</span>' +
+            '<span class="plp-pos">' + escapeHtml(posText) + '</span>' +
+            '</p>' +
+            '<p class="plp-text">' + formatRichText(st.text || '') + '</p>' +
+            '</div>' +
+            '<span class="pw-plaque-rule" aria-hidden="true"></span>';
+        }
+
+        indexBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const idx = Number(btn.getAttribute('data-coord-idx'));
+            if (idx === selectedCoordIdx) return;
+            selectedCoordIdx = idx;
+            indexBtns.forEach(function (b, i) {
+              b.classList.toggle('is-active', i === selectedCoordIdx);
+            });
+            renderLocationDetail(selectedCoordIdx, activeEraIdx, true);
+          });
+        });
+
+        renderLocationDetail(0, 0, false);
+
+        if (typeof window.THREE === 'undefined' || !canvasEl) {
+          if (canvasEl) canvasEl.hidden = true;
+          if (fallbackEl) fallbackEl.hidden = false;
+          return;
+        }
+
+        const THREE = window.THREE;
+        const isChronos = options && options.worldId === 'chronos';
+        const isLightInit = Boolean(window.NeuralTheme && window.NeuralTheme.isLight());
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas: canvasEl,
+          alpha: true,
+          antialias: true,
+          powerPreference: 'high-performance'
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(36, 1.18, 0.1, 35);
+        camera.position.set(0, 0.25, 7.6);
+        camera.lookAt(0, 0.2, 0);
+
+        function createStudioEnv() {
+          const c = document.createElement('canvas');
+          c.width = 256;
+          c.height = 128;
+          const ctx = c.getContext('2d');
+          const bg = ctx.createLinearGradient(0, 0, 0, 128);
+          bg.addColorStop(0, '#516284');
+          bg.addColorStop(0.5, '#1d263b');
+          bg.addColorStop(1, '#090d17');
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, 256, 128);
+
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(24, 10, 62, 26);
+          ctx.fillStyle = '#fff0d6';
+          ctx.fillRect(148, 20, 72, 34);
+          ctx.fillStyle = '#d6edff';
+          ctx.fillRect(76, 78, 56, 22);
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.mapping = THREE.EquirectangularReflectionMapping;
+          tex.encoding = THREE.sRGBEncoding;
+          const pmrem = new THREE.PMREMGenerator(renderer);
+          const envRT = pmrem.fromEquirectangular(tex);
+          tex.dispose();
+          pmrem.dispose();
+          return envRT;
+        }
+
+        const envRT = createStudioEnv();
+        scene.environment = envRT.texture;
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, isLightInit ? 0.42 : 0.58);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff5e6, isLightInit ? 1.28 : 1.85);
+        keyLight.position.set(2.8, 3.6, 5.2);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        keyLight.shadow.camera.near = 1;
+        keyLight.shadow.camera.far = 14;
+        keyLight.shadow.camera.left = -2.4;
+        keyLight.shadow.camera.right = 2.4;
+        keyLight.shadow.camera.top = 2.4;
+        keyLight.shadow.camera.bottom = -2.4;
+        keyLight.shadow.bias = -0.0005;
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(isChronos ? 0x74e8ff : 0xf6a9cf, 1.25);
+        rimLight.position.set(-3.4, -2.2, 2.5);
+        scene.add(rimLight);
+
+        function createCurvedCapGeometry(sphereR, rimR, flipOutward) {
+          const theta = Math.asin(rimR / sphereR);
+          const geo = new THREE.SphereGeometry(sphereR, 64, 24, 0, Math.PI * 2, 0, theta);
+          const pos = geo.attributes.position;
+          const uvs = geo.attributes.uv;
+          for (let i = 0; i < pos.count; i += 1) {
+            const x = pos.getX(i);
+            const z = pos.getZ(i);
+            const u = flipOutward ? (0.5 - x / (2 * rimR)) : (0.5 + x / (2 * rimR));
+            const v = flipOutward ? (0.5 + z / (2 * rimR)) : (0.5 - z / (2 * rimR));
+            uvs.setXY(i, u, v);
+          }
+          return { geo: geo, rimOffset: sphereR * Math.cos(theta) };
+        }
+
+        function createFloralEngravingTextures(isLightMode) {
+          const colorC = document.createElement('canvas');
+          const bumpC = document.createElement('canvas');
+          colorC.width = bumpC.width = 1024;
+          colorC.height = bumpC.height = 1024;
+          const cCtx = colorC.getContext('2d');
+          const bCtx = bumpC.getContext('2d');
+          const cx = 512;
+          const cy = 512;
+
+          const baseGrad = cCtx.createRadialGradient(cx, cy - 60, 40, cx, cy, 512);
+          if (isChronos) {
+            baseGrad.addColorStop(0, isLightMode ? '#eef4fb' : '#dce8f6');
+            baseGrad.addColorStop(0.7, isLightMode ? '#bdcbe0' : '#9fb3ce');
+            baseGrad.addColorStop(1, isLightMode ? '#8a9db8' : '#5f7391');
+          } else {
+            baseGrad.addColorStop(0, isLightMode ? '#f7e4be' : '#f4d9ab');
+            baseGrad.addColorStop(0.7, isLightMode ? '#cda063' : '#c69354');
+            baseGrad.addColorStop(1, isLightMode ? '#8c6130' : '#784f22');
+          }
+          cCtx.fillStyle = baseGrad;
+          cCtx.fillRect(0, 0, 1024, 1024);
+
+          bCtx.fillStyle = '#686868';
+          bCtx.fillRect(0, 0, 1024, 1024);
+
+          const accentLine = isChronos ? 'rgba(180, 238, 255, 0.72)' : 'rgba(255, 242, 204, 0.72)';
+          const darkLine = isChronos ? 'rgba(26, 44, 72, 0.44)' : 'rgba(78, 44, 16, 0.46)';
+
+          [474, 442, 340, 224].forEach(function (rad, idx) {
+            [cCtx, bCtx].forEach(function (ctx, isBump) {
+              ctx.beginPath();
+              ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+              ctx.strokeStyle = isBump ? '#d4d4d4' : (idx % 2 === 0 ? accentLine : darkLine);
+              ctx.lineWidth = idx === 1 ? 6 : 4;
+              ctx.stroke();
+            });
+          });
+
+          for (let i = 0; i < 12; i += 1) {
+            const ang = (i * Math.PI * 2) / 12;
+            [cCtx, bCtx].forEach(function (ctx, isBump) {
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(ang);
+
+              ctx.beginPath();
+              ctx.moveTo(0, -236);
+              ctx.bezierCurveTo(-48, -310, -34, -395, 0, -424);
+              ctx.bezierCurveTo(34, -395, 48, -310, 0, -236);
+              ctx.strokeStyle = isBump ? '#ebebeb' : darkLine;
+              ctx.lineWidth = 4.5;
+              ctx.stroke();
+              ctx.fillStyle = isBump ? 'rgba(220,220,220,0.35)' : 'rgba(255,255,255,0.12)';
+              ctx.fill();
+
+              ctx.rotate(Math.PI / 12);
+              ctx.beginPath();
+              ctx.moveTo(0, -352);
+              ctx.quadraticCurveTo(18, -390, 0, -430);
+              ctx.quadraticCurveTo(-18, -390, 0, -352);
+              ctx.fillStyle = isBump ? '#d8d8d8' : accentLine;
+              ctx.fill();
+
+              ctx.restore();
+            });
+          }
+
+          for (let j = 0; j < 24; j += 1) {
+            const a = (j * Math.PI * 2) / 24;
+            [cCtx, bCtx].forEach(function (ctx, isBump) {
+              ctx.beginPath();
+              ctx.moveTo(cx + 120 * Math.cos(a), cy + 120 * Math.sin(a));
+              ctx.quadraticCurveTo(
+                cx + 175 * Math.cos(a + 0.18),
+                cy + 175 * Math.sin(a + 0.18),
+                cx + 216 * Math.cos(a),
+                cy + 216 * Math.sin(a)
+              );
+              ctx.strokeStyle = isBump ? '#cfcfcf' : darkLine;
+              ctx.lineWidth = 3;
+              ctx.stroke();
+            });
+          }
+
+          const cTex = new THREE.CanvasTexture(colorC);
+          cTex.encoding = THREE.sRGBEncoding;
+          cTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+
+          const bTex = new THREE.CanvasTexture(bumpC);
+          bTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+          return { map: cTex, bumpMap: bTex };
+        }
+
+        function createDialTexture(isLightMode) {
+          const c = document.createElement('canvas');
+          c.width = 1024;
+          c.height = 1024;
+          const ctx = c.getContext('2d');
+          const cx = 512;
+          const cy = 512;
+
+          const grad = ctx.createRadialGradient(cx, cy - 30, 40, cx, cy, 512);
+          if (isLightMode) {
+            grad.addColorStop(0, isChronos ? '#e2ebf5' : '#eadec9');
+            grad.addColorStop(0.78, isChronos ? '#cad8e8' : '#d5c2a4');
+            grad.addColorStop(1, isChronos ? '#b0c2d8' : '#bdab8a');
+          } else {
+            grad.addColorStop(0, isChronos ? '#132036' : '#1b1428');
+            grad.addColorStop(0.75, isChronos ? '#09101d' : '#0e0b16');
+            grad.addColorStop(1, '#04060c');
+          }
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 1024, 1024);
+
+          const ink = isLightMode ? '#070b12' : (isChronos ? '#8ce4ff' : '#ffe29a');
+          const subInk = isLightMode
+            ? 'rgba(7, 11, 18, 0.72)'
+            : (isChronos ? 'rgba(140, 228, 255, 0.38)' : 'rgba(255, 226, 154, 0.38)');
+          const floralInk = isLightMode
+            ? 'rgba(7, 11, 18, 0.16)'
+            : (isChronos ? 'rgba(140, 228, 255, 0.2)' : 'rgba(255, 226, 154, 0.2)');
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          for (let i = 0; i < 12; i += 1) {
+            ctx.rotate(Math.PI / 6);
+            ctx.beginPath();
+            ctx.moveTo(0, -110);
+            ctx.bezierCurveTo(-28, -160, -20, -210, 0, -230);
+            ctx.bezierCurveTo(20, -210, 28, -160, 0, -110);
+            ctx.strokeStyle = floralInk;
+            ctx.lineWidth = 2;
+            ctx.stroke();
+          }
+          ctx.restore();
+
+          [468, 412, 212].forEach(function (rad, idx) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+            ctx.strokeStyle = subInk;
+            ctx.lineWidth = idx === 0 ? 4 : 2.2;
+            ctx.stroke();
+          });
+
+          for (let k = 0; k < 60; k += 1) {
+            const a = ((k * 6 - 90) * Math.PI) / 180;
+            const isHour = k % 5 === 0;
+            const r1 = isHour ? 422 : 444;
+            const r2 = 466;
+            ctx.beginPath();
+            ctx.moveTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a));
+            ctx.lineTo(cx + r2 * Math.cos(a), cy + r2 * Math.sin(a));
+            ctx.strokeStyle = isHour ? ink : subInk;
+            ctx.lineWidth = isHour ? 6 : 2.6;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = ink;
+          ctx.font = '600 50px Cinzel, Georgia, serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('XII', cx, 142);
+          ctx.fillText('III', 882, cy + 4);
+          ctx.fillText('VI', cx, 886);
+          ctx.fillText('IX', 142, cy + 4);
+
+          const eraSectors = [
+            { mid: -Math.PI / 2, color: isLightMode ? '#522699' : 'rgba(203, 168, 255, 0.68)', lbl: '2147' },
+            { mid: (5 * Math.PI) / 6, color: isLightMode ? '#9c1c31' : 'rgba(255, 142, 153, 0.68)', lbl: '2157' },
+            { mid: Math.PI / 6, color: isLightMode ? '#055e42' : 'rgba(110, 243, 197, 0.68)', lbl: '1.200' }
+          ];
+          eraSectors.forEach(function (sec) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, 318, sec.mid - Math.PI / 3 + 0.1, sec.mid + Math.PI / 3 - 0.1);
+            ctx.strokeStyle = sec.color;
+            ctx.lineWidth = isLightMode ? 11 : 10;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            ctx.fillStyle = ink;
+            ctx.font = '700 30px "JetBrains Mono", monospace';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(sec.lbl, cx + 258 * Math.cos(sec.mid), cy + 258 * Math.sin(sec.mid));
+          });
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+          return tex;
+        }
+
+        function createButterflyTexture(isLightMode) {
+          const c = document.createElement('canvas');
+          c.width = 512;
+          c.height = 512;
+          const ctx = c.getContext('2d');
+
+          const g = ctx.createLinearGradient(0, 0, 512, 512);
+          if (isLightMode) {
+            if (isChronos) {
+              g.addColorStop(0, '#0b618a');
+              g.addColorStop(0.5, '#096e5f');
+              g.addColorStop(1, '#2e50a3');
+            } else {
+              g.addColorStop(0, '#9c560d');
+              g.addColorStop(0.5, '#992f63');
+              g.addColorStop(1, '#5b38a8');
+            }
+          } else if (isChronos) {
+            g.addColorStop(0, '#74e8ff');
+            g.addColorStop(0.5, '#7affd4');
+            g.addColorStop(1, '#9ab8ff');
+          } else {
+            g.addColorStop(0, '#ffe29a');
+            g.addColorStop(0.5, '#f6a9cf');
+            g.addColorStop(1, '#c79eff');
+          }
+
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, 512, 512);
+
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+          ctx.lineWidth = 4.5;
+          ctx.lineCap = 'round';
+          for (let i = 0; i < 8; i += 1) {
+            const ang = -0.82 + i * 0.23;
+            ctx.beginPath();
+            ctx.moveTo(0, 256);
+            ctx.quadraticCurveTo(210, 235 + Math.sin(ang) * 165, 488, 256 + Math.sin(ang) * 235);
+            ctx.stroke();
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.beginPath();
+            ctx.arc(435, 256 + Math.sin(ang) * 195, 7, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        function createGlassGlintTexture() {
+          const c = document.createElement('canvas');
+          c.width = 512;
+          c.height = 512;
+          const ctx = c.getContext('2d');
+          const g = ctx.createRadialGradient(145, 135, 10, 175, 165, 220);
+          g.addColorStop(0, 'rgba(255, 255, 255, 0.34)');
+          g.addColorStop(0.5, 'rgba(255, 255, 255, 0.08)');
+          g.addColorStop(1, 'rgba(255, 255, 255, 0)');
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(256, 256, 250, 0, Math.PI * 2);
+          ctx.fill();
+          const tex = new THREE.CanvasTexture(c);
+          tex.encoding = THREE.sRGBEncoding;
+          return tex;
+        }
+
+        const watchGroup = new THREE.Group();
+        scene.add(watchGroup);
+
+        let engTex = createFloralEngravingTextures(isLightInit);
+        let dialTex = createDialTexture(isLightInit);
+        let bfTex = createButterflyTexture(isLightInit);
+        const glassTex = createGlassGlintTexture();
+
+        const metalMat = new THREE.MeshStandardMaterial({
+          color: isChronos ? 0xd2deec : 0xdfb780,
+          metalness: 0.9,
+          roughness: 0.22
+        });
+
+        const accentMetalMat = new THREE.MeshStandardMaterial({
+          color: isChronos ? 0x8ce4ff : 0xffe29a,
+          metalness: 0.86,
+          roughness: 0.18
+        });
+
+        const handMat = new THREE.MeshStandardMaterial({
+          color: isLightInit ? (isChronos ? 0x0c1b2e : 0x291608) : (isChronos ? 0x8ce4ff : 0xffe29a),
+          metalness: isLightInit ? 0.12 : 0.78,
+          roughness: isLightInit ? 0.42 : 0.2,
+          envMapIntensity: isLightInit ? 0.12 : 1.0
+        });
+
+        const lidSurfaceMat = new THREE.MeshStandardMaterial({
+          map: engTex.map,
+          bumpMap: engTex.bumpMap,
+          bumpScale: 0.038,
+          metalness: 0.82,
+          roughness: 0.28
+        });
+
+        const lidInnerMat = new THREE.MeshStandardMaterial({
+          map: engTex.map,
+          bumpMap: engTex.bumpMap,
+          bumpScale: 0.032,
+          metalness: 0.82,
+          roughness: 0.3,
+          side: THREE.BackSide
+        });
+
+        const gemMat = new THREE.MeshPhysicalMaterial({
+          color: isChronos ? 0x74e8ff : 0xf6a9cf,
+          emissive: isChronos ? 0x165e7a : 0x6b1d45,
+          emissiveIntensity: 0.45,
+          metalness: 0.1,
+          roughness: 0.05,
+          clearcoat: 1.0
+        });
+
+        const lathePts = [
+          new THREE.Vector2(1.32, -0.18),
+          new THREE.Vector2(1.48, -0.1),
+          new THREE.Vector2(1.56, 0.04),
+          new THREE.Vector2(1.5, 0.19),
+          new THREE.Vector2(1.38, 0.23),
+          new THREE.Vector2(1.28, 0.19),
+          new THREE.Vector2(1.25, 0.04),
+          new THREE.Vector2(0.0, 0.04)
+        ];
+        const caseGeo = new THREE.LatheGeometry(lathePts, 72);
+        const caseMesh = new THREE.Mesh(caseGeo, metalMat);
+        caseMesh.rotation.x = Math.PI / 2;
+        caseMesh.castShadow = true;
+        caseMesh.receiveShadow = true;
+        watchGroup.add(caseMesh);
+
+        const backCap = createCurvedCapGeometry(4.4, 1.33, true);
+        const backDomeMesh = new THREE.Mesh(backCap.geo, lidSurfaceMat);
+        backDomeMesh.rotation.x = -Math.PI / 2;
+        backDomeMesh.position.z = -0.18 + backCap.rimOffset;
+        backDomeMesh.castShadow = true;
+        backDomeMesh.receiveShadow = true;
+        watchGroup.add(backDomeMesh);
+
+        const beadGeo = new THREE.SphereGeometry(0.025, 10, 10);
+        for (let b = 0; b < 56; b += 1) {
+          const ang = (b * Math.PI * 2) / 56;
+          if (b % 14 === 0) {
+            const gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.05, 0), gemMat);
+            gem.position.set(Math.sin(ang) * 1.38, Math.cos(ang) * 1.38, 0.23);
+            watchGroup.add(gem);
+          } else {
+            const bead = new THREE.Mesh(beadGeo, accentMetalMat);
+            bead.position.set(Math.sin(ang) * 1.38, Math.cos(ang) * 1.38, 0.225);
+            watchGroup.add(bead);
+          }
+        }
+
+        const crownGroup = new THREE.Group();
+        crownGroup.position.set(0, 1.54, 0.02);
+
+        const stemMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.17, 0.22, 24), metalMat);
+        stemMesh.position.y = 0.05;
+        crownGroup.add(stemMesh);
+
+        const crownBody = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.23, 0.16, 28), metalMat);
+        crownBody.position.y = 0.21;
+        crownGroup.add(crownBody);
+
+        const ribGeo = new THREE.BoxGeometry(0.03, 0.15, 0.045);
+        for (let r = 0; r < 16; r += 1) {
+          const a = (r * Math.PI * 2) / 16;
+          const rib = new THREE.Mesh(ribGeo, accentMetalMat);
+          rib.position.set(Math.sin(a) * 0.24, 0.21, Math.cos(a) * 0.24);
+          rib.rotation.y = a;
+          crownGroup.add(rib);
+        }
+
+        const bowMesh = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.048, 16, 48), metalMat);
+        bowMesh.position.y = 0.38;
+        bowMesh.scale.set(1.06, 0.9, 1);
+        crownGroup.add(bowMesh);
+        watchGroup.add(crownGroup);
+
+        const dialMat = new THREE.MeshStandardMaterial({
+          map: dialTex,
+          roughness: 0.94,
+          metalness: 0.0,
+          envMapIntensity: 0.0
+        });
+        const dialMesh = new THREE.Mesh(new THREE.CircleGeometry(1.26, 72), dialMat);
+        dialMesh.position.z = 0.042;
+        dialMesh.receiveShadow = true;
+        watchGroup.add(dialMesh);
+
+        const handAssembly = new THREE.Group();
+        watchGroup.add(handAssembly);
+
+        const handShape = new THREE.Shape();
+        handShape.moveTo(0, 1.14);
+        handShape.lineTo(-0.026, 0.32);
+        handShape.lineTo(-0.042, 0.04);
+        handShape.lineTo(-0.032, -0.26);
+        handShape.lineTo(0, -0.36);
+        handShape.lineTo(0.032, -0.26);
+        handShape.lineTo(0.042, 0.04);
+        handShape.lineTo(0.026, 0.32);
+        handShape.closePath();
+
+        const handGeo = new THREE.ExtrudeGeometry(handShape, {
+          depth: 0.016,
+          bevelEnabled: true,
+          bevelThickness: 0.004,
+          bevelSize: 0.004,
+          bevelSegments: 2
+        });
+        const handMesh = new THREE.Mesh(handGeo, handMat);
+        handMesh.position.z = 0.072;
+        handMesh.castShadow = true;
+        handAssembly.add(handMesh);
+
+        const wingsGroup = new THREE.Group();
+        wingsGroup.position.z = 0.09;
+
+        const wingMat = new THREE.MeshStandardMaterial({
+          map: bfTex,
+          emissiveMap: bfTex,
+          emissive: 0xffffff,
+          emissiveIntensity: isLightInit ? 0.08 : 0.24,
+          metalness: 0.55,
+          roughness: 0.22,
+          side: THREE.DoubleSide
+        });
+
+        function buildSideWing(sign) {
+          const wg = new THREE.Group();
+          const upper = new THREE.Shape();
+          upper.moveTo(0.026 * sign, 0.08);
+          upper.bezierCurveTo(0.18 * sign, 0.44, 0.54 * sign, 0.42, 0.5 * sign, 0.08);
+          upper.bezierCurveTo(0.46 * sign, -0.1, 0.22 * sign, -0.1, 0.028 * sign, 0.0);
+          upper.closePath();
+
+          const lower = new THREE.Shape();
+          lower.moveTo(0.028 * sign, 0.0);
+          lower.bezierCurveTo(0.18 * sign, -0.07, 0.38 * sign, -0.22, 0.26 * sign, -0.34);
+          lower.bezierCurveTo(0.17 * sign, -0.42, 0.05 * sign, -0.27, 0.022 * sign, -0.12);
+          lower.closePath();
+
+          [upper, lower].forEach(function (shp) {
+            const g = new THREE.ShapeGeometry(shp, 24);
+            const pos = g.attributes.position;
+            const uvs = g.attributes.uv;
+            for (let i = 0; i < pos.count; i += 1) {
+              const x = pos.getX(i);
+              const y = pos.getY(i);
+              const u = Math.min(Math.max(Math.abs(x) / 0.55, 0), 1);
+              const v = Math.min(Math.max((y + 0.46) / 0.92, 0), 1);
+              uvs.setXY(i, u, v);
+            }
+            const m = new THREE.Mesh(g, wingMat);
+            m.castShadow = true;
+            wg.add(m);
+          });
+
+          wg.rotation.y = sign > 0 ? -0.1 : 0.1;
+          return wg;
+        }
+
+        const leftWing = buildSideWing(-1);
+        const rightWing = buildSideWing(1);
+        wingsGroup.add(leftWing);
+        wingsGroup.add(rightWing);
+        handAssembly.add(wingsGroup);
+
+        const jewelPin = new THREE.Mesh(new THREE.SphereGeometry(0.042, 16, 16), gemMat);
+        jewelPin.position.z = 0.098;
+        handAssembly.add(jewelPin);
+
+        const domeCap = createCurvedCapGeometry(6.8, 1.26, false);
+        const domeMat = new THREE.MeshBasicMaterial({
+          map: glassTex,
+          transparent: true,
+          opacity: 0.75,
+          depthWrite: false
+        });
+        const domeMesh = new THREE.Mesh(domeCap.geo, domeMat);
+        domeMesh.rotation.x = Math.PI / 2;
+        domeMesh.position.z = 0.14 - domeCap.rimOffset;
+        watchGroup.add(domeMesh);
+
+        const lidPivot = new THREE.Group();
+        lidPivot.position.set(-1.38, 0, 0.26);
+        watchGroup.add(lidPivot);
+
+        const hingePin = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.46, 16), accentMetalMat);
+        lidPivot.add(hingePin);
+
+        const lidGroup = new THREE.Group();
+        lidGroup.position.set(1.38, 0, 0);
+        lidPivot.add(lidGroup);
+
+        const lidRimMesh = new THREE.Mesh(new THREE.TorusGeometry(1.36, 0.058, 16, 72), metalMat);
+        lidRimMesh.position.z = 0.02;
+        lidRimMesh.castShadow = true;
+        lidGroup.add(lidRimMesh);
+
+        const lidOuterCap = createCurvedCapGeometry(4.1, 1.35, false);
+        const lidOuterMesh = new THREE.Mesh(lidOuterCap.geo, lidSurfaceMat);
+        lidOuterMesh.rotation.x = Math.PI / 2;
+        lidOuterMesh.position.z = 0.02 - lidOuterCap.rimOffset;
+        lidOuterMesh.castShadow = true;
+        lidOuterMesh.receiveShadow = true;
+        lidGroup.add(lidOuterMesh);
+
+        const lidInnerCap = createCurvedCapGeometry(4.1, 1.33, false);
+        const lidInnerMesh = new THREE.Mesh(lidInnerCap.geo, lidInnerMat);
+        lidInnerMesh.rotation.x = Math.PI / 2;
+        lidInnerMesh.position.z = 0.002 - lidInnerCap.rimOffset;
+        lidGroup.add(lidInnerMesh);
+
+        const lidApexZ = 0.02 + (4.1 - lidOuterCap.rimOffset);
+        const lidFlower = new THREE.Group();
+        lidFlower.position.set(0, 0, lidApexZ + 0.015);
+        for (let fl = 0; fl < 8; fl += 1) {
+          const fa = (fl * Math.PI * 2) / 8;
+          const petal = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 12), accentMetalMat);
+          petal.scale.set(0.55, 1.55, 0.26);
+          petal.position.set(Math.sin(fa) * 0.21, Math.cos(fa) * 0.21, -0.006);
+          petal.rotation.z = -fa;
+          lidFlower.add(petal);
+        }
+        const lidCenterGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 0), gemMat);
+        lidCenterGem.position.z = 0.036;
+        lidFlower.add(lidCenterGem);
+        lidGroup.add(lidFlower);
+
+        function resizeRenderer() {
+          const rect = canvasEl.getBoundingClientRect();
+          if (rect.width <= 0 || rect.height <= 0) return;
+          renderer.setSize(rect.width, rect.height, false);
+          camera.aspect = rect.width / rect.height;
+          camera.updateProjectionMatrix();
+        }
+        resizeRenderer();
+        if (typeof ResizeObserver !== 'undefined') {
+          const ro = new ResizeObserver(resizeRenderer);
+          ro.observe(canvasEl);
+        }
+
+        let isOpen = false;
+        let deckRevealed = false;
+        let lidAngle = 0;
+        let targetLidAngle = 0;
+        let watchPosX = 0;
+        let targetWatchPosX = 0;
+        let camZ = 7.6;
+        let targetCamZ = 7.6;
+
+        let handAngleRad = 0;
+        let isPaused = false;
+        let isHandDragging = false;
+        let lastHandAngle = null;
+        let handDragDist = 0;
+
+        let isZoomed = false;
+        let rotX = 0.06;
+        let rotY = 0;
+        let targetRotX = 0.06;
+        let targetRotY = 0;
+        let zoomCamZ = 7.6;
+        let isOrbitDragging = false;
+        let lastOrbX = 0;
+        let lastOrbY = 0;
+        let zoomModalEl = null;
+
+        function hexToRgb(hex) {
+          const clean = hex.replace('#', '');
+          return [
+            parseInt(clean.slice(0, 2), 16),
+            parseInt(clean.slice(2, 4), 16),
+            parseInt(clean.slice(4, 6), 16)
+          ];
+        }
+
+        function lerpRgb(cA, cB, t) {
+          return [
+            Math.round(cA[0] + (cB[0] - cA[0]) * t),
+            Math.round(cA[1] + (cB[1] - cA[1]) * t),
+            Math.round(cA[2] + (cB[2] - cA[2]) * t)
+          ];
+        }
+
+        function getHandEraRgb(normAngle) {
+          const isLightNow = window.NeuralTheme && window.NeuralTheme.isLight();
+          const c1 = hexToRgb(isLightNow ? '#6036a6' : '#cba8ff');
+          const c2 = hexToRgb(isLightNow ? '#a62a3d' : '#ff8e99');
+          const c3 = hexToRgb(isLightNow ? '#087051' : '#6ef3c5');
+          const step = (Math.PI * 2) / 3;
+
+          if (normAngle < step) {
+            return lerpRgb(c1, c2, normAngle / step);
+          }
+          if (normAngle < step * 2) {
+            return lerpRgb(c2, c3, (normAngle - step) / step);
+          }
+          return lerpRgb(c3, c1, (normAngle - step * 2) / step);
+        }
+
+        function setLidOpen(openState) {
+          isOpen = openState;
+          targetLidAngle = isOpen ? -2.28 : 0;
+          targetWatchPosX = isOpen ? 0.68 : 0;
+          targetCamZ = isOpen ? 8.35 : 7.6;
+
+          if (lidPromptEl) lidPromptEl.hidden = isOpen;
+          if (btnLid) {
+            btnLid.hidden = isZoomed ? true : !isOpen;
+            btnLid.textContent = isOpen ? '✕ Đóng nắp' : '🔓 Mở nắp';
+          }
+          if (btnPause) btnPause.hidden = isZoomed ? true : !isOpen;
+
+          if (!isOpen) {
+            deckRevealed = false;
+            belowDeckEl.classList.remove('is-revealed');
+            belowDeckEl.hidden = true;
+          }
+        }
+
+        if (btnLid) {
+          btnLid.addEventListener('click', function () {
+            setLidOpen(!isOpen);
+          });
+        }
+
+        if (btnPause) {
+          btnPause.addEventListener('click', function () {
+            isPaused = !isPaused;
+            btnPause.textContent = isPaused ? '▶ Chạy kim' : '⏸ Dừng kim';
+          });
+        }
+
+        function openZoomModal() {
+          if (isZoomed) return;
+          isZoomed = true;
+          zoomCamZ = isOpen ? 9.0 : 7.6;
+
+          zoomModalEl = document.createElement('div');
+          zoomModalEl.className = 'pw3d-zoom-modal';
+          zoomModalEl.innerHTML =
+            '<div class="pzm-topbar">' +
+            '<span class="pzm-title">◈ CHIÊM NGƯỠNG ĐỒNG HỒ QUẢ QUÝT 360°</span>' +
+            '<button type="button" class="pzm-close" id="btnPzmClose">✕ Thoát ngắm</button>' +
+            '</div>' +
+            '<div class="pzm-canvas-host" id="pzmHost"></div>' +
+            '<div class="pzm-bar">' +
+            '<span class="pzm-hint">↻ Kéo tự do xoay 360° mọi góc · Cuộn hoặc bấm + / − để zoom</span>' +
+            '<div class="pzm-actions">' +
+            '<button type="button" class="pw3d-btn" id="btnPzmLid">' + (isOpen ? '✕ Đóng nắp' : '🔓 Mở nắp') + '</button>' +
+            '<button type="button" class="pw3d-btn" id="btnPzmIn">🔍 +</button>' +
+            '<button type="button" class="pw3d-btn" id="btnPzmOut">🔍 −</button>' +
+            '<button type="button" class="pw3d-btn" id="btnPzmReset">↺ Mặt trước</button>' +
+            '</div></div>';
+
+          document.body.appendChild(zoomModalEl);
+          document.body.style.overflow = 'hidden';
+
+          const host = zoomModalEl.querySelector('#pzmHost');
+          host.appendChild(canvasEl);
+          canvasEl.classList.add('is-in-zoom');
+          resizeRenderer();
+
+          const btnZClose = zoomModalEl.querySelector('#btnPzmClose');
+          const btnZLid = zoomModalEl.querySelector('#btnPzmLid');
+          const btnZIn = zoomModalEl.querySelector('#btnPzmIn');
+          const btnZOut = zoomModalEl.querySelector('#btnPzmOut');
+          const btnZReset = zoomModalEl.querySelector('#btnPzmReset');
+
+          btnZClose.addEventListener('click', closeZoomModal);
+          btnZLid.addEventListener('click', function () {
+            setLidOpen(!isOpen);
+            btnZLid.textContent = isOpen ? '✕ Đóng nắp' : '🔓 Mở nắp';
+            if (isOpen && zoomCamZ < 8.8) zoomCamZ = 9.0;
+          });
+          btnZIn.addEventListener('click', function () {
+            zoomCamZ = Math.max(zoomCamZ - 0.85, 4.6);
+          });
+          btnZOut.addEventListener('click', function () {
+            zoomCamZ = Math.min(zoomCamZ + 0.85, 11.8);
+          });
+          btnZReset.addEventListener('click', function () {
+            targetRotX = 0.06;
+            targetRotY = 0;
+            zoomCamZ = isOpen ? 9.0 : 7.6;
+          });
+
+          zoomModalEl.addEventListener('wheel', function (e) {
+            e.preventDefault();
+            zoomCamZ = Math.min(Math.max(zoomCamZ + e.deltaY * 0.005, 4.6), 11.8);
+          }, { passive: false });
+        }
+
+        function closeZoomModal() {
+          if (!isZoomed) return;
+          isZoomed = false;
+          isOrbitDragging = false;
+          canvasEl.classList.remove('is-in-zoom', 'is-dragging');
+
+          const stageEl = container.querySelector('.pw3d-stage');
+          if (stageEl) stageEl.appendChild(canvasEl);
+          if (zoomModalEl) {
+            zoomModalEl.remove();
+            zoomModalEl = null;
+          }
+          document.body.style.overflow = '';
+          targetRotX = 0.06;
+          targetRotY = 0;
+          if (btnLid) btnLid.hidden = !isOpen;
+          if (btnPause) btnPause.hidden = !isOpen;
+          resizeRenderer();
+        }
+
+        if (btnZoom) btnZoom.addEventListener('click', openZoomModal);
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && isZoomed) closeZoomModal();
+        });
+
+        canvasEl.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+          if (isZoomed) {
+            isOrbitDragging = true;
+            canvasEl.classList.add('is-dragging');
+            lastOrbX = e.clientX;
+            lastOrbY = e.clientY;
+            try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
+            return;
+          }
+
+          if (!isOpen) {
+            isHandDragging = true;
+            handDragDist = 0;
+            lastOrbX = e.clientX;
+            lastOrbY = e.clientY;
+            try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
+            return;
+          }
+
+          isHandDragging = true;
+          handDragDist = 0;
+          lastOrbX = e.clientX;
+          lastOrbY = e.clientY;
+          canvasEl.classList.add('is-dragging');
+          const rect = canvasEl.getBoundingClientRect();
+          const watchCenterPctX = 0.5 + (watchPosX / 6.2);
+          const dx = e.clientX - (rect.left + rect.width * watchCenterPctX);
+          const dy = e.clientY - (rect.top + rect.height * 0.52);
+          lastHandAngle = Math.hypot(dx, dy) >= 8 ? Math.atan2(dy, dx) : null;
+          try { canvasEl.setPointerCapture(e.pointerId); } catch (_) {}
+        });
+
+        canvasEl.addEventListener('pointermove', function (e) {
+          if (isZoomed && isOrbitDragging) {
+            const dx = e.clientX - lastOrbX;
+            const dy = e.clientY - lastOrbY;
+            lastOrbX = e.clientX;
+            lastOrbY = e.clientY;
+            targetRotY += dx * 0.012;
+            targetRotX = Math.max(Math.min(targetRotX + dy * 0.012, 1.45), -1.45);
+            return;
+          }
+
+          if (isHandDragging) {
+            handDragDist += Math.hypot(e.clientX - lastOrbX, e.clientY - lastOrbY);
+            lastOrbX = e.clientX;
+            lastOrbY = e.clientY;
+            if (isOpen && handDragDist >= 4) {
+              const rect = canvasEl.getBoundingClientRect();
+              const watchCenterPctX = 0.5 + (watchPosX / 6.2);
+              const dx = e.clientX - (rect.left + rect.width * watchCenterPctX);
+              const dy = e.clientY - (rect.top + rect.height * 0.52);
+              if (Math.hypot(dx, dy) >= 8) {
+                const currAngle = Math.atan2(dy, dx);
+                if (lastHandAngle !== null) {
+                  const deltaRad = Math.atan2(Math.sin(currAngle - lastHandAngle), Math.cos(currAngle - lastHandAngle));
+                  handAngleRad -= deltaRad;
+                }
+                lastHandAngle = currAngle;
+              }
+            }
+          }
+        });
+
+        function endCanvasPointer() {
+          if (isZoomed) {
+            isOrbitDragging = false;
+            canvasEl.classList.remove('is-dragging');
+            return;
+          }
+          if (isHandDragging) {
+            if (!isOpen && handDragDist < 10) {
+              setLidOpen(true);
+            }
+            isHandDragging = false;
+            lastHandAngle = null;
+            canvasEl.classList.remove('is-dragging');
+          }
+        }
+        canvasEl.addEventListener('pointerup', endCanvasPointer);
+        canvasEl.addEventListener('pointercancel', endCanvasPointer);
+
+        const themeObs = new MutationObserver(function () {
+          if (!canvasEl.isConnected) {
+            themeObs.disconnect();
+            return;
+          }
+          const isLightNow = window.NeuralTheme && window.NeuralTheme.isLight();
+          const newEng = createFloralEngravingTextures(isLightNow);
+          const newDial = createDialTexture(isLightNow);
+          const newBf = createButterflyTexture(isLightNow);
+
+          ambientLight.intensity = isLightNow ? 0.42 : 0.58;
+          keyLight.intensity = isLightNow ? 1.28 : 1.85;
+
+          lidSurfaceMat.map = newEng.map;
+          lidSurfaceMat.bumpMap = newEng.bumpMap;
+          lidSurfaceMat.needsUpdate = true;
+          engTex.map.dispose();
+          engTex.bumpMap.dispose();
+          engTex = newEng;
+
+          dialMat.map = newDial;
+          dialMat.envMapIntensity = 0.0;
+          dialMat.needsUpdate = true;
+          dialTex.dispose();
+          dialTex = newDial;
+
+          wingMat.map = newBf;
+          wingMat.emissiveMap = newBf;
+          wingMat.emissiveIntensity = isLightNow ? 0.08 : 0.24;
+          wingMat.needsUpdate = true;
+          bfTex.dispose();
+          bfTex = newBf;
+
+          handMat.color.setHex(
+            isLightNow ? (isChronos ? 0x0c1b2e : 0x291608) : (isChronos ? 0x8ce4ff : 0xffe29a)
+          );
+          handMat.metalness = isLightNow ? 0.12 : 0.78;
+          handMat.roughness = isLightNow ? 0.42 : 0.2;
+          handMat.envMapIntensity = isLightNow ? 0.12 : 1.0;
+
+          metalMat.color.setHex(
+            isLightNow ? (isChronos ? 0xc2d0e0 : 0xc6985e) : (isChronos ? 0xd2deec : 0xdfb780)
+          );
+        });
+        themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-color-mode'] });
+
+        let lastTime = performance.now();
+
+        function animate3D(now) {
+          if (!canvasEl.isConnected) {
+            themeObs.disconnect();
+            if (zoomModalEl) {
+              zoomModalEl.remove();
+              document.body.style.overflow = '';
+            }
+            envRT.dispose();
+            engTex.map.dispose();
+            engTex.bumpMap.dispose();
+            dialTex.dispose();
+            bfTex.dispose();
+            glassTex.dispose();
+            caseGeo.dispose();
+            backCap.geo.dispose();
+            lidOuterCap.geo.dispose();
+            lidInnerCap.geo.dispose();
+            beadGeo.dispose();
+            handGeo.dispose();
+            domeCap.geo.dispose();
+            metalMat.dispose();
+            accentMetalMat.dispose();
+            handMat.dispose();
+            lidSurfaceMat.dispose();
+            lidInnerMat.dispose();
+            gemMat.dispose();
+            dialMat.dispose();
+            wingMat.dispose();
+            domeMat.dispose();
+            renderer.dispose();
+            try { renderer.forceContextLoss(); } catch (_) {}
+            return;
+          }
+
+          const dt = Math.min((now - lastTime) / 1000, 0.1);
+          lastTime = now;
+
+          if (!isPaused && !isHandDragging) {
+            handAngleRad += 0.28 * dt;
+            if (handAngleRad > Math.PI * 20) handAngleRad -= Math.PI * 20;
+          }
+          handAssembly.rotation.z = handAngleRad;
+
+          const norm = ((handAngleRad % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const eraRgb = getHandEraRgb(norm);
+          const isLightNow = window.NeuralTheme && window.NeuralTheme.isLight();
+          const baseTextRgb = isLightNow ? [23, 33, 51] : [238, 244, 252];
+          const tintTextRgb = lerpRgb(baseTextRgb, eraRgb, isLightNow ? 0.18 : 0.24);
+
+          belowDeckEl.style.setProperty('--loc-accent', 'rgb(' + eraRgb[0] + ',' + eraRgb[1] + ',' + eraRgb[2] + ')');
+          belowDeckEl.style.setProperty('--loc-line', 'rgba(' + eraRgb[0] + ',' + eraRgb[1] + ',' + eraRgb[2] + ',0.45)');
+          belowDeckEl.style.setProperty('--loc-text', 'rgb(' + tintTextRgb[0] + ',' + tintTextRgb[1] + ',' + tintTextRgb[2] + ')');
+
+          let nextEra = 0;
+          if (norm >= Math.PI / 3 && norm < Math.PI) nextEra = 1;
+          else if (norm >= Math.PI && norm < (Math.PI * 5) / 3) nextEra = 2;
+
+          if (nextEra !== activeEraIdx) {
+            activeEraIdx = nextEra;
+            if (deckRevealed) {
+              renderLocationDetail(selectedCoordIdx, activeEraIdx, true);
+            }
+          }
+
+          lidAngle += (targetLidAngle - lidAngle) * Math.min(dt * 6.5, 1);
+          lidPivot.rotation.y = lidAngle;
+
+          if (isOpen && !deckRevealed && lidAngle < -1.53) {
+            deckRevealed = true;
+            belowDeckEl.hidden = false;
+            void belowDeckEl.offsetWidth;
+            belowDeckEl.classList.add('is-revealed');
+            renderLocationDetail(selectedCoordIdx, activeEraIdx, false);
+          }
+
+          if (!isZoomed) {
+            targetRotX = 0.06;
+            targetRotY = 0;
+            watchPosX += (targetWatchPosX - watchPosX) * Math.min(dt * 6.5, 1);
+            camZ += (targetCamZ - camZ) * Math.min(dt * 6.5, 1);
+            watchGroup.position.x = watchPosX;
+            camera.position.z = camZ;
+          } else {
+            const zoomCenterX = isOpen ? 0.62 : 0;
+            watchGroup.position.x += (zoomCenterX - watchGroup.position.x) * Math.min(dt * 8, 1);
+            camera.position.z += (zoomCamZ - camera.position.z) * Math.min(dt * 8, 1);
+          }
+
+          rotX += (targetRotX - rotX) * Math.min(dt * 8, 1);
+          rotY += (targetRotY - rotY) * Math.min(dt * 8, 1);
+          watchGroup.rotation.x = rotX;
+          watchGroup.rotation.y = rotY;
+
+          const flap = 0.08 + Math.sin(now * 0.0026) * 0.02;
+          leftWing.rotation.y = flap;
+          rightWing.rotation.y = -flap;
+
+          renderer.render(scene, camera);
+          requestAnimationFrame(animate3D);
+        }
+
+        requestAnimationFrame(animate3D);
         return;
       }
 
@@ -1061,22 +2183,115 @@
           wrapper.appendChild(header);
         }
 
+        const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+        const maxIdx = nodes.length - 1;
+        const cx = 180;
+        const cy = 180;
+        const r0 = 44;
+        const rMaxNode = 134;
+        const growth = maxIdx > 0 ? Math.pow(rMaxNode / r0, 1 / maxIdx) : 1.17;
+        const stepDeg = 60;
+
+        function spiralRadius(t) {
+          return r0 * Math.pow(growth, t);
+        }
+
+        function buildLogSpiralPath(tStart, tEnd, segments) {
+          let d = '';
+          for (let s = 0; s <= segments; s += 1) {
+            const t = tStart + ((tEnd - tStart) * s) / segments;
+            const rad = (t * stepDeg * Math.PI) / 180;
+            const r = spiralRadius(t);
+            const x = (cx + r * Math.cos(rad)).toFixed(2);
+            const y = (cy + r * Math.sin(rad)).toFixed(2);
+            d += (s === 0 ? 'M' : ' L') + x + ' ' + y;
+          }
+          return d;
+        }
+
+        function buildLogTicks(tStart, tEnd, stepUnit) {
+          let ticks = '';
+          const total = Math.round((tEnd - tStart) / stepUnit);
+          for (let k = 0; k <= total; k += 1) {
+            const t = tStart + k * stepUnit;
+            const rad = (t * stepDeg * Math.PI) / 180;
+            const rOut = spiralRadius(t);
+            const isMajor = Math.abs(t - Math.round(t)) < 0.01;
+            const isHalf = Math.abs(t * 2 - Math.round(t * 2)) < 0.01;
+            const baseLen = rOut * 0.062;
+            const len = isMajor ? baseLen * 1.45 : (isHalf ? baseLen * 1.08 : baseLen * 0.72);
+            const rIn = rOut - len;
+            const x1 = (cx + rIn * Math.cos(rad)).toFixed(2);
+            const y1 = (cy + rIn * Math.sin(rad)).toFixed(2);
+            const x2 = (cx + rOut * Math.cos(rad)).toFixed(2);
+            const y2 = (cy + rOut * Math.sin(rad)).toFixed(2);
+
+            let op = 0.34;
+            if (rOut < 32) op = Math.max(0.08, (rOut - 18) / 40);
+            else if (rOut > 152) op = Math.max(0.12, (166 - rOut) / 36);
+            else if (isMajor) op = 0.62;
+
+            ticks +=
+              '<line class="ls-tick' + (isMajor ? ' is-major' : '') +
+              '" style="opacity:' + op.toFixed(2) +
+              '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+          }
+          return ticks;
+        }
+
+        function buildBezelTicks() {
+          let out = '';
+          for (let k = 0; k < 72; k += 1) {
+            const rad = (k * 5 * Math.PI) / 180;
+            const isMajor = k % 6 === 0;
+            const rIn = isMajor ? 162 : 166;
+            const rOut = isMajor ? 172 : 170.5;
+            const x1 = (cx + rIn * Math.cos(rad)).toFixed(2);
+            const y1 = (cy + rIn * Math.sin(rad)).toFixed(2);
+            const x2 = (cx + rOut * Math.cos(rad)).toFixed(2);
+            const y2 = (cy + rOut * Math.sin(rad)).toFixed(2);
+            out +=
+              '<line class="lb-tick' + (isMajor ? ' is-major' : '') +
+              '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '"/>';
+          }
+          return out;
+        }
+
         const layout = document.createElement('div');
         layout.className = 'loop-layout';
 
         const stageBox = document.createElement('div');
         stageBox.className = 'loop-stage-box';
 
+        const tOuterMerge = maxIdx + 1.35;
         const astrolabe = document.createElement('div');
         astrolabe.className = 'loop-astrolabe';
         astrolabe.innerHTML =
-          '<svg class="loop-svg" viewBox="0 0 360 360" fill="none" aria-hidden="true">' +
-          '<circle class="loop-ring-spin" cx="180" cy="180" r="146" stroke="rgba(255,226,154,0.22)" stroke-width="1" stroke-dasharray="6 8"/>' +
-          '<circle cx="180" cy="180" r="138" stroke="rgba(255,226,154,0.44)" stroke-width="1.5"/>' +
-          '<circle class="loop-ring-spin--rev" cx="180" cy="180" r="84" stroke="rgba(116,232,255,0.24)" stroke-width="1" stroke-dasharray="4 6"/>' +
-          '<circle cx="180" cy="180" r="76" stroke="rgba(116,232,255,0.48)" stroke-width="1.5"/>' +
-          '<path d="M180 22 V338 M22 180 H338" stroke="rgba(164,186,224,0.09)" stroke-width="1"/>' +
+          '<svg class="loop-spiral-svg" viewBox="0 0 360 360" fill="none" aria-hidden="true">' +
+          '<g id="loopBezelGroup">' +
+          '<circle class="lb-ring-outer" cx="180" cy="180" r="171"/>' +
+          '<circle class="lb-ring-inner" cx="180" cy="180" r="166"/>' +
+          buildBezelTicks() +
+          '</g>' +
+          '<g id="loopSpiralGroup">' +
+          '<path class="ls-seg-core-3" d="' + buildLogSpiralPath(-5.8, -3.6, 26) + '"/>' +
+          '<path class="ls-seg-core-2" d="' + buildLogSpiralPath(-3.6, -1.5, 26) + '"/>' +
+          '<path class="ls-seg-core-1" d="' + buildLogSpiralPath(-1.5, 0.0, 22) + '"/>' +
+          '<path class="ls-seg-inner" d="' + buildLogSpiralPath(0.0, 2.0, 34) + '"/>' +
+          '<path class="ls-seg-m1" d="' + buildLogSpiralPath(2.0, 2.25, 8) + '"/>' +
+          '<path class="ls-seg-m2" d="' + buildLogSpiralPath(2.25, 2.5, 8) + '"/>' +
+          '<path class="ls-seg-m3" d="' + buildLogSpiralPath(2.5, 2.75, 8) + '"/>' +
+          '<path class="ls-seg-m4" d="' + buildLogSpiralPath(2.75, 3.0, 8) + '"/>' +
+          '<path class="ls-seg-outer" d="' + buildLogSpiralPath(3.0, maxIdx, 62) + '"/>' +
+          '<path class="ls-seg-merge" d="' + buildLogSpiralPath(maxIdx, tOuterMerge, 22) + '"/>' +
+          buildLogTicks(-4.0, tOuterMerge - 0.15, 0.125) +
+          '</g>' +
           '</svg>' +
+          '<div class="loop-beam" id="loopBeam" aria-hidden="true">' +
+          '<span class="lb-notch">▼</span>' +
+          '</div>' +
+          '<span class="loop-reticle" id="loopReticle" aria-hidden="true"></span>' +
+          '<div class="loop-spiral-nodes" id="loopSpiralNodes"></div>' +
           '<div class="loop-center-core" aria-hidden="true">' +
           '<span class="lcc-inf">∞</span>' +
           '<span class="lcc-sub">G.A.I.A</span>' +
@@ -1085,36 +2300,100 @@
         const inspector = document.createElement('div');
         inspector.className = 'loop-inspector';
 
-        let activeIdx = 0;
+        const bezelGroupEl = astrolabe.querySelector('#loopBezelGroup');
+        const spiralGroupEl = astrolabe.querySelector('#loopSpiralGroup');
+        const nodesLayerEl = astrolabe.querySelector('#loopSpiralNodes');
+        const reticleEl = astrolabe.querySelector('#loopReticle');
+        const beamEl = astrolabe.querySelector('#loopBeam');
 
-        function buildLoopBody(node) {
+        let virtualIdx = 0;
+        let activeIdx = 0;
+        let displayedIdx = 0;
+        let animRaf = null;
+        let fadeDebounceTimer = null;
+        let fadeSwapTimer = null;
+
+        const nodeBtns = [];
+        nodes.forEach(function (n, idx) {
+          const romanText = ROMAN[idx] || n.code || String(idx + 1);
+          const scaleRatio = maxIdx > 0 ? idx / maxIdx : 1;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'loop-spiral-node' + (idx === 0 ? ' is-active' : '');
+          btn.setAttribute('data-idx', String(idx));
+          btn.setAttribute('data-ring', n.ring || 'inner');
+          btn.style.setProperty('--roman-scale', scaleRatio.toFixed(3));
+          btn.setAttribute('aria-label', romanText + ' — ' + (n.shortLabel || n.title || ''));
+          btn.innerHTML =
+            '<span class="lsn-dot" aria-hidden="true"></span>' +
+            '<span class="lsn-roman">' + escapeHtml(romanText) + '</span>';
+          nodesLayerEl.appendChild(btn);
+          nodeBtns.push(btn);
+        });
+
+        const activePill = document.createElement('div');
+        activePill.className = 'loop-active-pill';
+
+        function buildLoopSubContent(sub) {
+          if (!sub) return '';
+          let sHtml = '';
+          if (sub.title) sHtml += '<h5 class="modal-section-title">' + formatRichText(sub.title) + '</h5>';
+          if (Array.isArray(sub.paragraphs)) {
+            sub.paragraphs.forEach(function (p) {
+              sHtml += '<p class="modal-p">' + formatRichText(p) + '</p>';
+            });
+          }
+          if (Array.isArray(sub.bullets)) {
+            sHtml += '<ul class="modal-list">';
+            sub.bullets.forEach(function (b) {
+              sHtml += '<li>' + formatRichText(b) + '</li>';
+            });
+            sHtml += '</ul>';
+          }
+          return sHtml;
+        }
+
+        function buildLoopBody(node, idx) {
+          const romanText = ROMAN[idx] || node.code || '';
           let html = '<div class="loop-inspector-inner" id="loopInspectorInner">';
           html += '<div class="li-head">';
           html += '<div class="li-badges">';
           html += '<span class="li-ring-tag">' + escapeHtml(node.ringLabel || '') + '</span>';
-          html += '<span class="li-step-count">' + escapeHtml(node.stepMeta || '') + '</span>';
+          html += '<span class="li-step-count">' + escapeHtml(romanText + ' · ' + (node.stepMeta || '')) + '</span>';
           html += '</div>';
           html += '<h4 class="li-title">' + formatRichText(node.title) + '</h4>';
           if (node.subtitle) html += '<p class="li-subtitle">' + formatRichText(node.subtitle) + '</p>';
           html += '</div>';
 
-          html += '<div class="li-body">';
-          (node.sections || []).forEach(function (sec) {
-            if (sec.title) html += '<h5 class="modal-section-title">' + formatRichText(sec.title) + '</h5>';
-            if (Array.isArray(sec.paragraphs)) {
-              sec.paragraphs.forEach(function (p) {
-                html += '<p class="modal-p">' + formatRichText(p) + '</p>';
-              });
-            }
-            if (Array.isArray(sec.bullets)) {
-              html += '<ul class="modal-list">';
-              sec.bullets.forEach(function (b) {
-                html += '<li>' + formatRichText(b) + '</li>';
-              });
-              html += '</ul>';
-            }
-          });
-          html += '</div>';
+          if (Array.isArray(node.subTabs) && node.subTabs.length) {
+            html += '<div class="li-subtabs-bar" role="tablist">';
+            node.subTabs.forEach(function (st, sIdx) {
+              html +=
+                '<button type="button" class="li-subtab-btn' + (sIdx === 0 ? ' is-active' : '') + '" data-li-sub="' + sIdx + '">' +
+                escapeHtml(st.tabLabel || st.title || ('Mục ' + (sIdx + 1))) +
+                '</button>';
+            });
+            html += '</div>';
+            html += '<div class="li-subtab-panel" id="liSubtabPanel">' + buildLoopSubContent(node.subTabs[0]) + '</div>';
+          } else {
+            html += '<div class="li-body">';
+            (node.sections || []).forEach(function (sec) {
+              if (sec.title) html += '<h5 class="modal-section-title">' + formatRichText(sec.title) + '</h5>';
+              if (Array.isArray(sec.paragraphs)) {
+                sec.paragraphs.forEach(function (p) {
+                  html += '<p class="modal-p">' + formatRichText(p) + '</p>';
+                });
+              }
+              if (Array.isArray(sec.bullets)) {
+                html += '<ul class="modal-list">';
+                sec.bullets.forEach(function (b) {
+                  html += '<li>' + formatRichText(b) + '</li>';
+                });
+                html += '</ul>';
+              }
+            });
+            html += '</div>';
+          }
 
           html +=
             '<div class="li-nav">' +
@@ -1125,78 +2404,296 @@
           return html;
         }
 
-        function updateLoopInspector(idx) {
-          const node = nodes[idx];
-          inspector.setAttribute('data-ring', node.ring || 'inner');
-          inspector.innerHTML = buildLoopBody(node);
-
+        function bindInspectorNav(node) {
           const prevBtn = inspector.querySelector('#btnLoopPrev');
           const nextBtn = inspector.querySelector('#btnLoopNext');
           if (prevBtn) {
             prevBtn.addEventListener('click', function () {
-              switchToNode((activeIdx - 1 + nodes.length) % nodes.length);
+              const target = (activeIdx - 1 + nodes.length) % nodes.length;
+              animateToIndex(target, true);
             });
           }
           if (nextBtn) {
             nextBtn.addEventListener('click', function () {
-              switchToNode((activeIdx + 1) % nodes.length);
+              const target = (activeIdx + 1) % nodes.length;
+              animateToIndex(target, true);
+            });
+          }
+
+          const subBar = inspector.querySelector('.li-subtabs-bar');
+          const subPanel = inspector.querySelector('#liSubtabPanel');
+          if (subBar && subPanel && node && Array.isArray(node.subTabs)) {
+            attachSwipeTrack(subBar);
+            const subBtns = subBar.querySelectorAll('.li-subtab-btn');
+            let activeSubIdx = 0;
+            let subTimer = null;
+
+            subBtns.forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                const nextSubIdx = Number(btn.getAttribute('data-li-sub'));
+                if (nextSubIdx === activeSubIdx) return;
+                activeSubIdx = nextSubIdx;
+                subBtns.forEach(function (b, i) {
+                  b.classList.toggle('is-active', i === activeSubIdx);
+                });
+
+                clearTimeout(subTimer);
+                subPanel.classList.remove('is-entering');
+                void subPanel.offsetWidth;
+                subPanel.classList.add('is-leaving');
+                subTimer = setTimeout(function () {
+                  subPanel.innerHTML = buildLoopSubContent(node.subTabs[activeSubIdx]);
+                  subPanel.classList.remove('is-leaving');
+                  void subPanel.offsetWidth;
+                  subPanel.classList.add('is-entering');
+                }, 150);
+              });
             });
           }
         }
 
-        const nodeBtns = [];
-        function switchToNode(nextIdx) {
-          if (nextIdx === activeIdx) return;
-          activeIdx = nextIdx;
-          nodeBtns.forEach(function (b, i) {
-            b.classList.toggle('is-active', i === activeIdx);
-          });
-          const inner = inspector.querySelector('#loopInspectorInner');
-          if (inner) {
-            inner.classList.remove('is-entering');
-            inner.classList.add('is-leaving');
-            setTimeout(function () {
-              updateLoopInspector(activeIdx);
-              const nextInner = inspector.querySelector('#loopInspectorInner');
-              if (nextInner) {
-                void nextInner.offsetWidth;
-                nextInner.classList.add('is-entering');
-              }
-            }, 150);
-          } else {
-            updateLoopInspector(activeIdx);
+        function updateLoopInspector(idx, animateIn) {
+          const node = nodes[idx];
+          inspector.setAttribute('data-ring', node.ring || 'inner');
+          inspector.innerHTML = buildLoopBody(node, idx);
+          bindInspectorNav(node);
+          if (animateIn) {
+            const inner = inspector.querySelector('#loopInspectorInner');
+            if (inner) inner.classList.add('is-fading-in');
           }
         }
 
-        nodes.forEach(function (n, idx) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'loop-node' + (idx === 0 ? ' is-active' : '');
-          btn.setAttribute('data-ring', n.ring || 'inner');
-          btn.setAttribute('data-tag-pos', n.tagPos || 'bottom');
-          btn.style.left = n.x + '%';
-          btn.style.top = n.y + '%';
-          btn.innerHTML =
-            '<span class="ln-code">' + escapeHtml(n.code) + '</span>' +
-            '<span class="ln-tag">' + escapeHtml(n.shortLabel) + '</span>';
+        function scheduleContentTransition(targetIdx, delayMs) {
+          clearTimeout(fadeDebounceTimer);
+          clearTimeout(fadeSwapTimer);
 
-          btn.addEventListener('click', function () {
-            switchToNode(idx);
+          if (targetIdx === displayedIdx) {
+            const inner = inspector.querySelector('#loopInspectorInner');
+            if (inner) inner.classList.remove('is-fading-out');
+            return;
+          }
+
+          fadeDebounceTimer = setTimeout(function () {
+            if (!inspector.isConnected) return;
+            const inner = inspector.querySelector('#loopInspectorInner');
+            if (inner) {
+              inner.classList.remove('is-fading-in');
+              inner.classList.add('is-fading-out');
+            }
+            fadeSwapTimer = setTimeout(function () {
+              if (!inspector.isConnected) return;
+              displayedIdx = targetIdx;
+              updateLoopInspector(targetIdx, true);
+            }, 350);
+          }, delayMs);
+        }
+
+        function updateSpiralVisuals() {
+          const wheelDeg = -90 - virtualIdx * stepDeg;
+          const bezelDeg = -wheelDeg * 0.25;
+          const nearest = Math.min(Math.max(Math.round(virtualIdx), 0), maxIdx);
+          const nearestNode = nodes[nearest];
+          const activeRing = (nearestNode && nearestNode.ring) || 'inner';
+
+          if (spiralGroupEl) {
+            spiralGroupEl.setAttribute(
+              'transform',
+              'rotate(' + wheelDeg.toFixed(2) + ' ' + cx + ' ' + cy + ')'
+            );
+          }
+          if (bezelGroupEl) {
+            bezelGroupEl.setAttribute(
+              'transform',
+              'rotate(' + bezelDeg.toFixed(2) + ' ' + cx + ' ' + cy + ')'
+            );
+          }
+
+          const clampedV = Math.min(Math.max(virtualIdx, 0), maxIdx);
+          const reticleR = spiralRadius(clampedV);
+          const reticleTopPct = ((cy - reticleR) / 360) * 100;
+          if (reticleEl) {
+            reticleEl.style.top = reticleTopPct.toFixed(2) + '%';
+            reticleEl.setAttribute('data-ring', activeRing);
+          }
+          if (beamEl) {
+            beamEl.setAttribute('data-ring', activeRing);
+          }
+
+          if (nearestNode) {
+            const rLabel = ROMAN[nearest] || nearestNode.code || '';
+            activePill.setAttribute('data-ring', activeRing);
+            activePill.innerHTML =
+              '<span class="lap-code">' + escapeHtml(rLabel) + '</span>' +
+              '<span class="lap-sep">·</span>' +
+              '<span class="lap-name">' + escapeHtml(nearestNode.shortLabel || nearestNode.title || '') + '</span>';
+          }
+
+          nodeBtns.forEach(function (btn, i) {
+            const baseAngle = i * stepDeg;
+            const screenRad = ((baseAngle + wheelDeg) * Math.PI) / 180;
+            const r = spiralRadius(i);
+            const dotX = ((cx + r * Math.cos(screenRad)) / 360) * 100;
+            const dotY = ((cy + r * Math.sin(screenRad)) / 360) * 100;
+            const outOff = 11 + i * 0.85;
+            const offX = (Math.cos(screenRad) * outOff).toFixed(2);
+            const offY = (Math.sin(screenRad) * outOff).toFixed(2);
+
+            btn.style.left = dotX.toFixed(2) + '%';
+            btn.style.top = dotY.toFixed(2) + '%';
+            btn.classList.toggle('is-active', i === nearest);
+
+            const romanEl = btn.querySelector('.lsn-roman');
+            if (romanEl) {
+              romanEl.style.transform = 'translate(calc(-50% + ' + offX + 'px), calc(-50% + ' + offY + 'px))';
+            }
           });
+        }
 
-          nodeBtns.push(btn);
-          astrolabe.appendChild(btn);
+        function animateToIndex(targetIdx, immediateFade) {
+          if (animRaf) cancelAnimationFrame(animRaf);
+          const clampedTarget = Math.min(Math.max(targetIdx, 0), maxIdx);
+          if (clampedTarget !== activeIdx) {
+            activeIdx = clampedTarget;
+          }
+          scheduleContentTransition(clampedTarget, immediateFade ? 0 : 40);
+
+          const startVal = virtualIdx;
+          const delta = clampedTarget - startVal;
+          if (Math.abs(delta) < 0.001) {
+            virtualIdx = clampedTarget;
+            updateSpiralVisuals();
+            return;
+          }
+
+          const duration = Math.min(360 + Math.abs(delta) * 75, 780);
+          const startTime = performance.now();
+
+          function step(now) {
+            if (!astrolabe.isConnected) return;
+            const t = Math.min((now - startTime) / duration, 1);
+            const eased = 1 - Math.pow(1 - t, 3);
+            virtualIdx = startVal + delta * eased;
+            updateSpiralVisuals();
+            if (t < 1) {
+              animRaf = requestAnimationFrame(step);
+            } else {
+              virtualIdx = clampedTarget;
+              updateSpiralVisuals();
+              animRaf = null;
+            }
+          }
+
+          animRaf = requestAnimationFrame(step);
+        }
+
+        let isDragging = false;
+        let lastAngle = null;
+        let angleVel = 0;
+        let lastTime = 0;
+        let totalDist = 0;
+        let lastPtrX = 0;
+        let lastPtrY = 0;
+        let pressedNode = null;
+
+        astrolabe.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'mouse' && e.button !== 0) return;
+          if (animRaf) {
+            cancelAnimationFrame(animRaf);
+            animRaf = null;
+          }
+          pressedNode = e.target && e.target.closest ? e.target.closest('.loop-spiral-node') : null;
+          isDragging = true;
+          astrolabe.classList.add('is-dragging');
+
+          const rect = astrolabe.getBoundingClientRect();
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+          lastAngle = Math.hypot(dx, dy) >= 14 ? Math.atan2(dy, dx) : null;
+          lastPtrX = e.clientX;
+          lastPtrY = e.clientY;
+          lastTime = performance.now();
+          angleVel = 0;
+          totalDist = 0;
+          try { astrolabe.setPointerCapture(e.pointerId); } catch (_) {}
         });
+
+        astrolabe.addEventListener('pointermove', function (e) {
+          if (!isDragging) return;
+          const now = performance.now();
+          const dt = Math.max(now - lastTime, 1);
+          totalDist += Math.hypot(e.clientX - lastPtrX, e.clientY - lastPtrY);
+          lastPtrX = e.clientX;
+          lastPtrY = e.clientY;
+
+          const rect = astrolabe.getBoundingClientRect();
+          const dx = e.clientX - (rect.left + rect.width / 2);
+          const dy = e.clientY - (rect.top + rect.height / 2);
+
+          if (Math.hypot(dx, dy) >= 14) {
+            const currAngle = Math.atan2(dy, dx);
+            if (lastAngle !== null) {
+              const deltaRad = Math.atan2(Math.sin(currAngle - lastAngle), Math.cos(currAngle - lastAngle));
+              const deltaDeg = (deltaRad * 180) / Math.PI;
+              angleVel = deltaDeg / dt;
+
+              const isBeyond = virtualIdx < 0 || virtualIdx > maxIdx;
+              const factor = isBeyond ? 0.28 : 1;
+              let nextV = virtualIdx - (deltaDeg / stepDeg) * factor;
+              if (nextV < -0.35) nextV = -0.35;
+              if (nextV > maxIdx + 0.35) nextV = maxIdx + 0.35;
+
+              virtualIdx = nextV;
+              updateSpiralVisuals();
+
+              const nearest = Math.min(Math.max(Math.round(virtualIdx), 0), maxIdx);
+              if (nearest !== activeIdx) {
+                activeIdx = nearest;
+                scheduleContentTransition(activeIdx, 80);
+              }
+            }
+            lastAngle = currAngle;
+          }
+          lastTime = now;
+        });
+
+        function finishSpiralDrag() {
+          if (!isDragging) return;
+          isDragging = false;
+          astrolabe.classList.remove('is-dragging');
+          lastAngle = null;
+
+          if (totalDist < 7 && pressedNode) {
+            const target = Number(pressedNode.getAttribute('data-idx'));
+            pressedNode = null;
+            animateToIndex(target, true);
+            return;
+          }
+
+          pressedNode = null;
+          const projected = virtualIdx - (angleVel * 95) / stepDeg;
+          const target = Math.min(Math.max(Math.round(projected), 0), maxIdx);
+          animateToIndex(target, false);
+        }
+
+        astrolabe.addEventListener('pointerup', finishSpiralDrag);
+        astrolabe.addEventListener('pointercancel', finishSpiralDrag);
 
         const legend = document.createElement('div');
         legend.className = 'loop-legend';
         legend.innerHTML =
-          '<span class="ll-item"><span class="ll-dot ll-dot--inner"></span>Vòng Trong: Nội Hoàn</span>' +
-          '<span class="ll-item"><span class="ll-dot ll-dot--outer"></span>Vòng Ngoài: Ngoại Hoàn</span>';
+          '<span class="ll-item"><span class="ll-dot ll-dot--inner"></span>Nội Hoàn (I–III)</span>' +
+          '<span class="ll-item"><span class="ll-dot ll-dot--outer"></span>Ngoại Hoàn (IV–VIII)</span>';
+
+        const dragHint = document.createElement('p');
+        dragHint.className = 'loop-drag-hint';
+        dragHint.textContent = '↻ Kéo xoay mặt đồng hồ hoặc chạm số La Mã';
 
         stageBox.appendChild(astrolabe);
+        stageBox.appendChild(activePill);
         stageBox.appendChild(legend);
-        updateLoopInspector(0);
+        stageBox.appendChild(dragHint);
+        updateSpiralVisuals();
+        updateLoopInspector(0, false);
 
         layout.appendChild(stageBox);
         layout.appendChild(inspector);
@@ -2154,7 +3651,6 @@
               }
             }
             iHtml += '</div>';
-            iHtml += '<p class="cdi-drag-hint">⇄ Kéo xoay đĩa tròn hoặc chạm trực tiếp vào số mốc</p>';
             iHtml += '</div>';
 
             infoEl.innerHTML = iHtml;

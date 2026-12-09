@@ -92,7 +92,7 @@ window.WORLDS.chronos.core = {
         {
           type: 'evolution',
           title: 'Bốn Tọa Độ Trọng Yếu Qua 1.200 Năm Lịch Sử',
-          hint: 'Cùng một lưu vực bán kính 25km biến đổi qua ba kỷ nguyên',
+          hint: 'Xoay kim đồng hồ để xem các biến đổi của bản đồ qua từng kỷ nguyên',
           items: [
             {
               coord: 'Trục Trung Tâm',

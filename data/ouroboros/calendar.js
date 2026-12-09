@@ -6,9 +6,7 @@ window.WORLDS.ouroboros.calendar = {
   icon: '◷',
   navTitle: 'Hệ thống niên đại',
   title: 'Hệ Thống Lịch Pháp × Niên Đại Lịch Sử',
-  subtitle: 'Sự biến đổi của nền văn minh qua 1.200 năm được đánh dấu bằng ba hệ thống lịch pháp riêng biệt',
-  bannerQuote:
-    'Từ dương lịch chuẩn xác trên vòng tay Bio-Link thời tiền tận thế, tới hai mùa khí quyển khắc nghiệt thời Thiên Khải, và nhịp 4 mùa sinh thái của nền văn minh Cộng Sinh.',
+  subtitle: 'Ba kỷ nguyên có các hệ thống lịch pháp riêng biệt.',
   subTabs: [
     {
       id: 'aeterna',
@@ -16,24 +14,22 @@ window.WORLDS.ouroboros.calendar = {
       blocks: [
         {
           type: 'calendar-almanac',
-          title: 'Tuyến 1 · Lịch Aeterna (Năm 2147)',
+          title: 'Tuyến 1 · Lịch Aeterna',
           hint: 'Kéo đĩa tròn hoặc chạm vào số mốc để xem từng cột mốc thời gian',
           eras: [
             {
               id: 'cal-ouro-1',
               navTitle: 'Lịch Aeterna',
-              sheetTitle: 'BIO-LINK SYNC // LỊCH AETERNA 2147',
-              sheetSub: 'Dương lịch 12 tháng tiêu chuẩn · Vòng lặp 30 ngày cuối',
+              sheetTitle: 'LỊCH AETERNA NĂM 2147',
               initialIndex: 0,
               footerNote:
                 'Sử dụng dương lịch 12 tháng tiêu chuẩn (`Ngày/Tháng/Năm`), đồng bộ hóa tự động trên vòng tay sinh học *Bio-Link* của toàn bộ công dân.',
               milestones: [
                 {
                   code: '01',
-                  shortTag: 'Bio-Link',
-                  dateLabel: 'TIỀN BIẾN CỐ · 2147',
+                  shortTag: 'Năm 2147',
+                  dateLabel: 'TIỀN BIẾN CỐ',
                   tone: 'cyan',
-                  badge: 'ĐỒNG BỘ SINH HỌC',
                   title: 'Dương Lịch 12 Tháng Trên Bio-Link',
                   paragraphs: [
                     'Mọi công dân trong thế giới cũ đều vận hành theo dương lịch 12 tháng tiêu chuẩn được đồng bộ hóa tự động trên vòng tay sinh học *Bio-Link*, trước khi vòng đếm ngược 30 ngày cuối cùng khởi phát.'
@@ -44,8 +40,7 @@ window.WORLDS.ouroboros.calendar = {
                   shortTag: '01/11/2147',
                   dateLabel: '01/11/2147',
                   tone: 'amber',
-                  badge: 'KHỞI ĐẦU 30 NGÀY CUỐI CÙNG',
-                  title: 'Ngày 01/11/2147 — Đếm Ngược Trước Thảm Họa',
+                  title: 'Đếm Ngược Trước Thảm Họa',
                   paragraphs: [
                     'Khoảng thời gian 30 ngày trước thảm họa bắt đầu từ **Ngày 01/11/2147** — thời điểm tiết trời cuối thu lạnh giá khiến sương mù công nghiệp và mưa axit dưới tầng đáy *The Roots* trở nên ngột ngạt hơn bao giờ hết, đối lập hoàn toàn với bầu trời giả lập 24°C vĩnh cửu trên *Thượng Đô Eden*.'
                   ]
@@ -55,8 +50,7 @@ window.WORLDS.ouroboros.calendar = {
                   shortTag: '01/12/2147',
                   dateLabel: '01/12/2147',
                   tone: 'danger',
-                  badge: 'MỐC 00:00:00 · NGÀY SỐ 0',
-                  title: 'Ngày 01/12/2147 — Đại Dịch Bùng Phát Toàn Cầu',
+                  title: 'Đại Dịch Bùng Phát Toàn Cầu',
                   paragraphs: [
                     'Biến cố **Ngày Số 0** ấn định bùng phát vào thời điểm chuyển giao đầu mùa đông (**Ngày 01/12/2147 Lịch Aeterna**), chấm dứt kỷ nguyên cũ và mở ra **Năm Thứ 1 Niên Lịch Thiên Khải**.'
                   ]
@@ -73,60 +67,55 @@ window.WORLDS.ouroboros.calendar = {
       blocks: [
         {
           type: 'calendar-almanac',
-          title: 'Tuyến 2 · Niên Lịch Thiên Khải (Năm Thứ 10)',
-          hint: 'Kéo đĩa tròn hoặc chạm vào số mốc để tra cứu chu kỳ khí quyển & mốc Tháp Thanh Tẩy',
+          title: 'Tuyến 2 · Niên Lịch Thiên Khải',
+          hint: 'Kéo đĩa tròn hoặc chạm vào số mốc để tra cứu chu kỳ khí quyển',
           eras: [
             {
               id: 'cal-ouro-2',
               navTitle: 'Niên Lịch Thiên Khải',
-              sheetTitle: 'NIÊN LỊCH THIÊN KHẢI · NĂM THỨ 10',
-              sheetSub: 'Đếm từ Ngày Số 0 · Hai chu kỳ khí quyển',
+              sheetTitle: 'NIÊN LỊCH THIÊN KHẢI · NĂM THỨ 10 TẬN THẾ',
               initialIndex: 0,
               footerNote:
-                'Sau khi thế giới cũ sụp đổ vào Ngày Số 0, giới thống trị trên *Pháo đài Tân Eden* thiết lập **Niên Lịch Thiên Khải** tính Năm Thứ 1 kể từ thời điểm đại dịch bùng phát.',
+                'Sau khi thế giới cũ sụp đổ vào Ngày Số 0, giới thống trị trên *Pháo đài Tân Eden* thiết lập **Niên Lịch Thiên Khải** tính Năm Thứ 1 kể từ thời điểm đại dịch bùng phát. Lịch được chia thành 12 tháng, có 2 chu kỳ khí quyển: **Mùa Bão Đỏ** và **Mùa Tro Lạnh**.',
               milestones: [
                 {
                   code: '01',
-                  shortTag: 'Bão Đỏ',
+                  shortTag: 'Mùa Bão Đỏ',
                   dateLabel: 'THÁNG 3 – THÁNG 9',
                   tone: 'danger',
-                  badge: 'CHU KỲ KHÍ QUYỂN I · MÙA BÃO ĐỎ',
-                  title: 'Mùa Bão Đỏ & Mưa Bào Tử Đỏ',
+                  title: 'Chu Kỳ Khí Quyển I',
                   paragraphs: [
                     'Chu kỳ các *Mẫu Thể* sinh sản mạnh nhất. Những trận *Mưa Bào Tử Đỏ* trút xuống dày đặc và thảm thực vật ăn thịt tại *Rừng Huyết Thực* phát triển hung hãn.'
                   ]
                 },
                 {
                   code: '02',
-                  shortTag: 'Tro Lạnh',
+                  shortTag: 'Mùa Tro Lạnh',
                   dateLabel: 'THÁNG 10 – THÁNG 2',
                   tone: 'frost',
-                  badge: 'CHU KỲ KHÍ QUYỂN II · MÙA TRO LẠNH',
-                  title: 'Mùa Tro Lạnh & Đêm Cực Quang Đỏ 16 Giờ',
+                  title: 'Chu Kỳ Khí Quyển II',
                   paragraphs: [
                     'Chu kỳ mùa đông băng giá khi mây tro bụi che kín mặt trời và đêm **Cực Quang Đỏ** kéo dài tới 16 giờ mỗi ngày, làm nhiệt độ tụt sâu và khiến các bầy xác sống cùng *Nguyên Thể* hoạt động mạnh gấp đôi.'
                   ]
                 },
                 {
                   code: '03',
-                  shortTag: '01/11 · N10',
+                  shortTag: '01/11/10',
                   dateLabel: '01/11 · NĂM THỨ 10',
                   tone: 'amber',
-                  badge: 'MỐC 30 NGÀY CUỐI CÙNG',
-                  title: 'Ngày 01/11, Năm Thứ 10 Thiên Khải',
+                  title: 'Đếm Ngược Trước Khi Kích Hoạt Tháp Thanh Tẩy',
                   paragraphs: [
                     'Thời điểm khởi đầu chu kỳ **30 ngày cuối cùng** giữa tiết trời băng giá của *Mùa Tro Lạnh* trước khi *Tháp Thanh Tẩy* được kích hoạt.'
                   ]
                 },
                 {
                   code: '04',
-                  shortTag: '01/12 · N10',
+                  shortTag: '01/12/10',
                   dateLabel: '01/12 · NĂM THỨ 10',
                   tone: 'danger',
-                  badge: 'MỐC KÍCH HOẠT THÁP THANH TẨY',
-                  title: 'Ngày 01/12, Năm Thứ 10 — Đỉnh Tháp Gãy 600m',
+                  title: 'Kích Hoạt Tháp Thanh Tẩy',
                   paragraphs: [
-                    'Sự kiện kích hoạt **Tháp Thanh Tẩy** trên đỉnh tháp gãy 600 mét được ấn định vào **Ngày 01/12, Năm Thứ 10 Thiên Khải** (tròn đúng một thập kỷ kể từ Ngày Số 0).'
+                    'Sự kiện kích hoạt **Tháp Thanh Tẩy** trên đỉnh tháp gãy được ấn định vào **Ngày 01/12, Năm Thứ 10 Thiên Khải** (tròn đúng một thập kỷ kể từ Ngày Số 0).'
                   ]
                 }
               ]
@@ -141,14 +130,13 @@ window.WORLDS.ouroboros.calendar = {
       blocks: [
         {
           type: 'calendar-almanac',
-          title: 'Tuyến 3 · Lịch Cộng Sinh (Năm 1.200)',
-          hint: 'Kéo đĩa tròn hoặc chạm vào số mốc để xem 4 Mùa Sinh Thái & Tuần Lễ Bình Minh',
+          title: 'Tuyến 3 · Lịch Cộng Sinh',
+          hint: 'Kéo đĩa tròn hoặc chạm vào số mốc để xem các Mùa Sinh Thái và sự kiện',
           eras: [
             {
               id: 'cal-ouro-3',
               navTitle: 'Lịch Cộng Sinh',
-              sheetTitle: 'LỊCH CỘNG SINH · 4 MÙA SINH THÁI',
-              sheetSub: 'Tính Năm 01 từ lúc mầm Cây Thế Giới đâm chồi',
+              sheetTitle: 'LỊCH CỘNG SINH NĂM 1.200+',
               initialIndex: 0,
               requireUnlock: true,
               footerNote:
@@ -159,11 +147,9 @@ window.WORLDS.ouroboros.calendar = {
                   shortTag: 'Xuân',
                   dateLabel: 'MÙA NẢY MẦM (XUÂN)',
                   tone: 'mint',
-                  badge: 'MÙA SINH THÁI I',
-                  title: 'Mùa Nảy Mầm — Ba Tháng Đầu Xuân',
-                  months: ['Tháng Chồi Non (T1)', 'Tháng Sương Mai (T2)', 'Tháng Hoa Chuông (T3)'],
+                  title: 'Mùa Nảy Mầm — Mùa Sinh Thái I',
                   paragraphs: [
-                    'Ba tháng mở đầu chu kỳ một năm trong hệ thống **12 Tháng × 30 ngày/tháng** của Chủng Cộng Sinh.'
+                    'Ba tháng mở đầu chu kỳ một năm trong hệ thống lịch của Chủng Cộng Sinh. Bao gồm: Tháng Chồi Non (Tháng 1), Tháng Sương Mai (Tháng 2), Tháng Hoa Chuông (Tháng 3).'
                   ]
                 },
                 {
@@ -171,11 +157,9 @@ window.WORLDS.ouroboros.calendar = {
                   shortTag: 'Hạ',
                   dateLabel: 'MÙA QUANG HỢP (HẠ)',
                   tone: 'amber',
-                  badge: 'MÙA SINH THÁI II',
-                  title: 'Mùa Quang Hợp — Ba Tháng Mùa Hạ',
-                  months: ['Tháng Nắng Trong (T4)', 'Tháng Vòm Sao (T5)', 'Tháng Mật Hoa (T6)'],
+                  title: 'Mùa Quang Hợp — Mùa Sinh Thái II',
                   paragraphs: [
-                    'Chu kỳ mùa hạ trong nhịp 4 mùa sinh thái gắn liền với sự sinh trưởng tự nhiên của nền văn minh Cộng Sinh.'
+                    'Chu kỳ mùa hạ trong nhịp 4 mùa sinh thái gắn liền với sự sinh trưởng tự nhiên của nền văn minh Cộng Sinh. Bao gồm: Tháng Nắng Trong (Tháng 4), Tháng Vòm Sao (Tháng 5), Tháng Mật Hoa (Tháng 6)'
                   ]
                 },
                 {
@@ -183,39 +167,34 @@ window.WORLDS.ouroboros.calendar = {
                   shortTag: 'Thu',
                   dateLabel: 'MÙA KẾT HẠT (THU)',
                   tone: 'coral',
-                  badge: 'MÙA SINH THÁI III',
-                  title: 'Mùa Kết Hạt — Ba Tháng Mùa Thu',
-                  months: ['Tháng Gió Pha Lê (T7)', 'Tháng Quả Lưu Ly (T8)', 'Tháng Hổ Phách (T9)'],
+                  title: 'Mùa Kết Hạt — Mùa Sinh Thái III',
                   paragraphs: [
-                    'Chu kỳ mùa thu trước khi toàn bộ Thánh Đô bước vào mùa tĩnh dưỡng cuối năm.'
+                    'Chu kỳ mùa thu trước khi toàn bộ Thánh Đô bước vào mùa tĩnh dưỡng cuối năm. Bao gồm: Tháng Gió Pha Lê (Tháng 7), Tháng Quả Lưu Ly (Tháng 8), Tháng Hổ Phách (Tháng 9)'
                   ]
                 },
                 {
                   code: '04',
-                  shortTag: '01 T12',
+                  shortTag: 'Đông',
                   dateLabel: 'MÙA TĨNH DƯỠNG (ĐÔNG)',
                   tone: 'cyan',
-                  badge: 'MÙA SINH THÁI IV',
-                  title: 'Mùa Tĩnh Dưỡng & Ngày 01 Tháng Rễ Sâu, Năm 1.200',
-                  months: ['Tháng Mưa Ngọc (T10)', 'Tháng Tuyết Trắng (T11)', 'Tháng Rễ Sâu (T12)'],
+                  title: 'Mùa Tĩnh Dưỡng — Mùa Sinh Thái IV',
                   paragraphs: [
-                    'Cấu trúc **30 ngày của Tuyến 3** bắt đầu từ **Ngày 01 Tháng Rễ Sâu, Năm 1.200 Lịch Cộng Sinh** — tháng cuối cùng của *Mùa Tĩnh Dưỡng*.'
+                    'Cấu trúc 30 ngày đếm ngược của Tuyến 3 bắt đầu từ **Ngày 01 Tháng Rễ Sâu, Năm 1.200 Lịch Cộng Sinh** — tháng cuối cùng của *Mùa Tĩnh Dưỡng*. Bao gồm: Tháng Mưa Ngọc (Tháng 10), Tháng Tuyết Trắng (Tháng 11), Tháng Rễ Sâu (Tháng 12)'
                   ]
                 },
                 {
                   code: '05',
-                  shortTag: '26–30 T12',
+                  shortTag: '26–30/12',
                   dateLabel: '26–30 THÁNG RỄ SÂU',
                   tone: 'aurora',
-                  badge: '✦ TUẦN LỄ BÌNH MINH · 5 NGÀY CUỐI NĂM',
-                  title: 'Tuần Lễ Bình Minh & Lễ Hội Giao Hòa',
+                  title: 'Tuần Lễ Bình Minh',
                   paragraphs: [
                     '**Tuần Lễ Bình Minh (5 ngày cuối cùng của năm — Từ Ngày 26 đến Ngày 30 Tháng Rễ Sâu):** Dịp lễ hội giao hòa thiêng liêng nhất trong năm khi vòng *Giếng Trời* đạt độ cộng hưởng cực quang rực rỡ nhất; cư dân khắp Thánh Đô cùng thả hàng ngàn con thuyền hoa chở *Hạt Quang Hợp* trôi kín mặt *Hồ Gương Tinh Thể* và tổ chức những buổi hòa nhạc chuông pha lê tại *Điện Cộng Hưởng*.'
                   ]
                 },
                 {
                   code: '06',
-                  shortTag: '01/T1 · N01',
+                  shortTag: 'Bình Minh',
                   lockedTag: 'Niêm phong',
                   dateLabel: '01 THÁNG CHỒI NON · NĂM 01',
                   tone: 'dawn',
