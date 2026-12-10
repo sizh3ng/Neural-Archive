@@ -4,7 +4,7 @@ window.WORLDS.chronos.calendar = {
   id: 'calendar',
   theme: 'calendar',
   icon: '◷',
-  navTitle: 'Hệ thống niên đại',
+  navTitle: 'Hệ Thống Niên Đại',
   title: 'Hệ Thống Lịch Pháp × Niên Đại Lịch Sử',
   subtitle: 'Ba kỷ nguyên có các hệ thống lịch pháp riêng biệt.',
   subTabs: [

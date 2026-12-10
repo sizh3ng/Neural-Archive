@@ -15,12 +15,12 @@
   };
 
   const TAB_DEFAULTS = {
-    core: { icon: '❖', navTitle: 'I. Quy Tắc Cốt Lõi', theme: 'core', tag: '✧ SYSTEM CORE' },
-    timeline1: { icon: '☽', navTitle: 'II. Tuyến 1 · Địa Đàng', theme: 'biopunk', tag: '☽ BIOPUNK ERA' },
-    timeline2: { icon: '✦', navTitle: 'III. Tuyến 2 · Hải Đăng', theme: 'apocalypse', tag: '✦ APOCALYPSE ERA' },
-    timeline3: { icon: '☼', navTitle: 'IV. Tuyến 3 · Rạng Đông', theme: 'solarpunk', tag: '☼ SOLARPUNK ERA' },
-    calendar: { icon: '◷', navTitle: 'Hệ thống niên đại', theme: 'calendar', tag: '◷ CHRONOLOGY ARCHIVE' },
-    classified: { icon: '◈', navTitle: 'V. Lưu Trữ Tối Cao', theme: 'classified', tag: '◈ CLASSIFIED ARCHIVE' }
+    core: { icon: '❖', navTitle: 'Quy Tắc Cốt Lõi', theme: 'core', tag: '✧ SYSTEM CORE' },
+    timeline1: { icon: '☽', navTitle: 'Tuyến 1 · Địa Đàng', theme: 'biopunk', tag: '☽ BIOPUNK ERA' },
+    timeline2: { icon: '✦', navTitle: 'Tuyến 2 · Hải Đăng', theme: 'apocalypse', tag: '✦ APOCALYPSE ERA' },
+    timeline3: { icon: '☼', navTitle: 'Tuyến 3 · Rạng Đông', theme: 'solarpunk', tag: '☼ SOLARPUNK ERA' },
+    calendar: { icon: '◷', navTitle: 'Hệ Thống Niên Đại', theme: 'calendar', tag: '◷ CHRONOLOGY ARCHIVE' },
+    classified: { icon: '◈', navTitle: 'Lưu Trữ Tối Cao', theme: 'classified', tag: '◈ CLASSIFIED ARCHIVE' }
   };
 
   const el = {
