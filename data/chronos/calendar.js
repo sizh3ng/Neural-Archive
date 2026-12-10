@@ -74,10 +74,10 @@ window.WORLDS.chronos.calendar = {
             {
               id: 'cal-chro-2',
               navTitle: 'Niên Lịch Thiên Khải',
-              sheetTitle: 'NIÊN LỊCH THIÊN KHẢI · 10 NĂM TẬN THẾ',
+              sheetTitle: 'NIÊN LỊCH THIÊN KHẢI · 10 NĂM TẬN THẾ (TƯƠNG ỨNG 2157)',
               initialIndex: 0,
               footerNote:
-                'Sau khi thế giới cũ sụp đổ vào Ngày Số 0, giới thống trị trên *Pháo đài Tân Eden* thiết lập **Niên Lịch Thiên Khải** tính Năm Thứ 1 kể từ thời điểm đại dịch bùng phát. Lich được chia thành 12 tháng, có 2 chu kỳ khí quyển: **Mùa Bão Đỏ** và **Mùa Tro Lạnh**.',
+                'Những năm đầu sau Ngày Số 0 nhân loại vẫn sống theo đồng hồ cũ; chỉ khi ổn định pháo đài, Thượng Viện "Thiên Khải" mới ban hành **Niên Lịch Thiên Khải** truy nguyên cộng dồn từ mốc `01/12/2147`. Một năm có 12 tháng, chia theo hai chu kỳ khí quyển: **Mùa Bão Đỏ** và **Mùa Tro Lạnh**.',
               milestones: [
                 {
                   code: '01',
@@ -106,7 +106,7 @@ window.WORLDS.chronos.calendar = {
                   tone: 'danger',
                   title: 'Kích Hoạt Tháp Thanh Tẩy',
                   paragraphs: [
-                    'Sự kiện kích hoạt **Tháp Thanh Tẩy** trên đỉnh tháp gãy 600 mét được ấn định vào **Ngày 01/12, Năm Thứ 10 Thiên Khải**.',
+                    'Sự kiện kích hoạt **Tháp Thanh Tẩy** trên đỉnh tháp gãy được ấn định vào **Ngày 01/12, Năm Thứ 10 Thiên Khải**.',
                     'Tùy việc Thượng Viện tráo lõi có bị ngăn hay không, lịch sử sẽ bước sang **Kỷ Nguyên Tái Thiết** hoặc mở đường nối tới **Lịch Cộng Sinh**.'
                   ]
                 }
@@ -131,7 +131,7 @@ window.WORLDS.chronos.calendar = {
               sheetTitle: 'LỊCH CỘNG SINH NĂM 1.200+',
               initialIndex: 0,
               footerNote:
-                'Tính Năm 01 từ thời điểm *Sóng Dung Hợp Sinh Quyển* lắng xuống và mầm *Cây Thế Giới* đầu tiên đâm chồi. Cư dân chia một năm thành **4 Mùa Sinh Thái (12 Tháng × 30 ngày/tháng)** gắn liền với nhịp điệu của thiên nhiên.',
+                'Khi nền văn minh ổn định quanh *Thánh Đô "Cây Thế Giới"*, học giả **Nhánh Ký Ức** đã đo địa tầng hóa thạch và chu kỳ quang năng để truy nguyên mốc Năm 01 về đúng ngày *Sóng Dung Hợp Sinh Quyển* quét qua (Năm 1.200 Lịch Cộng Sinh = 1.200 năm sau Tuyến 2, 1.210 năm sau Tuyến 1). Một năm chia thành **4 Mùa Sinh Thái (mỗi mùa có 3 tháng)**.',
               milestones: [
                 {
                   code: '01',
@@ -150,7 +150,7 @@ window.WORLDS.chronos.calendar = {
                   tone: 'amber',
                   title: 'Mùa Quang Hợp — Mùa Sinh Thái II',
                   paragraphs: [
-                    'Chu kỳ mùa hạ trong nhịp 4 mùa sinh thái gắn liền với sự sinh trưởng tự nhiên của nền văn minh Cộng Sinh. Bao gồm: Tháng Nắng Trong (Tháng 4), Tháng Vòm Sao (Tháng 5), Tháng Mật Hoa (Tháng 6)'
+                    'Chu kỳ mùa hạ trong nhịp 4 mùa sinh thái gắn liền với sự sinh trưởng tự nhiên của nền văn minh Cộng Sinh. Bao gồm: Tháng Nắng Trong (Tháng 4), Tháng Vòm Sao (Tháng 5), Tháng Mật Hoa (Tháng 6).'
                   ]
                 },
                 {
@@ -160,7 +160,7 @@ window.WORLDS.chronos.calendar = {
                   tone: 'coral',
                   title: 'Mùa Kết Hạt — Mùa Sinh Thái III',
                   paragraphs: [
-                    'Chu kỳ mùa thu trước khi toàn bộ Thánh Đô bước vào mùa tĩnh dưỡng cuối năm. Bao gồm: Tháng Gió Pha Lê (Tháng 7), Tháng Quả Lưu Ly (Tháng 8), Tháng Hổ Phách (Tháng 9)'
+                    'Chu kỳ mùa thu trước khi toàn bộ Thánh Đô bước vào mùa tĩnh dưỡng cuối năm. Bao gồm: Tháng Gió Pha Lê (Tháng 7), Tháng Quả Lưu Ly (Tháng 8), Tháng Hổ Phách (Tháng 9).'
                   ]
                 },
                 {
@@ -170,7 +170,7 @@ window.WORLDS.chronos.calendar = {
                   tone: 'cyan',
                   title: 'Mùa Tĩnh Dưỡng — Mùa Sinh Thái IV',
                   paragraphs: [
-                    'Chu kỳ mùa đông tĩnh dưỡng khép lại tại Tháng Rễ Sâu — tháng diễn ra lễ hội lớn nhất trong năm của toàn Thánh Đô.'
+                    'Chu kỳ mùa đông tĩnh dưỡng khép lại tại Tháng Rễ Sâu — tháng diễn ra lễ hội lớn nhất trong năm của toàn Thánh Đô. Bao gồm: Tháng Mưa Ngọc (Tháng 10), Tháng Tuyết Trắng (Tháng 11), Tháng Rễ Sâu (Tháng 12).'
                   ]
                 },
                 {
@@ -178,8 +178,7 @@ window.WORLDS.chronos.calendar = {
                   shortTag: 'Rạng Đông',
                   dateLabel: '26–30 THÁNG RỄ SÂU',
                   tone: 'aurora',
-                  badge: '✦ LỄ HỘI THƯỜNG NIÊN',
-                  title: 'Tuần Lễ Bình Minh',
+                  title: 'Lễ hội thường niên: Tuần Lễ Bình Minh',
                   paragraphs: [
                     'Năm ngày cuối cùng của năm (**Từ Ngày 26 đến Ngày 30 Tháng Rễ Sâu**) là dịp lễ hội giao hòa thiêng liêng nhất khi vòng cộng hưởng *Giếng Trời* đạt độ cực quang rực rỡ nhất. Cư dân khắp Thánh Đô cùng thả hàng ngàn con thuyền hoa chở *Hạt Quang Hợp* trôi kín mặt *Hồ Gương Tinh Thể*, hòa nhạc chuông pha lê tại *Điện Cộng Hưởng* và cử hành **Đại Lễ Cộng Hưởng "Rạng Đông"** để điều hòa từ trường, xoa dịu *Hội chứng "Tiếng Vọng Cổ Đại"* trước khi bước sang **Ngày 01 Tháng Chồi Non** của năm mới.'
                   ]

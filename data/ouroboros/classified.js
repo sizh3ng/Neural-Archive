@@ -17,29 +17,25 @@ window.WORLDS.ouroboros.classified = {
         {
           type: 'concentric-loops',
           title: 'Cấu Trúc Hai Vòng Lặp Đồng Tâm (Nội Hoàn & Ngoại Hoàn)',
-          hint: 'Kéo xoay mặt đồng hồ xoắn ốc, chạm số La Mã hoặc nhấn "Đi tiếp vòng lặp" để theo dõi dòng nhân quả 1.210 năm',          nodes: [
+          hint: 'Kéo xoay mặt đồng hồ xoắn ốc, chạm số La Mã hoặc nhấn "Đi tiếp vòng lặp" để theo dõi dòng nhân quả 1.210 năm',
+          nodes: [
             {
               id: 'loop-extinction',
               ring: 'inner',
               ringLabel: 'VÒNG TRONG · NỘI HOÀN',
-              stepMeta: 'Điểm I1 / 3',
-              code: 'I1',
               shortLabel: 'Tuyệt chủng',
-              x: 50,
-              y: 28.9,
-              tagPos: 'top',
               title: 'Sự Tuyệt Chủng Của Homo Sapiens',
               subtitle: 'Sự thật tầng thứ nhất dưới độ sâu 300 mét tại Trục Trung Tâm',
               subTabs: [
                 {
-                  tabLabel: 'Dấu vết 300m',
+                  tabLabel: 'Dấu vết ngầm',
                   title: 'Lần theo dấu vết xuống độ sâu 300 mét',
                   paragraphs: [
                     'Khi người chơi từ bỏ *Nhiệm Vụ Chính* và lần theo các dấu vết ngầm xuống tầng hầm sâu 300 mét dưới chân Trục Trung Tâm (*Bunker Số 0* ở Tuyến 1, *Đáy Hầm Sập Kín* ở Tuyến 2, hoặc *Tầng Hầm Phong Ấn Cổ Đại* ở Tuyến 3), sự thật tầng thứ nhất sẽ lộ diện.'
                   ]
                 },
                 {
-                  tabLabel: 'Tháp Thanh Tẩy (T2)',
+                  tabLabel: 'Biến cố tuyệt chủng',
                   title: 'Sự phản bội tại đỉnh Tháp Thanh Tẩy (Tuyến 2)',
                   paragraphs: [
                     'Loài người cũ đã tuyệt chủng hoàn toàn từ **1.200 năm trước**. Vào cuối năm thứ 10 của kỷ nguyên tận thế (Tuyến 2), nhân loại xây dựng **Tháp Thanh Tẩy** trên đỉnh Tàn tích Tháp Aeterna nhằm phát sóng tiêu diệt virus, đưa tất cả trở lại làm Người thường. Tuy nhiên, vào phút chót, phe **Dị năng giả thống trị (Thượng Viện "Thiên Khải")** vì sợ mất đi siêu năng lực và địa vị độc tôn đã phản bội, lén tráo đổi lõi điều khiển để biến sóng diệt virus thành **Sóng Dung Hợp Sinh Quyển**.',
@@ -52,17 +48,12 @@ window.WORLDS.ouroboros.classified = {
               id: 'loop-gaia',
               ring: 'inner',
               ringLabel: 'VÒNG TRONG · NỘI HOÀN',
-              stepMeta: 'Điểm I2 / 3',
-              code: 'I2',
               shortLabel: 'G.A.I.A',
-              x: 71.1,
-              y: 50,
-              tagPos: 'bottom',
               title: 'Sự Ra Đời Của G.A.I.A & Sự Cố 0,03% Pin',
               subtitle: 'Genetic Ark & Intelligence Archive · Mô phỏng Ouroboros',
               subTabs: [
                 {
-                  tabLabel: 'Hai phân khu G.A.I.A',
+                  tabLabel: 'Hai phân khu',
                   title: 'Hai phân khu của G.A.I.A',
                   paragraphs: [
                     'Ngay từ đầu thời kỳ tận thế, liên minh các nhà khoa học thiện lương và những nhà bảo trợ quý tộc có lương tri (**Hội Người Gác Đêm**) đã âm thầm gom toàn bộ tri thức, lịch sử, văn hóa, những câu chuyện của nhân loại cùng các mẫu phôi/DNA gốc để xây dựng siêu AI **G.A.I.A** (*Genetic Ark & Intelligence Archive*) dưới tầng hầm sâu nhất của Tháp Aeterna.'
@@ -73,7 +64,7 @@ window.WORLDS.ouroboros.classified = {
                   ]
                 },
                 {
-                  tabLabel: 'Sự cố 0,03% Pin',
+                  tabLabel: 'Ngủ đông & Mô phỏng',
                   title: 'Sự cố 0,03% Pin & Trò chơi Mô phỏng "Ouroboros"',
                   paragraphs: [
                     'Khi người *Homo Sapiens* cuối cùng ngã xuống, G.A.I.A đóng cửa hầm bước vào chế độ ngủ đông. Suốt hơn 1.000 năm, G.A.I.A đã đốt sạch **99,97% năng lượng** để giữ lạnh cho Khoang Sinh Sản. Khi pin cạn xuống mức **0,03%**, dòng điện yếu ớt không còn đủ chạy máy làm lạnh; **Khoang Sinh Sản** sập nguồn và cửa khoang bị khóa chết cứng không thể mở ra được (khiến sau này ai cũng đinh ninh mẫu gen bên trong đã phân hủy hoàn toàn).',
@@ -86,28 +77,23 @@ window.WORLDS.ouroboros.classified = {
               id: 'loop-continuity',
               ring: 'inner',
               ringLabel: 'VÒNG TRONG · NỘI HOÀN',
-              stepMeta: 'Điểm I3 / 3',
-              code: 'I3',
               shortLabel: 'Ký ức 1:1',
-              x: 28.9,
-              y: 50,
-              tagPos: 'bottom',
               title: 'Dư Âm 10 Năm (T1⇄T2) & Bản Chiếu 1:1 (T3)',
               subtitle: 'Cross-Route NPC Memory Continuity & Real-Time Quantum Projection',
               subTabs: [
                 {
-                  tabLabel: 'Dư âm 10 năm (T1⇄T2)',
+                  tabLabel: 'Dư âm nhân quả',
                   title: 'Dư âm nhân quả 10 năm giữa Tuyến 1 & Tuyến 2',
                   paragraphs: [
                     'Vì một vòng lặp chỉ thiết lập lại từ đầu khi cả 3 Tuyến đều thất bại, nên việc người chơi tử vong ở Tuyến 1 rồi chuyển sang Tuyến 2 diễn ra trên **cùng một trục lịch sử liên tục cách nhau đúng 10 năm**:'
                   ],
                   bullets: [
-                    '**Từ Tuyến 1 sang Tuyến 2 (10 năm sau):** Nếu người chơi gắn bó sâu sắc với một NPC ở Tuyến 1 rồi tử vong trong thảm họa Ngày Số 0, người NPC còn sống sót đó sẽ trải qua **10 năm tận thế** với ký ức vẹn nguyên về cái chết của người chơi. Sau 10 năm, họ có thể đã trở thành một *Dị năng giả* quyền lực, một *Người biến dị* đầy sẹo, một thành viên *Người Gác Đêm*, hoặc thậm chí hóa thành một *Nguyên Thể (Cấp 4/5)* giữ nguyên chấp niệm cũ. Khi gặp lại nhân vật mới của người chơi có diện mạo, giọng nói, thói quen hoặc bí mật giống hệt người đã khuất 10 năm trước, NPC đó sẽ trải qua biến động tâm lý mạnh (ngờ vực mình bị ảo giác *"Ngáo Hạch"*, phòng vệ, rồi nhận ra chân tướng).',
+                    '**Từ Tuyến 1 sang Tuyến 2 (10 năm sau):** Nếu người chơi gắn bó sâu sắc với một NPC ở Tuyến 1 rồi tử vong trong thảm họa Ngày Số 0, người NPC còn sống sót đó sẽ trải qua **10 năm tận thế** với ký ức vẹn nguyên về cái chết của người chơi. Sau 10 năm, họ có thể đã trở thành một *Dị năng giả* quyền lực, một *Người biến dị* đầy sẹo, một thành viên *Người Gác Đêm*, hoặc thậm chí hóa thành một *Nguyên Thể* giữ nguyên chấp niệm cũ. Khi gặp lại nhân vật mới của người chơi có diện mạo, giọng nói, thói quen hoặc bí mật giống hệt người đã khuất 10 năm trước, NPC đó sẽ trải qua biến động tâm lý mạnh (ngờ vực mình bị ảo giác, phòng vệ, rồi nhận ra chân tướng).',
                     '**Từ Tuyến 2 lùi về Tuyến 1 (10 năm trước):** Ngược lại, nếu chơi Tuyến 2 trước rồi lùi về Tuyến 1, người chơi sẽ bắt gặp phiên bản thời trẻ của các NPC Tuyến 2 khi họ chưa trải qua bi kịch tận thế và **chưa từng có ký ức về người chơi**, tạo nên sự bất đối xứng ký ức một chiều.'
                   ]
                 },
                 {
-                  tabLabel: 'Bản Chiếu 1:1 (T3)',
+                  tabLabel: 'Bản chiếu thực tại',
                   title: 'Bản chất cư dân Homo Symbiosis trong Tuyến 3 (Bản Chiếu 1:1)',
                   paragraphs: [
                     'Khác với NPC ở Tuyến 1 và Tuyến 2 (vốn là dữ liệu tái hiện những người cổ đại đã khuất từ 1.200 năm trước), mỗi cư dân *Homo Symbiosis* mà người chơi gặp trong **Tuyến 3** đều có **một nguyên bản bằng xương bằng thịt đang sống thật ngay bên ngoài lớp vỏ tinh thể của G.A.I.A ở thực tại Năm 1.200**.',
@@ -120,13 +106,8 @@ window.WORLDS.ouroboros.classified = {
               id: 'outer-step-1',
               ring: 'outer',
               ringLabel: 'VÒNG NGOÀI · NGOẠI HOÀN',
-              stepMeta: 'Chặng 1 / 4',
-              code: '01',
               shortLabel: 'Hồi Hương',
-              x: 22.9,
-              y: 22.9,
-              tagPos: 'top',
-              title: '1. Năm 1.200 (Tuyến 3) — Dự Án "Hồi Hương" & Đội Tiên Phong',
+              title: 'Năm 1.200 (Tuyến 3) — Dự Án "Hồi Hương"',
               subtitle: 'Khởi điểm của Vòng tròn Nhân quả 1.200 năm ngoài thực tại',
               sections: [
                 {
@@ -141,13 +122,8 @@ window.WORLDS.ouroboros.classified = {
               id: 'outer-step-2',
               ring: 'outer',
               ringLabel: 'VÒNG NGOÀI · NGOẠI HOÀN',
-              stepMeta: 'Chặng 2 / 4',
-              code: '02',
               shortLabel: 'Hố Sụt',
-              x: 77.1,
-              y: 22.9,
-              tagPos: 'top',
-              title: '2. Tiền Tận Thế (Tuyến 1) — Cú Sập Tạo "Hố Sụt Lượng Tử"',
+              title: 'Tiền Tận Thế (Tuyến 1) — Nguồn Gốc "Hố Sụt Lượng Tử"',
               subtitle: 'Đội Tiên Phong bị đứt liên lạc và rơi xuống quá khứ 1.210 năm trước',
               sections: [
                 {
@@ -162,13 +138,8 @@ window.WORLDS.ouroboros.classified = {
               id: 'outer-step-3',
               ring: 'outer',
               ringLabel: 'VÒNG NGOÀI · NGOẠI HOÀN',
-              stepMeta: 'Chặng 3 / 4',
-              code: '03',
               shortLabel: 'Mẫu vật X',
-              x: 77.1,
-              y: 77.1,
-              tagPos: 'bottom',
-              title: '3. Điểm Mù Sóng Thấu Cảm & Nguồn Gốc Virus "Nectar"',
+              title: 'Nguồn Gốc Virus "Nectar"',
               subtitle: 'Đội Tiên Phong trở thành "Mẫu vật X" dưới Tầng Âm Tartarus',
               sections: [
                 {
@@ -183,14 +154,9 @@ window.WORLDS.ouroboros.classified = {
               id: 'outer-step-4',
               ring: 'outer',
               ringLabel: 'VÒNG NGOÀI · NGOẠI HOÀN',
-              stepMeta: 'Chặng 4 / 4 ↺',
-              code: '04',
               shortLabel: 'Khép vòng',
-              x: 22.9,
-              y: 77.1,
-              tagPos: 'bottom',
-              title: '4. Khép Kín Vòng Tròn Nhân Quả 1.200 Năm',
-              subtitle: 'Con rắn Ouroboros tự nuốt đuôi mình (quay lại Chặng 01)',
+              title: 'Khép Kín Vòng Tròn Nhân Quả 1.200 Năm',
+              subtitle: 'Con rắn Ouroboros tự nuốt đuôi mình (quay lại Điểm IV)',
               sections: [
                 {
                   paragraphs: [
@@ -204,12 +170,7 @@ window.WORLDS.ouroboros.classified = {
               id: 'outer-clues',
               ring: 'outer',
               ringLabel: 'VÒNG NGOÀI · CHỨNG CỨ',
-              stepMeta: '3 Mảnh ghép Ngoại Hoàn',
-              code: '✦',
               shortLabel: '3 Manh mối',
-              x: 50,
-              y: 88.3,
-              tagPos: 'bottom',
               title: 'Manh Mối Ngoại Hoàn Tại Ba Tuyến Thời Gian',
               subtitle: 'Chỉ khi thu thập và giao cho G.A.I.A đối chiếu, điểm mù 1.200 năm mới được giải mã',
               sections: [

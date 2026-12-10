@@ -73,10 +73,10 @@ window.WORLDS.ouroboros.calendar = {
             {
               id: 'cal-ouro-2',
               navTitle: 'Niên Lịch Thiên Khải',
-              sheetTitle: 'NIÊN LỊCH THIÊN KHẢI · NĂM THỨ 10 TẬN THẾ',
+              sheetTitle: 'NIÊN LỊCH THIÊN KHẢI · NĂM THỨ 10 TẬN THẾ (TƯƠNG ỨNG 2157)',
               initialIndex: 0,
               footerNote:
-                'Sau khi thế giới cũ sụp đổ vào Ngày Số 0, giới thống trị trên *Pháo đài Tân Eden* thiết lập **Niên Lịch Thiên Khải** tính Năm Thứ 1 kể từ thời điểm đại dịch bùng phát. Lịch được chia thành 12 tháng, có 2 chu kỳ khí quyển: **Mùa Bão Đỏ** và **Mùa Tro Lạnh**.',
+                'Những năm đầu sau Ngày Số 0 nhân loại vẫn sống theo đồng hồ cũ; chỉ khi ổn định pháo đài, Thượng Viện "Thiên Khải" mới ban hành **Niên Lịch Thiên Khải** truy nguyên cộng dồn từ mốc `01/12/2147`. Một năm có 12 tháng, chia theo hai chu kỳ khí quyển: **Mùa Bão Đỏ** và **Mùa Tro Lạnh**.',
               milestones: [
                 {
                   code: '01',
@@ -140,7 +140,7 @@ window.WORLDS.ouroboros.calendar = {
               initialIndex: 0,
               requireUnlock: true,
               footerNote:
-                'Tính Năm 01 từ thời điểm *Sóng Dung Hợp Sinh Quyển* lắng xuống và mầm *Cây Thế Giới* đầu tiên đâm chồi. Cư dân chia một năm thành **4 Mùa Sinh Thái (12 Tháng × 30 ngày/tháng)**.',
+                'Khi nền văn minh ổn định quanh *Thánh Đô "Cây Thế Giới"*, học giả **Nhánh Ký Ức** đã đo địa tầng hóa thạch và chu kỳ quang năng để truy nguyên mốc Năm 01 về đúng ngày *Sóng Dung Hợp Sinh Quyển* quét qua (Năm 1.200 Lịch Cộng Sinh = 1.200 năm sau Tuyến 2, 1.210 năm sau Tuyến 1). Một năm chia thành **4 Mùa Sinh Thái (mỗi mùa có 3 tháng)**.',
               milestones: [
                 {
                   code: '01',
@@ -159,7 +159,7 @@ window.WORLDS.ouroboros.calendar = {
                   tone: 'amber',
                   title: 'Mùa Quang Hợp — Mùa Sinh Thái II',
                   paragraphs: [
-                    'Chu kỳ mùa hạ trong nhịp 4 mùa sinh thái gắn liền với sự sinh trưởng tự nhiên của nền văn minh Cộng Sinh. Bao gồm: Tháng Nắng Trong (Tháng 4), Tháng Vòm Sao (Tháng 5), Tháng Mật Hoa (Tháng 6)'
+                    'Chu kỳ mùa hạ trong nhịp 4 mùa sinh thái gắn liền với sự sinh trưởng tự nhiên của nền văn minh Cộng Sinh. Bao gồm: Tháng Nắng Trong (Tháng 4), Tháng Vòm Sao (Tháng 5), Tháng Mật Hoa (Tháng 6).'
                   ]
                 },
                 {
@@ -169,7 +169,7 @@ window.WORLDS.ouroboros.calendar = {
                   tone: 'coral',
                   title: 'Mùa Kết Hạt — Mùa Sinh Thái III',
                   paragraphs: [
-                    'Chu kỳ mùa thu trước khi toàn bộ Thánh Đô bước vào mùa tĩnh dưỡng cuối năm. Bao gồm: Tháng Gió Pha Lê (Tháng 7), Tháng Quả Lưu Ly (Tháng 8), Tháng Hổ Phách (Tháng 9)'
+                    'Chu kỳ mùa thu trước khi toàn bộ Thánh Đô bước vào mùa tĩnh dưỡng cuối năm. Bao gồm: Tháng Gió Pha Lê (Tháng 7), Tháng Quả Lưu Ly (Tháng 8), Tháng Hổ Phách (Tháng 9).'
                   ]
                 },
                 {
@@ -179,7 +179,7 @@ window.WORLDS.ouroboros.calendar = {
                   tone: 'cyan',
                   title: 'Mùa Tĩnh Dưỡng — Mùa Sinh Thái IV',
                   paragraphs: [
-                    'Cấu trúc 30 ngày đếm ngược của Tuyến 3 bắt đầu từ **Ngày 01 Tháng Rễ Sâu, Năm 1.200 Lịch Cộng Sinh** — tháng cuối cùng của *Mùa Tĩnh Dưỡng*. Bao gồm: Tháng Mưa Ngọc (Tháng 10), Tháng Tuyết Trắng (Tháng 11), Tháng Rễ Sâu (Tháng 12)'
+                    'Cấu trúc 30 ngày đếm ngược của Tuyến 3 bắt đầu từ **Ngày 01 Tháng Rễ Sâu, Năm 1.200 Lịch Cộng Sinh** — tháng cuối cùng của *Mùa Tĩnh Dưỡng*. Bao gồm: Tháng Mưa Ngọc (Tháng 10), Tháng Tuyết Trắng (Tháng 11), Tháng Rễ Sâu (Tháng 12).'
                   ]
                 },
                 {
@@ -187,19 +187,18 @@ window.WORLDS.ouroboros.calendar = {
                   shortTag: '26–30/12',
                   dateLabel: '26–30 THÁNG RỄ SÂU',
                   tone: 'aurora',
-                  title: 'Tuần Lễ Bình Minh',
+                  title: 'Lễ hội thường niên: Tuần Lễ Bình Minh',
                   paragraphs: [
-                    '**Tuần Lễ Bình Minh (5 ngày cuối cùng của năm — Từ Ngày 26 đến Ngày 30 Tháng Rễ Sâu):** Dịp lễ hội giao hòa thiêng liêng nhất trong năm khi vòng *Giếng Trời* đạt độ cộng hưởng cực quang rực rỡ nhất; cư dân khắp Thánh Đô cùng thả hàng ngàn con thuyền hoa chở *Hạt Quang Hợp* trôi kín mặt *Hồ Gương Tinh Thể* và tổ chức những buổi hòa nhạc chuông pha lê tại *Điện Cộng Hưởng*.'
+                    '**Năm ngày cuối cùng của năm (**Từ Ngày 26 đến Ngày 30 Tháng Rễ Sâu**) là dịp lễ hội giao hòa thiêng liêng nhất khi vòng *Giếng Trời* đạt độ cộng hưởng cực quang rực rỡ nhất; cư dân khắp Thánh Đô cùng thả hàng ngàn con thuyền hoa chở *Hạt Quang Hợp* trôi kín mặt *Hồ Gương Tinh Thể* và tổ chức những buổi hòa nhạc chuông pha lê tại *Điện Cộng Hưởng*.'
                   ]
                 },
                 {
                   code: '06',
                   shortTag: 'Bình Minh',
                   lockedTag: 'Niêm phong',
-                  dateLabel: '01 THÁNG CHỒI NON · NĂM 01',
+                  dateLabel: 'HẬU OUROBOROS',
                   tone: 'dawn',
                   requireUnlock: true,
-                  badge: '★ ĐẠI KẾT CỤC · TUYẾN: HẬU OUROBOROS',
                   title: 'Mốc Chuyển Giao Sang "Kỷ Nguyên Bình Minh"',
                   sealedTitle: 'Mốc Chuyển Giao Sau Ngày 30 Tháng Rễ Sâu',
                   sealedText:

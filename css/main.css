@@ -4106,10 +4106,7 @@ body.is-boot-anim .vr-frame {
   display: flex;
   flex-direction: column;
   gap: 0.62rem;
-  padding: 0.92rem 1rem;
-  border-radius: 14px;
-  border: 1px solid rgba(164, 186, 224, 0.12);
-  background: rgba(255, 255, 255, 0.022);
+  padding-top: 0.2rem;
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 

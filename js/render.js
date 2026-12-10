@@ -900,45 +900,98 @@
           c.height = 512;
           const ctx = c.getContext('2d');
 
-          const g = ctx.createLinearGradient(0, 0, 512, 512);
-          if (isLightMode) {
-            if (isChronos) {
-              g.addColorStop(0, '#0b618a');
-              g.addColorStop(0.5, '#096e5f');
-              g.addColorStop(1, '#2e50a3');
-            } else {
-              g.addColorStop(0, '#9c560d');
-              g.addColorStop(0.5, '#992f63');
-              g.addColorStop(1, '#5b38a8');
-            }
-          } else if (isChronos) {
-            g.addColorStop(0, '#74e8ff');
-            g.addColorStop(0.5, '#7affd4');
-            g.addColorStop(1, '#9ab8ff');
-          } else {
-            g.addColorStop(0, '#ffe29a');
-            g.addColorStop(0.5, '#f6a9cf');
-            g.addColorStop(1, '#c79eff');
+          function toPx(x, y) {
+            return [(x / 0.58) * 512, (1 - (y + 0.46) / 0.94) * 512];
           }
 
+          // Lòng cánh ánh kim rực rỡ
+          const g = ctx.createLinearGradient(0, 60, 480, 460);
+          if (isLightMode) {
+            if (isChronos) {
+              g.addColorStop(0, '#0ea5e9');
+              g.addColorStop(0.55, '#0b7285');
+              g.addColorStop(1, '#1d4ed8');
+            } else {
+              g.addColorStop(0, '#d97706');
+              g.addColorStop(0.55, '#be185d');
+              g.addColorStop(1, '#6d28d9');
+            }
+          } else if (isChronos) {
+            g.addColorStop(0, '#38bdf8');
+            g.addColorStop(0.5, '#2dd4bf');
+            g.addColorStop(1, '#6366f1');
+          } else {
+            g.addColorStop(0, '#fcd34d');
+            g.addColorStop(0.5, '#f472b6');
+            g.addColorStop(1, '#a78bfa');
+          }
           ctx.fillStyle = g;
           ctx.fillRect(0, 0, 512, 512);
 
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.78)';
-          ctx.lineWidth = 4.5;
+          // Các tia gân tối mảnh tỏa từ gốc cánh ra mép ngoài (giống bướm Morpho)
+          const root = toPx(0.03, 0.02);
+          ctx.strokeStyle = isLightMode ? 'rgba(10, 16, 28, 0.48)' : 'rgba(8, 12, 24, 0.55)';
+          ctx.lineWidth = 3.2;
           ctx.lineCap = 'round';
-          for (let i = 0; i < 8; i += 1) {
-            const ang = -0.82 + i * 0.23;
+          const veinTargets = [
+            [0.44, 0.39], [0.53, 0.34], [0.51, 0.22], [0.48, 0.10], [0.41, 0.0],
+            [0.39, -0.13], [0.36, -0.24], [0.27, -0.34], [0.16, -0.37]
+          ];
+          veinTargets.forEach(function (pt) {
+            const p = toPx(pt[0], pt[1]);
             ctx.beginPath();
-            ctx.moveTo(0, 256);
-            ctx.quadraticCurveTo(210, 235 + Math.sin(ang) * 165, 488, 256 + Math.sin(ang) * 235);
+            ctx.moveTo(root[0], root[1]);
+            ctx.quadraticCurveTo(
+              root[0] + (p[0] - root[0]) * 0.52,
+              root[1] + (p[1] - root[1]) * 0.38,
+              p[0],
+              p[1]
+            );
             ctx.stroke();
+          });
 
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+          // Đường viền đen nhung ôm sát mép ngoài cánh trên & cánh dưới
+          const borderCol = isLightMode ? '#18141c' : '#0b0e18';
+          ctx.save();
+          ctx.strokeStyle = borderCol;
+          ctx.lineWidth = 54;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.shadowColor = borderCol;
+          ctx.shadowBlur = 20;
+
+          const upperRim = [[0.24, 0.32], [0.53, 0.43], [0.56, 0.35], [0.52, 0.22], [0.47, 0.04], [0.32, -0.04]];
+          ctx.beginPath();
+          upperRim.forEach(function (pt, idx) {
+            const p = toPx(pt[0], pt[1]);
+            if (idx === 0) ctx.moveTo(p[0], p[1]);
+            else ctx.lineTo(p[0], p[1]);
+          });
+          ctx.stroke();
+
+          const lowerRim = [[0.38, -0.07], [0.42, -0.15], [0.39, -0.27], [0.26, -0.39], [0.14, -0.4]];
+          ctx.beginPath();
+          lowerRim.forEach(function (pt, idx) {
+            const p = toPx(pt[0], pt[1]);
+            if (idx === 0) ctx.moveTo(p[0], p[1]);
+            else ctx.lineTo(p[0], p[1]);
+          });
+          ctx.stroke();
+          ctx.restore();
+
+          // Các chấm trắng ngọc điểm dọc viền cánh & đỉnh cánh trên
+          const dots = [
+            [0.45, 0.38, 6.5], [0.49, 0.34, 5.5], [0.51, 0.28, 4.5],
+            [0.49, 0.20, 4], [0.46, 0.12, 4], [0.43, 0.05, 3.8],
+            [0.37, -0.13, 4.5], [0.35, -0.22, 4.5], [0.30, -0.30, 4.5], [0.21, -0.36, 4.5]
+          ];
+          ctx.fillStyle = 'rgba(255, 252, 245, 0.92)';
+          dots.forEach(function (d) {
+            const p = toPx(d[0], d[1]);
             ctx.beginPath();
-            ctx.arc(435, 256 + Math.sin(ang) * 195, 7, 0, Math.PI * 2);
+            ctx.arc(p[0], p[1], d[2], 0, Math.PI * 2);
             ctx.fill();
-          }
+          });
 
           const tex = new THREE.CanvasTexture(c);
           tex.encoding = THREE.sRGBEncoding;
@@ -1100,8 +1153,8 @@
         handShape.lineTo(-0.026, 0.32);
         handShape.lineTo(-0.042, 0.04);
         handShape.lineTo(-0.032, -0.26);
-        handShape.lineTo(0, -0.36);
-        handShape.lineTo(0.032, -0.26);
+        handShape.lineTo(0, -0.44);
+        handShape.lineTo(0.032, -0.34);
         handShape.lineTo(0.042, 0.04);
         handShape.lineTo(0.026, 0.32);
         handShape.closePath();
@@ -1133,27 +1186,45 @@
 
         function buildSideWing(sign) {
           const wg = new THREE.Group();
+
+          // Cánh trên vươn chéo lên góc đỉnh vuông vức như bướm Morpho
           const upper = new THREE.Shape();
-          upper.moveTo(0.026 * sign, 0.08);
-          upper.bezierCurveTo(0.18 * sign, 0.44, 0.54 * sign, 0.42, 0.5 * sign, 0.08);
-          upper.bezierCurveTo(0.46 * sign, -0.1, 0.22 * sign, -0.1, 0.028 * sign, 0.0);
+          upper.moveTo(0.024 * sign, 0.08);
+          upper.lineTo(0.16 * sign, 0.24);
+          upper.quadraticCurveTo(0.36 * sign, 0.43, 0.53 * sign, 0.43);
+          upper.lineTo(0.56 * sign, 0.35);
+          upper.lineTo(0.52 * sign, 0.25);
+          upper.lineTo(0.53 * sign, 0.19);
+          upper.lineTo(0.49 * sign, 0.11);
+          upper.lineTo(0.47 * sign, 0.04);
+          upper.quadraticCurveTo(0.38 * sign, -0.04, 0.24 * sign, -0.04);
+          upper.lineTo(0.026 * sign, 0.0);
           upper.closePath();
 
+          // Cánh dưới góc cạnh, mép gợn sóng nhẹ
           const lower = new THREE.Shape();
-          lower.moveTo(0.028 * sign, 0.0);
-          lower.bezierCurveTo(0.18 * sign, -0.07, 0.38 * sign, -0.22, 0.26 * sign, -0.34);
-          lower.bezierCurveTo(0.17 * sign, -0.42, 0.05 * sign, -0.27, 0.022 * sign, -0.12);
+          lower.moveTo(0.026 * sign, 0.0);
+          lower.lineTo(0.28 * sign, -0.03);
+          lower.lineTo(0.4 * sign, -0.08);
+          lower.lineTo(0.42 * sign, -0.15);
+          lower.lineTo(0.38 * sign, -0.21);
+          lower.lineTo(0.39 * sign, -0.27);
+          lower.lineTo(0.32 * sign, -0.33);
+          lower.lineTo(0.26 * sign, -0.39);
+          lower.lineTo(0.16 * sign, -0.4);
+          lower.lineTo(0.09 * sign, -0.34);
+          lower.quadraticCurveTo(0.04 * sign, -0.22, 0.022 * sign, -0.11);
           lower.closePath();
 
           [upper, lower].forEach(function (shp) {
-            const g = new THREE.ShapeGeometry(shp, 24);
+            const g = new THREE.ShapeGeometry(shp, 18);
             const pos = g.attributes.position;
             const uvs = g.attributes.uv;
             for (let i = 0; i < pos.count; i += 1) {
               const x = pos.getX(i);
               const y = pos.getY(i);
-              const u = Math.min(Math.max(Math.abs(x) / 0.55, 0), 1);
-              const v = Math.min(Math.max((y + 0.46) / 0.92, 0), 1);
+              const u = Math.min(Math.max(Math.abs(x) / 0.58, 0), 1);
+              const v = Math.min(Math.max((y + 0.46) / 0.94, 0), 1);
               uvs.setXY(i, u, v);
             }
             const m = new THREE.Mesh(g, wingMat);
@@ -2359,7 +2430,6 @@
           html += '<div class="li-head">';
           html += '<div class="li-badges">';
           html += '<span class="li-ring-tag">' + escapeHtml(node.ringLabel || '') + '</span>';
-          html += '<span class="li-step-count">' + escapeHtml(romanText + ' · ' + (node.stepMeta || '')) + '</span>';
           html += '</div>';
           html += '<h4 class="li-title">' + formatRichText(node.title) + '</h4>';
           if (node.subtitle) html += '<p class="li-subtitle">' + formatRichText(node.subtitle) + '</p>';
