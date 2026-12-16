@@ -176,11 +176,11 @@ window.WORLDS.chronos.calendar = {
                 {
                   code: '05',
                   shortTag: 'Rạng Đông',
-                  dateLabel: '26–30 THÁNG RỄ SÂU',
+                  dateLabel: 'CUỐI MÙA · ĐẠI LỄ',
                   tone: 'aurora',
-                  title: 'Lễ hội thường niên: Tuần Lễ Bình Minh',
+                  title: 'Đại Lễ Cộng Hưởng "Rạng Đông"',
                   paragraphs: [
-                    'Năm ngày cuối cùng của năm (**Từ Ngày 26 đến Ngày 30 Tháng Rễ Sâu**) là dịp lễ hội giao hòa thiêng liêng nhất khi vòng cộng hưởng *Giếng Trời* đạt độ cực quang rực rỡ nhất. Cư dân khắp Thánh Đô cùng thả hàng ngàn con thuyền hoa chở *Hạt Quang Hợp* trôi kín mặt *Hồ Gương Tinh Thể*, hòa nhạc chuông pha lê tại *Điện Cộng Hưởng* và cử hành **Đại Lễ Cộng Hưởng "Rạng Đông"** để điều hòa từ trường, xoa dịu *Hội chứng "Tiếng Vọng Cổ Đại"* trước khi bước sang **Ngày 01 Tháng Chồi Non** của năm mới.'
+                    'Mỗi khi vòng cộng hưởng *Giếng Trời* nạp đầy quang năng hoặc vào **5 ngày cuối của mỗi mùa / cuối năm** (đặc biệt rực rỡ nhất từ **Ngày 26 đến Ngày 30 Tháng Rễ Sâu**), cực quang xanh ngọc phủ kín bầu trời. Cư dân khắp Thánh Đô cùng thả hàng ngàn con thuyền hoa chở *Hạt Quang Hợp* trôi kín mặt *Hồ Gương Tinh Thể*, hòa nhạc chuông pha lê tại *Điện Cộng Hưởng* và cử hành **Đại Lễ Cộng Hưởng "Rạng Đông"** để điều hòa từ trường, xoa dịu *Hội chứng "Tiếng Vọng Cổ Đại"*.'
                   ]
                 }
               ]

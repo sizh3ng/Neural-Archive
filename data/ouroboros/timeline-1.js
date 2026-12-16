@@ -42,7 +42,8 @@ window.WORLDS.ouroboros.timeline1 = {
                   {
                     title: 'Chức năng của Bio-Link',
                     paragraphs: [
-                      'Cấy trực tiếp vào mạch máu cổ tay mỗi công dân, tích hợp ba chức năng: **Căn cước DNA**, ví tiền điện tử **Tín tệ A-Cred**, và hiển thị **Chỉ số Thuần Khiết Gen (G-Score)**.'
+                      'Cấy trực tiếp dưới da cổ tay dưới dạng các nút mạch phát sáng hữu cơ (không phải đồng hồ kim loại), tích hợp ba chức năng: **Căn cước DNA**, ví tiền tệ số **Tín tệ A-Cred**, và hiển thị **Chỉ số Thuần Khiết Gen (G-Score)**.',
+                      '**Tiền tệ số 100%:** Giao dịch hợp pháp thực hiện qua quẹt cổ tay *Bio-Link*; tại chợ đen tầng đáy sử dụng thêm **thẻ chip tín dụng vô danh** hoặc đổi trực tiếp bằng *Ống Huyết Thanh* (tuyệt đối không dùng tiền giấy).'
                     ]
                   },
                   {
@@ -69,7 +70,8 @@ window.WORLDS.ouroboros.timeline1 = {
                   {
                     title: 'Các mô cấy ghép phổ biến',
                     paragraphs: [
-                      'Con người nâng cấp cơ thể bằng các cơ quan nuôi cấy nhân tạo: võng mạc phân tích nhiệt nhìn xuyên bóng tối, phổi lọc khí độc và mưa axit, sợi cơ tổng hợp cường hóa cận chiến, tuyến thượng thận kích thích phản xạ, dây thanh quản đa âm sắc, biểu bì ngụy trang quang học...'
+                      'Con người không dùng tay chân máy kim loại thô kệch hay tròng kính cơ khí, mà nâng cấp cơ thể bằng mô sống nuôi cấy nhân tạo: võng mạc sinh học phân tích nhiệt, phổi lọc mưa axit, sợi cơ tổng hợp, tuyến thượng thận tăng phản xạ, thanh quản đa âm sắc, biểu bì ngụy trang quang học...',
+                      'Mọi *Bio-Mod* đều là **mô sống thật**: khi bị va đập sẽ rách màng, co giật thớ gân hoặc chảy dịch kính thể chứ không vỡ vụn như kính máy ảnh.'
                     ]
                   },
                   {

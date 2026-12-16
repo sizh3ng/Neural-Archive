@@ -81,7 +81,7 @@ window.WORLDS.ouroboros.timeline3 = {
               powerText:
                 'Tinh hạch mang sắc **trắng ngọc trai, lam trầm của nước hồ sâu hoặc tím sương mù**, trong suốt như pha lê lưu ly với những chấm sáng trôi lơ lửng tựa bụi sao. Có khả năng ngoại cảm trắc đạc (**Psychometry**) — chạm vào cổ vật để lắng nghe và trích xuất dư âm cảm xúc hoặc hình ảnh lịch sử lưu lại tại *Phế Tích Vòm Trời "Eden"*.',
               stanceText:
-                'Khoác áo choàng trắng hóa thạch thanh lịch, trầm tĩnh, sâu sắc và mang nét buồn man mác. Vì trực tiếp chạm vào những cổ vật đẫm máu (vòng cổ kích điện, vũ khí Tinh hạch vỡ, hài cốt đấu trường) từ thời Tuyến 2, họ là nhánh chịu ảnh hưởng nặng nề nhất bởi *Hội chứng "Tiếng Vọng Cổ Đại"* và sớm nảy sinh nỗi băn khoăn âm ỉ về bản chất tàn nhẫn của thế giới cổ đại nơi *Đội Tiên Phong* đã bước vào.'
+                'Ưa chuộng trang phục tối giản sắc trắng ngọc trai, quần hoặc chân váy xếp ly mềm, găng tay hở ngón bảo vệ cổ vật cùng kính pha lê; trầm tĩnh, sâu sắc và mang nét buồn man mác. Vì trực tiếp chạm vào những cổ vật đẫm máu (vòng cổ kích điện, vũ khí Tinh hạch vỡ, hài cốt đấu trường) từ thời Tuyến 2, họ là nhánh chịu ảnh hưởng nặng nề nhất bởi *Hội chứng "Tiếng Vọng Cổ Đại"* và sớm nảy sinh nỗi băn khoăn âm ỉ về bản chất tàn nhẫn của thế giới cổ đại nơi *Đội Tiên Phong* đã bước vào.'
             },
             {
               tone: 'refraction',
@@ -286,7 +286,7 @@ window.WORLDS.ouroboros.timeline3 = {
                   tabLabel: 'Hồ Gương Tinh Thể',
                   title: 'Hồ Gương Tinh Thể (The Mirror Lagoon)',
                   paragraphs: [
-                    'Mặt hồ nước ngọt sâu 30 mét trong vắt như pha lê, nơi đường ống cũ của Aeterna và tàu bọc thép từ Tuyến 2 đã hóa thành rạn san hô nước ngọt phát sáng lung linh; bên trên là những chiếc *Thuyền lướt gió sinh học* mỏng như chiếc lá và những con thuyền hoa nhỏ chở *Hạt Quang Hợp* được cư dân thả trôi về hướng Đông để cầu chúc bình an cho *Đội Tiên Phong*.'
+                    'Mặt hồ nước ngọt sâu 30 mét trong vắt như pha lê, nơi đường ống cũ của Aeterna và những đoàn tàu vỏ giáp chitin cổ đại từ Tuyến 2 đã hóa thành rạn san hô nước ngọt phát sáng lung linh; bên trên là những chiếc *Thuyền lướt gió sinh học* mỏng như chiếc lá và những con thuyền hoa nhỏ chở *Hạt Quang Hợp* được cư dân thả trôi về hướng Đông để cầu chúc bình an cho *Đội Tiên Phong*.'
                   ]
                 },
                 {

@@ -91,7 +91,7 @@ window.WORLDS.chronos.timeline2 = {
                   title: 'Sinh tồn ranh ma bên bờ tuyệt chủng',
                   bullets: [
                     'Những kẻ sống sót sau 10 năm đều cực kỳ ranh ma, uống **"Rượu Tro (Ash-Brew)"** 70 độ để chống rét và rửa vết thương bào tử.',
-                    'Sinh tồn bằng độc dược, bẫy rập, giáp cơ học và vũ khí khảm Tinh hạch chế tác từ *Tổ Hợp Dây Cót Đen*.'
+                    'Sinh tồn bằng độc dược, bẫy rập, khung giáp vỏ sừng ghép và vũ khí sinh học khảm Tinh hạch chế tác từ *Tổ Hợp Dây Cót Đen*.'
                   ]
                 }
               ]
@@ -168,9 +168,9 @@ window.WORLDS.chronos.timeline2 = {
               title: '4. Đao Phủ (Cỗ Máy Đồ Tể & Xác Sống Dị Năng)',
               subtitle: 'Phân hóa hai nhánh cực đoan phá công sự',
               roleText:
-                '**Lực lượng đột kích hạng nặng, phá vỡ công sự phòng thủ và đồ sát trực diện.** Khi bầy săn gặp phải các đội Dị năng giả mạnh, xe bọc thép hoặc tường chắn kiên cố mà *Thợ Gặt* không thể xuyên thủng, Đao Phủ sẽ được điều tới như những cỗ xe tăng sống để nghiền nát mọi sự kháng cự.',
+                '**Lực lượng đột kích hạng nặng, phá vỡ công sự phòng thủ và đồ sát trực diện.** Khi bầy săn gặp phải các đội Dị năng giả mạnh, xe bọ giáp sinh học hoặc tường chắn kiên cố mà *Thợ Gặt* không thể xuyên thủng, Đao Phủ sẽ được điều tới như những cỗ xe tăng sống để nghiền nát mọi sự kháng cự.',
               anatomyBullets: [
-                '**Nhánh Cận chiến:** Được bao bọc bởi **lớp giáp sừng trắng đục hoặc gai xương sắc lẹm** dày tới mức đạn súng trường thông thường không thể bắn thủng, hai cánh tay hóa thành lưỡi đao xương khổng lồ.',
+                '**Nhánh Cận chiến:** Được bao bọc bởi **lớp giáp sừng trắng đục hoặc gai xương sắc lẹm** dày tới mức đạn và mũi gai sinh học thông thường không thể bắn thủng, hai cánh tay hóa thành lưỡi đao xương khổng lồ.',
                 '**Nhánh Dị năng:** Chính là xác của những Dị năng giả hoặc Người biến dị bị *Mẫu Thể* đồng hóa hoàn tất, trên làn da xám tro nổi chằng chịt **mạch máu phát sáng màu lam/đỏ của Tinh hạch**, vẫn giữ được khả năng phóng tia lửa điện, lửa đen hoặc hình thái biến dị hung bạo lúc còn sống.'
               ]
             },
@@ -207,7 +207,7 @@ window.WORLDS.chronos.timeline2 = {
               tagline: 'Nhộng thần kinh sơ khai',
               morphology: 'Hạt giống hóa thạch màu xám đục có sợi tơ thần kinh mờ ảo.',
               value:
-                '1 Phôi Hạch đổi **1 chai nước lọc sạch (500ml) + 2 thanh "Lương khô xám"**, hoặc **5–8 viên đạn súng trường tiêu chuẩn**, hoặc **1 đêm ngủ lều tạm** ở *Ga Đèn Đỏ*.'
+                '1 Phôi Hạch đổi **1 chai nước lọc sạch (500ml) + 2 thanh "Lương khô xám"**, hoặc **5–8 mũi gai xương/đạn nang sinh học**, hoặc **1 đêm ngủ lều tạm** ở *Ga Đèn Đỏ*.'
             },
             {
               level: 'CẤP 2',
@@ -217,7 +217,7 @@ window.WORLDS.chronos.timeline2 = {
               tagline: 'Thủy tinh xoắn kép DNA',
               morphology: 'Thủy tinh mềm trong suốt có hai sợi DNA màu trắng xoắn kép đang chảy trôi như chất lỏng.',
               value:
-                '*(~15–20 Phôi Hạch)*: Đổi **1 ống Thuốc Ức Chế** tiêu chuẩn, hoặc **1 khẩu súng/đao cơ khí cải tiến** tại *Tổ Hợp Dây Cót Đen*, hoặc **1 bộ mặt nạ lọc bào tử** loại tốt.'
+                '*(~15–20 Phôi Hạch)*: Đổi **1 ống Thuốc Ức Chế** tiêu chuẩn, hoặc **1 khẩu súng phóng gai/đao sinh-cơ khí cải tiến** tại *Tổ Hợp Dây Cót Đen*, hoặc **1 bộ mặt nạ lọc bào tử** loại tốt.'
             },
             {
               level: 'CẤP 3',
@@ -371,7 +371,7 @@ window.WORLDS.chronos.timeline2 = {
                 },
                 {
                   label: 'LƯU Ý CHO NGƯỜI THƯỜNG',
-                  text: 'Riêng *Người thường* nếu ép Tinh hạch vào máu sẽ hóa Zombie ngay lập tức, nên chỉ dùng Tinh hạch khảm làm lõi súng xung kích và giáp cơ học.'
+                  text: 'Riêng *Người thường* nếu ép Tinh hạch vào máu sẽ hóa Zombie ngay lập tức, nên chỉ dùng Tinh hạch khảm làm lõi súng xung sinh học, cưa sừng và giáp cộng sinh.'
                 }
               ]
             },
@@ -444,11 +444,11 @@ window.WORLDS.chronos.timeline2 = {
                   ]
                 },
                 {
-                  id: 'c2-ne-mudbelt',
+                  id: 'c2-ne-mudbelt', 
                   tabLabel: 'Khu Vành Đai Bùn',
                   title: 'Khu Vành Đai Bùn',
                   paragraphs: [
-                    'Rìa ngoài mái vòm vỡ nát hứng chịu gió bụi bào tử, nơi *Người thường* làm khổ sai 16 tiếng/ngày tại xưởng đúc đạn, trạm lọc nước thô và lò ép *"Lương khô xám"* (bột nấm khô ép protein côn trùng).'
+                    'Rìa ngoài mái vòm vỡ nát hứng chịu gió bụi bào tử, nơi *Người thường* làm khổ sai 16 tiếng/ngày tại xưởng chiết dịch bào tử, lò ép gai đạn sinh học, trạm lọc nước thô và lò ép *"Lương khô xám"* dưới làn roi gân điện của Hiến Binh.'
                   ]
                 },
                 {
@@ -491,7 +491,7 @@ window.WORLDS.chronos.timeline2 = {
                   tabLabel: 'Tổ Hợp Dây Cót Đen',
                   title: 'Tổ Hợp Chế Tác "Dây Cót Đen" (The Black Clockwork)',
                   paragraphs: [
-                    'Khoang máy phía Tây sau cổng lưới thép — pháo đài cơ khí rền vang tiếng búa máy của các kỹ sư *Người thường* ranh ma, chuyên chế tạo súng trường xung kích khảm *Vân Hạch*, đạn đầu rỗng tẩm độc *Mẫu Thể*, cưa máy chạy bằng nhịp đập *Tâm Hạch*, nỏ bắn cáp thép và khung xương trợ lực (*Exosuit*) ghép từ giáp sừng *Đao Phủ*.'
+                    'Khoang máy phía Tây sau cổng lưới gân-thép — xưởng sinh-cơ khí rền vang tiếng máy ép áp suất, ánh lửa hàn xanh lè và mùi nhựa chitin pha dịch nuôi cấy khét lẹt của các kỹ sư *Người thường* ranh ma. Họ cải tạo xác công nghệ Biopunk tiền tận thế kết hợp mô quái vật để chế tạo súng phóng gai xương & súng xung sinh học khảm *Vân Hạch*, đạn nang tẩm độc *Mẫu Thể*, cưa răng sừng chạy bằng nhịp đập *Tâm Hạch*, nỏ bắn cáp gân *Thợ Gặt*, khung giáp cộng sinh (*Bio-Exosuit*) ghép từ phiến sừng *Đao Phủ*, và cải tạo xác *Aero-Pod* rơi rụng thành **xe bọ giáp sinh học**.'
                   ]
                 },
                 {
@@ -557,11 +557,11 @@ window.WORLDS.chronos.timeline2 = {
                 'Vùng tử địa ngoài trời phía Đông bản đồ, nơi rừng bảo tồn xưa đã đột biến thành đại ngàn ăn thịt đỏ thẫm và Hố Sụt Lượng Tử trở thành đại bản doanh của các Nguyên Thể.',
               spots: [
                 {
-                  id: 'c2-dl-ironbone',
+                  id: 'c2-dl-ironbone', // (đổi thành 'dl-ironbone' ở bản ouroboros)
                   tabLabel: 'Trạm Xương Sắt',
-                  title: 'Trạm Dừng Chân Bọc Thép "Xương Sắt" (Rìa phía Tây)',
+                  title: 'Trạm Dừng Chân "Xương Sắt" (Rìa phía Tây)',
                   paragraphs: [
-                    'Pháo đài dã chiến dựng từ xác xe bọc thép cũ và xương sườn quái vật biến dị ngay rìa đường cao tốc gãy nát — trạm tiếp tế đạn dược, sửa xe và điểm tập kết cuối cùng của các đoàn thợ săn trước khi tiến vào rừng tử thần.'
+                    'Pháo đài dã chiến dựng từ xác những chiếc *Aero-Pod* vỏ chitin khổng lồ rơi xuống từ Thượng Đô, hàn ghép liền mạch với khung xương sườn quái vật biến dị và các bồn dịch sinh học khô cạn ngay rìa đường cao tốc gãy nát — trạm tiếp tế đạn nang, vá giáp vỏ sừng, thay lõi hạch cho **xe bọ giáp sinh học** và điểm tập kết cuối cùng của các đoàn thợ săn trước khi tiến vào rừng tử thần.'
                   ]
                 },
                 {
@@ -676,7 +676,7 @@ window.WORLDS.chronos.timeline2 = {
             author: '@LòRèn_DâyCótĐen',
             badge: '★ Chủ Xưởng Cơ Khí',
             time: 'Vừa xong',
-            body: '"Vừa ra lò 2 khẩu súng trường xung kích khảm Vân Hạch Hệ Điện và 1 bộ giáp sừng Đao Phủ đã gia cố. Giá khởi điểm: **2 Vân Hạch** hoặc **35 Phôi Hạch** mỗi món. Giao dịch trực tiếp tại cổng lưới phía Tây, cấm rút vũ khí."',
+            body: '"Vừa ra lò 2 khẩu súng xung sinh học khảm Vân Hạch Hệ Điện và 1 bộ khung giáp sừng Đao Phủ đã gia cố. Giá khởi điểm: **2 Vân Hạch** hoặc **35 Phôi Hạch** mỗi món. Giao dịch trực tiếp tại cổng lưới phía Tây, cấm rút vũ khí."',
             stats: '💬 9 Bình luận ︱ 📡 Tín hiệu: Mạnh',
             toggleLabel: '💬 Xem bình luận (9)',
             replies: [

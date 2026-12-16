@@ -42,7 +42,8 @@ window.WORLDS.chronos.timeline1 = {
                   {
                     title: 'Chức năng của Bio-Link',
                     paragraphs: [
-                      'Cấy trực tiếp vào mạch máu cổ tay mỗi công dân, tích hợp ba chức năng: **Căn cước DNA**, ví tiền điện tử **Tín tệ A-Cred**, và hiển thị **Chỉ số Thuần Khiết Gen (G-Score)**.'
+                      'Cấy trực tiếp dưới da cổ tay dưới dạng các nút mạch phát sáng hữu cơ (không phải đồng hồ kim loại), tích hợp ba chức năng: **Căn cước DNA**, ví tiền tệ số **Tín tệ A-Cred**, và hiển thị **Chỉ số Thuần Khiết Gen (G-Score)**.',
+                      '**Tiền tệ số 100%:** Giao dịch hợp pháp thực hiện qua quẹt cổ tay *Bio-Link*; tại chợ đen tầng đáy sử dụng thêm **thẻ chip tín dụng vô danh** hoặc đổi trực tiếp bằng *Ống Huyết Thanh* (tuyệt đối không dùng tiền giấy).'
                     ]
                   },
                   {
@@ -69,7 +70,8 @@ window.WORLDS.chronos.timeline1 = {
                   {
                     title: 'Các mô cấy ghép phổ biến',
                     paragraphs: [
-                      'Con người nâng cấp cơ thể bằng các cơ quan nuôi cấy nhân tạo: võng mạc phân tích nhiệt nhìn xuyên bóng tối, phổi lọc khí độc và mưa axit, sợi cơ tổng hợp cường hóa cận chiến, tuyến thượng thận kích thích phản xạ, dây thanh quản đa âm sắc, biểu bì ngụy trang quang học...'
+                      'Con người không dùng tay chân máy kim loại thô kệch hay tròng kính cơ khí, mà nâng cấp cơ thể bằng mô sống nuôi cấy nhân tạo: võng mạc sinh học phân tích nhiệt, phổi lọc mưa axit, sợi cơ tổng hợp, tuyến thượng thận tăng phản xạ, thanh quản đa âm sắc, biểu bì ngụy trang quang học...',
+                      'Mọi *Bio-Mod* đều là **mô sống thật**: khi bị va đập sẽ rách màng, co giật thớ gân hoặc chảy dịch kính thể chứ không vỡ vụn như kính máy ảnh.'
                     ]
                   },
                   {
@@ -272,7 +274,7 @@ window.WORLDS.chronos.timeline1 = {
                   tabLabel: 'Cống Ngầm Rừng Nấm',
                   title: 'Hệ Thống Cống Ngầm Rừng Nấm (Độ sâu 50–100m)',
                   paragraphs: [
-                    'Mê cung cống thoát nước khổng lồ nơi nước thải nhiễm hợp chất *Nectar* từ Aeterna nuôi dưỡng rừng nấm phát sáng cao 15–20 mét. Đây là chốn dung thân của dân vô gia cư (nhiều người gần đây mất tích bí ẩn), nơi râm ran lời đồn về **"Bóng Ma Máu Trắng"** (một cá thể **Mẫu vật X** trốn thoát bị mất trí nhớ có máu tự chữa lành mọi vết thương), và cũng là nơi bắt đầu xuất hiện các sinh vật biến dị hung tợn đời đầu như quạ 3 mắt, đỉa ống dẫn, cá sấu bạch tạng mù và chó hoang mọc gai xương.'
+                    'Mê cung cống thoát nước khổng lồ nơi nước thải nhiễm hợp chất *Nectar* từ Aeterna nuôi dưỡng rừng nấm phát sáng cao 15–20 mét. Đây là chốn dung thân của dân vô gia cư (nhiều người gần đây mất tích bí ẩn), nơi râm ran lời đồn về **"Bóng Ma Máu Trắng"** (một cá thể **Mẫu vật X** trốn thoát có dòng máu trắng tự chữa lành mọi vết thương), và cũng là nơi bắt đầu xuất hiện các sinh vật biến dị hung tợn đời đầu như quạ 3 mắt, đỉa ống dẫn, cá sấu bạch tạng mù và chó hoang mọc gai xương.'
                   ]
                 }
               ]
@@ -339,7 +341,7 @@ window.WORLDS.chronos.timeline1 = {
                   tabLabel: 'Hố Sụt Lượng Tử',
                   title: 'Hố Sụt Lượng Tử (Khu Phong Tỏa Quân Sự Số 9)',
                   paragraphs: [
-                    'Miệng hố sâu 120 mét bị thủy tinh hóa đen nhánh sau một vụ **chấn động địa chất lượng tử dị thường** — nơi các cá thể sinh vật cộng sinh bí ẩn có dòng máu tự chữa lành (**Mẫu vật X**) lần đầu tiên xuất hiện trước khi bị Aeterna vây bắt. Toàn bộ miệng hố bị phong tỏa bằng hàng rào laser và **Trạm Thu Sóng Lượng Tử**, dưới đáy hố sương mù vẫn còn hiện tượng nhiễu loạn trọng lực cục bộ làm đá vụn lơ lửng.'
+                    'Miệng hố sâu 120 mét bị thủy tinh hóa đen nhánh sau một vụ **chấn động địa chất lượng tử dị thường** — nơi các cá thể sinh vật dị hình nửa người nửa quái vật bí ẩn không rõ nguồn gốc (**Mẫu vật X**, sở hữu dòng máu trắng tự tái tạo và sức chiến đấu áp đảo) lần đầu tiên xuất hiện trước khi bị Aeterna vây bắt. Toàn bộ miệng hố bị phong tỏa bằng hàng rào laser và **Trạm Thu Sóng Lượng Tử**, dưới đáy hố sương mù vẫn còn hiện tượng nhiễu loạn trọng lực cục bộ làm đá vụn lơ lửng.'
                   ]
                 }
               ]
